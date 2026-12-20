@@ -3,7 +3,6 @@
 import { Fragment } from "react"
 import { motion } from "framer-motion"
 import dynamic from "next/dynamic"
-import { useRouter } from "next/navigation"
 
 const PixelGrid = dynamic(
   () => import("@/components/PixelGrid").then((mod) => mod.PixelGrid),
@@ -53,6 +52,9 @@ const BlurRevealText = ({
   )
 }
 
+const scrollToSection = (id: string) =>
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+
 export const HeroSection = ({
   title,
   titleItalic,
@@ -60,7 +62,6 @@ export const HeroSection = ({
   primaryCTA,
   secondaryCTA
 }: HeroProps) => {
-  const router = useRouter()
   const titleWordCount = title.split(" ").length
 
   return (
@@ -118,10 +119,7 @@ export const HeroSection = ({
             className="flex flex-wrap gap-3 sm:gap-4"
           >
             <button
-              onClick={() => {
-                const el = document.getElementById("work")
-                if (el) el.scrollIntoView({ behavior: "smooth", block: "start" })
-              }}
+              onClick={() => scrollToSection("work")}
               className="px-6 sm:px-8 py-3 sm:py-3.5 rounded-sm bg-[#4353ff] text-white text-xs uppercase tracking-[0.12em] font-medium hover:bg-[#5a6aff] transition-colors duration-150 flex items-center gap-2"
             >
               {primaryCTA}
@@ -136,7 +134,7 @@ export const HeroSection = ({
             </button>
 
             <button
-              onClick={() => router.push("/contact")}
+              onClick={() => scrollToSection("contact")}
               className="px-6 sm:px-8 py-3 sm:py-3.5 rounded-sm bg-transparent text-[#E5E5E5] text-xs uppercase tracking-[0.12em] font-medium hover:bg-white/5 transition-colors duration-150 border border-white/10"
             >
               {secondaryCTA}

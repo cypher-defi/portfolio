@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/atoms/Button"
 import { useState } from "react"
+import { Check } from "lucide-react"
 
 export const ContactSection = () => {
   const [email, setEmail] = useState("")
@@ -33,15 +34,16 @@ export const ContactSection = () => {
     <section id='contact' className='bg-[#F7F7F8] border-t border-black/6'>
       <div className='max-w-2xl mx-auto px-6 py-24 text-center'>
         <h2 className='text-4xl md:text-5xl font-extralight tracking-tighter text-[#111111] mb-6'>
-          Let's build something together.
+          Tell me what you're building.
         </h2>
         <p className='text-[#555555] mb-10'>
-          Building a production app and need a backend-focused engineer? Open to full-stack and backend roles. Let's talk.
+          Send a few lines about the product, where it stands and when you need it. I reply by email.
         </p>
 
         {status === "success" ? (
-          <p className='text-[#111111] font-light'>
-            ✓ Message sent — I'll be in touch soon.
+          <p className='inline-flex items-center gap-2 text-[#111111] font-light'>
+            <Check size={18} aria-hidden='true' />
+            Message sent. I'll reply by email.
           </p>
         ) : (
           <form onSubmit={handleSubmit} className='flex flex-col gap-3 text-left'>
@@ -56,7 +58,7 @@ export const ContactSection = () => {
             <textarea
               value={message}
               onChange={e => setMessage(e.target.value)}
-              placeholder='Tell me about your project...'
+              placeholder='What are you building, and what do you have so far?'
               required
               rows={4}
               className='px-4 py-3 bg-white border border-black/10 rounded-lg text-[#111111] placeholder-[#AAAAAA] focus:outline-none focus:border-[#4353ff] focus:shadow-[0_0_0_3px_rgba(67,83,255,0.1)] transition-[border-color,box-shadow] duration-150 resize-none'
@@ -73,7 +75,7 @@ export const ContactSection = () => {
               disabled={status === "loading"}
               className='self-center sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed'
             >
-              {status === "loading" ? "Sending..." : "Send Message"}
+              {status === "loading" ? "Sending..." : "Send project details"}
             </Button>
           </form>
         )}

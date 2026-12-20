@@ -61,8 +61,8 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   // Default nav items for home variant
   const homeNavItems: NavItem[] = [
-    { label: "Work", href: "/#work" },
-    { label: "Expertise", href: "/#expertise" },
+    { label: "Client work", href: "/#work" },
+    { label: "Lab", href: "/#lab" },
     { label: "Contact", href: "/#contact" }
   ]
 
@@ -127,7 +127,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             <>
               <Logo />
               <span className='text-[#E5E5E5] font-light text-sm tracking-[0.4em] uppercase'>
-                CYPHER
+                CYPHER DIGITAL
               </span>
             </>
           )}
@@ -157,7 +157,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               }}
               className='px-5 py-1.5 rounded-full text-xs uppercase tracking-[0.12em] whitespace-nowrap bg-[#4353ff] hover:bg-[#5a6aff] transition-colors duration-150 text-white'
             >
-              Connect
+              Start a project
             </a>
           )}
           {/* Social Links: home only; docs pages have Back and Code links, and space for the section links */}

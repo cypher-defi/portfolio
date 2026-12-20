@@ -562,7 +562,82 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
   }
 ]
 
-const FULLSTACK_PROJECTS: ProjectProps[] = [
+// Live and in-progress products built for clients, shown first
+const CLIENT_PROJECTS: ProjectProps[] = [
+  {
+    title: "Washdog",
+    description:
+      "Pet grooming booking platform for a dog grooming business in Santiago, Chile. Multi-step booking wizard backed by Google Calendar availability, real-time Google Places ratings, an interactive grooming frequency calculator, and automated email confirmations.",
+    docs: "https://www.washdog.cl",
+    docsIcon: "dashboard",
+    liveUrl: "https://www.washdog.cl",
+    metadata: {
+      label1: "STATUS",
+      value1: "LIVE",
+      label2: "STACK",
+      value2: "Next.js 16 + TypeScript",
+      label3: "INTEGRATIONS",
+      value3: "Google Calendar + Places",
+      label4: "INFRA",
+      value4: "Nodemailer"
+    },
+    tags: [
+      { label: "Next.js", color: "green" },
+      { label: "Google Calendar API", color: "green" },
+      { label: "Google Places", color: "green" },
+      { label: "TypeScript", color: "green" }
+    ],
+    glow: "green"
+  },
+  {
+    title: "Weigsding Investments",
+    description:
+      "Luxury Mediterranean real estate advisory platform for high-net-worth clients. Sanity CMS-powered property listings with domain-driven architecture, 4-language i18n (ES/EN/PT/FR), and advanced property filtering across Barcelona, Ibiza, Brazil, and Miami.",
+    docs: "https://weigsding-investments.com",
+    docsIcon: "dashboard",
+    liveUrl: "https://weigsding-investments.com",
+    metadata: {
+      label1: "STATUS",
+      value1: "LIVE",
+      label2: "STACK",
+      value2: "Next.js 16 + Sanity CMS",
+      label3: "I18N",
+      value3: "ES · EN · PT · FR",
+      label4: "MARKETS",
+      value4: "Barcelona · Ibiza · Miami"
+    },
+    tags: [
+      { label: "Next.js", color: "blue" },
+      { label: "Sanity CMS", color: "blue" },
+      { label: "next-intl", color: "blue" },
+      { label: "TypeScript", color: "blue" },
+      { label: "Resend", color: "blue" }
+    ],
+    glow: "blue"
+  },
+  {
+    title: "River Labs",
+    description:
+      "Website for River Labs, an AI consultancy: diagnostics, custom systems and AI training. Full-stack Next.js application.",
+    docs: "/river-labs-docs",
+    liveUrl: "https://www.riverlabs-ai.com/",
+    metadata: {
+      label1: "STATUS",
+      value1: "LIVE",
+      label2: "STACK",
+      value2: "Next.js + Tailwind",
+      label3: "TYPE",
+      value3: "AI CONSULTANCY",
+      label4: "LANGUAGE",
+      value4: "TypeScript"
+    },
+    tags: [
+      { label: "Next.js", color: "purple" },
+      { label: "TypeScript", color: "purple" },
+      { label: "TailwindCSS", color: "purple" }
+    ],
+    glow: "purple"
+  },
   {
     title: "Rebroker",
     description:
@@ -589,30 +664,10 @@ const FULLSTACK_PROJECTS: ProjectProps[] = [
       { label: "Claude AI", color: "purple" }
     ],
     glow: "purple"
-  },
-  {
-    title: "River Labs",
-    description:
-      "Website for River Labs, an AI consultancy: diagnostics, custom systems and AI training. Full-stack Next.js application.",
-    docs: "/river-labs-docs",
-    liveUrl: "https://www.riverlabs-ai.com/",
-    metadata: {
-      label1: "STATUS",
-      value1: "LIVE",
-      label2: "STACK",
-      value2: "Next.js + Tailwind",
-      label3: "TYPE",
-      value3: "AI CONSULTANCY",
-      label4: "LANGUAGE",
-      value4: "TypeScript"
-    },
-    tags: [
-      { label: "Next.js", color: "purple" },
-      { label: "TypeScript", color: "purple" },
-      { label: "TailwindCSS", color: "purple" }
-    ],
-    glow: "purple"
-  },
+  }
+]
+
+const WEB_APP_PROJECTS: ProjectProps[] = [
   {
     title: "Lenda Finance",
     description:
@@ -664,91 +719,48 @@ const FULLSTACK_PROJECTS: ProjectProps[] = [
       { label: "TypeScript", color: "blue" }
     ],
     glow: "blue"
-  },
-  {
-    title: "Weigsding Investments",
-    description:
-      "Luxury Mediterranean real estate advisory platform for high-net-worth clients. Sanity CMS-powered property listings with domain-driven architecture, 4-language i18n (ES/EN/PT/FR), and advanced property filtering across Barcelona, Ibiza, Brazil, and Miami.",
-    docs: "https://weigsding-investments.com",
-    docsIcon: "dashboard",
-    liveUrl: "https://weigsding-investments.com",
-    metadata: {
-      label1: "STATUS",
-      value1: "LIVE",
-      label2: "STACK",
-      value2: "Next.js 16 + Sanity CMS",
-      label3: "I18N",
-      value3: "ES · EN · PT · FR",
-      label4: "MARKETS",
-      value4: "Barcelona · Ibiza · Miami"
-    },
-    tags: [
-      { label: "Next.js", color: "blue" },
-      { label: "Sanity CMS", color: "blue" },
-      { label: "next-intl", color: "blue" },
-      { label: "TypeScript", color: "blue" },
-      { label: "Resend", color: "blue" }
-    ],
-    glow: "blue"
-  },
-  {
-    title: "Washdog",
-    description:
-      "Pet grooming booking platform for a dog grooming business in Santiago, Chile. Multi-step booking wizard backed by Google Calendar availability, real-time Google Places ratings, an interactive grooming frequency calculator, and automated email confirmations.",
-    docs: "https://www.washdog.cl",
-    docsIcon: "dashboard",
-    liveUrl: "https://www.washdog.cl",
-    metadata: {
-      label1: "STATUS",
-      value1: "LIVE",
-      label2: "STACK",
-      value2: "Next.js 16 + TypeScript",
-      label3: "INTEGRATIONS",
-      value3: "Google Calendar + Places",
-      label4: "INFRA",
-      value4: "Nodemailer"
-    },
-    tags: [
-      { label: "Next.js", color: "green" },
-      { label: "Google Calendar API", color: "green" },
-      { label: "Google Places", color: "green" },
-      { label: "TypeScript", color: "green" }
-    ],
-    glow: "green"
   }
 ]
 
-// --- MAIN SECTION ---
-export const WorkSection = () => {
-  const [activeTab, setActiveTab] = useState<
-    "FULL STACK" | "AI & AGENTS" | "BLOCKCHAIN"
-  >("FULL STACK")
+// --- SECTIONS ---
+const sectionHeadingClass = "text-4xl md:text-5xl font-extralight tracking-tighter text-[#E5E5E5]"
 
-  const projects =
-    activeTab === "FULL STACK"
-      ? FULLSTACK_PROJECTS
-      : activeTab === "AI & AGENTS"
-        ? AI_AGENT_PROJECTS
-        : BLOCKCHAIN_PROJECTS
+export const ClientWorkSection = () => (
+  <section id='work' className='max-w-6xl mx-auto px-6 py-32 relative'>
+    <Heading level='h2' className={`${sectionHeadingClass} mb-20`}>
+      Client work
+    </Heading>
+    <div className='space-y-6'>
+      {CLIENT_PROJECTS.map((project) => (
+        <ProjectCard key={project.title} {...project} />
+      ))}
+    </div>
+  </section>
+)
 
-  const headings: Record<typeof activeTab, string> = {
-    "FULL STACK": "Full Stack Projects",
-    "AI & AGENTS": "AI Agent Systems",
-    "BLOCKCHAIN": "Protocols & Smart Contracts"
-  }
+const LAB_TABS = {
+  BLOCKCHAIN: BLOCKCHAIN_PROJECTS,
+  "AI & AGENTS": AI_AGENT_PROJECTS,
+  "WEB APPS": WEB_APP_PROJECTS
+} as const
+
+type LabTab = keyof typeof LAB_TABS
+
+export const LabSection = () => {
+  const [activeTab, setActiveTab] = useState<LabTab>("BLOCKCHAIN")
 
   return (
-    <section id='work' className='max-w-6xl mx-auto px-6 py-32 relative'>
+    <section id='lab' className='max-w-6xl mx-auto px-6 py-32 relative'>
       <div className='mb-20'>
-        <Heading
-          level='h2'
-          className='text-4xl md:text-5xl font-extralight tracking-tighter text-[#E5E5E5] mb-6'
-        >
-          {headings[activeTab]}
+        <Heading level='h2' className={`${sectionHeadingClass} mb-4`}>
+          Engineering lab
         </Heading>
+        <p className='text-[#A8A8A8] text-sm leading-relaxed mb-8'>
+          Protocols, agents and web apps I build to go deeper. Open source and tested.
+        </p>
 
-        <div className='flex w-full sm:inline-flex sm:w-auto p-1 bg-white/2 border border-white/5 rounded-full mb-8'>
-          {(["FULL STACK", "AI & AGENTS", "BLOCKCHAIN"] as const).map((tab) => (
+        <div className='flex w-full sm:inline-flex sm:w-auto p-1 bg-white/2 border border-white/5 rounded-full'>
+          {(Object.keys(LAB_TABS) as LabTab[]).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
@@ -773,7 +785,7 @@ export const WorkSection = () => {
           animate={{ opacity: 1, transition: { duration: 0.09, ease: [0.23, 1, 0.32, 1] } }}
           exit={{ opacity: 0, transition: { duration: 0.06 } }}
         >
-          {projects.map((project: ProjectProps) => (
+          {LAB_TABS[activeTab].map((project: ProjectProps) => (
             <ProjectCard key={project.title} {...project} />
           ))}
         </motion.div>

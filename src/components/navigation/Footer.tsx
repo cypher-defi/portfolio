@@ -36,7 +36,7 @@ export const Footer = () => (
 
       {/* Copyright */}
       <p className='text-center text-[#888888] text-xs font-light'>
-        © {process.env.BUILD_YEAR} CYPHER. Blockchain protocols, AI agent infrastructure, and full-stack systems. — Enrique Ibarra
+        © {process.env.BUILD_YEAR} Cypher Digital · Enrique Ibarra
       </p>
     </div>
   </footer>

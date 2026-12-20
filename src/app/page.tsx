@@ -2,18 +2,18 @@ import { HeroSection } from "@/components/sections/HeroSection"
 import { TechStackSection } from "@/components/sections/TechStackSection"
 import { StatsSection } from "@/components/sections/StatsSection"
 import { ExpertiseSection } from "@/components/sections/ExpertiseSection"
-import { WorkSection } from "@/components/sections/WorkSection"
+import { ClientWorkSection, LabSection } from "@/components/sections/WorkSection"
 import { ContactSection } from "@/components/sections/ContactSection"
 import { Navigation } from "@/components/navigation/Navigation"
 import { Footer } from "@/components/navigation/Footer"
 import { Reveal } from "@/components/Reveal"
 
 const HERO_DATA = {
-  title: "Full-Stack Engineering",
-  titleItalic: "AI, Blockchain and Cloud Services",
-  description: `I'm Enrique Ibarra. I design and ship scalable backend APIs, database architectures, and full-stack applications — from financial SaaS platforms and mobile apps to automation services and smart contract integrations. Architecture-first. Production-grade. End to end.`,
-  primaryCTA: "View Work",
-  secondaryCTA: "Get In Touch"
+  title: "Production software,",
+  titleItalic: "built end to end.",
+  description: "Web platforms, AI agents and smart contracts in TypeScript, Python and Solidity, from database to deployment.",
+  primaryCTA: "View client work",
+  secondaryCTA: "Start a project"
 }
 
 // Measured from GitHub and live URLs on 2026-12-20 (docs/factory-runs/credibility-fixes/BRIEF.md)
@@ -56,13 +56,15 @@ export default function Home() {
 
         <HeroSection {...HERO_DATA} />
 
-        <TechStackSection />
-
         <StatsSection stats={STATS} />
+
+        <ClientWorkSection />
 
         <ExpertiseSection />
 
-        <WorkSection />
+        <LabSection />
+
+        <TechStackSection />
 
         <Reveal direction='up' delay={0.1}>
           <ContactSection />

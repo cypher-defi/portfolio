@@ -16,9 +16,9 @@ const robotoMono = Roboto_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Enrique | Full-Stack Engineer",
+  title: "Cypher Digital | Production software by Enrique Ibarra",
   description:
-    "Backend-focused full-stack engineer building production-grade systems across cloud, mobile, and blockchain environments.",
+    "Web platforms, AI agents and smart contracts in TypeScript, Python and Solidity, from database to deployment.",
   icons: {
     icon: "/favicon.svg"
   }

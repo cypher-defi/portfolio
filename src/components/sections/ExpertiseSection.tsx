@@ -144,8 +144,6 @@ export const ExpertiseSection = () => {
             </h2>
             <p className="text-[#A8A8A8] text-sm max-w-sm md:text-right leading-relaxed">
               Four domains. One engineer.
-              <br className="hidden md:block" />
-              Production-grade, end to end.
             </p>
           </div>
         </motion.div>
