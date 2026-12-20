@@ -36,42 +36,37 @@ export default function LedgerlingDocs() {
           <div className='flex items-center gap-4 flex-wrap'>
             <Heading
               level='display-lg'
-              color='accent-purple'
+              color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
               Ledgerling
             </Heading>
-            <span className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               x402 Orchestration
             </span>
-            <span className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               TypeScript
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
             Orchestration engine for x402 micropayments. Ledgerling classifies
             natural-language requests into paid service calls, estimates costs
-            before charging, and executes them atomically: users are never
-            silently charged for partial work.
+            before charging, then executes them in order and stops at the first
+            failure, reporting exactly what was already charged: users are never
+            silently charged.
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
             {[
-              { label: "x402 Protocol", color: "purple" },
-              { label: "Micropayments", color: "purple" },
-              { label: "NLP Classification", color: "blue" },
-              { label: "TypeScript", color: "purple" },
-              { label: "Atomic Execution", color: "green" },
-              { label: "Orchestration", color: "blue" },
-              { label: "License: MIT", color: "green" }
-            ].map(({ label, color }) => {
-              const styles: Record<string, string> = {
-                blue: "bg-[rgba(167,200,255,0.1)] border-[rgba(167,200,255,0.3)] text-[#A7C8FF]",
-                green: "bg-[rgba(107,255,149,0.1)] border-[rgba(107,255,149,0.3)] text-[#6BFF95]",
-                purple: "bg-[rgba(195,166,255,0.1)] border-[rgba(195,166,255,0.3)] text-[#C3A6FF]"
-              }
+              { label: "x402 Protocol" },
+              { label: "Micropayments" },
+              { label: "Intent Classification" },
+              { label: "TypeScript" },
+              { label: "Fail-fast Execution" },
+              { label: "Orchestration" }
+            ].map(({ label }) => {
               return (
-                <span key={label} className={`px-3 py-1 border rounded-full text-sm ${styles[color]}`}>
+                <span key={label} className='px-3 py-1 border rounded-full text-sm bg-white/5 border-white/15 text-[#E5E5E5]'>
                   {label}
                 </span>
               )
@@ -80,18 +75,16 @@ export default function LedgerlingDocs() {
         </header>
 
         <section id='overview' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-purple' className='mb-8 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-8 flex items-center gap-3'>
             <OrchestrationIcon /> Overview
           </Heading>
 
-          <div className='mb-8 p-6 bg-[rgba(195,166,255,0.05)] border border-[rgba(195,166,255,0.2)] rounded-lg'>
+          <div className='mb-8 p-6 bg-white/[0.03] border border-white/10 rounded-lg'>
             <p className='text-[#E5E5E5] leading-relaxed'>
-              <strong className='text-[#C3A6FF]'>Core Guarantee:</strong> Ledgerling
-              ensures that a user is never charged for work that was not completed.
-              It classifies the intent of a natural-language request, determines
-              which paid services it maps to, presents a cost estimate, and only
-              charges after successful atomic execution: making x402 payments
-              safe and predictable for end users.
+              <strong className='text-[#E5E5E5]'>Core Guarantee:</strong> Ledgerling
+              never charges silently. It classifies the request, maps it to paid
+              services, shows a cost estimate for approval, then pays step by
+              step; if a step fails it stops and reports what earlier steps cost.
             </p>
           </div>
 
@@ -102,19 +95,19 @@ export default function LedgerlingDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>NLP Classification</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Intent Classification</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Natural-language requests are classified into structured service
-                  call graphs before any payment is issued.
+                  Natural-language requests are classified into an ordered list of
+                  paid service steps before any payment is issued.
                 </p>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Cost Estimation</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Cost Estimation</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   The engine calculates the total cost across all service calls
                   before execution, giving users full visibility into charges.
@@ -122,13 +115,12 @@ export default function LedgerlingDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>Atomic Execution</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Fail-fast Execution</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  All service calls in a request execute atomically: either
-                  everything succeeds and payment is collected, or nothing is
-                  charged.
+                  Steps run in order and stop at the first failure; the user is
+                  told which step failed and what was already charged.
                 </p>
               </Card>
             </motion.div>
@@ -136,7 +128,7 @@ export default function LedgerlingDocs() {
         </section>
 
         <section id='architecture' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-blue' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <ArchitectureIcon /> Architecture
           </Heading>
 
@@ -147,50 +139,48 @@ export default function LedgerlingDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>Classification Layer</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Classification Layer</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Natural-language intent parsing</li>
-                  <li>Service call graph generation</li>
-                  <li>Dependency resolution</li>
-                  <li>Ambiguity handling</li>
+                  <li>Phrase/keyword intent matching</li>
+                  <li>Service step list generation</li>
+                  <li>Match threshold + out-of-scope fallback</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Estimation Layer</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Estimation Layer</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Per-service cost lookup</li>
                   <li>Total cost aggregation</li>
                   <li>User confirmation gate</li>
-                  <li>Budget cap enforcement</li>
+                  <li>Cost warning above $0.10</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>Execution Layer</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Execution Layer</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Atomic service call dispatch</li>
+                  <li>Sequential dispatch with per-step timeout</li>
                   <li>x402 payment issuance</li>
-                  <li>Rollback on partial failure</li>
+                  <li>Halt on first failure</li>
                   <li>Result aggregation</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='red'>
-                <Heading level='h4' color='accent-red' className='mb-3'>Payment Layer (x402)</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Payment Layer (x402)</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>HTTP 402 protocol compliance</li>
-                  <li>Charge only on success</li>
-                  <li>Receipt storage</li>
-                  <li>Refund on failure</li>
+                  <li>A failed step is not charged (timeouts excepted)</li>
+                  <li>Per-session receipt view</li>
                 </ul>
               </Card>
             </motion.div>
@@ -198,7 +188,7 @@ export default function LedgerlingDocs() {
         </section>
 
         <section id='payment' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-green' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <AtomicIcon /> Payment Flow
           </Heading>
 
@@ -214,13 +204,13 @@ export default function LedgerlingDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'
           >
             {[
-              { step: "01", title: "Classify", desc: "NLP engine maps the request to a set of paid service calls.", glow: "purple" as const, color: "accent-purple" as const },
-              { step: "02", title: "Estimate", desc: "Total cost calculated and presented to the user before any charge.", glow: "blue" as const, color: "accent-blue" as const },
-              { step: "03", title: "Execute", desc: "Services dispatched atomically via x402 micropayments.", glow: "green" as const, color: "accent-green" as const },
-              { step: "04", title: "Settle", desc: "Payment collected only after successful completion. Failed work triggers a rollback.", glow: "red" as const, color: "accent-red" as const }
-            ].map(({ step, title, desc, glow, color }) => (
-              <motion.div key={step} variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-                <Card glow={glow}>
+              { step: "01", title: "Classify", desc: "The classifier maps the request to a set of paid service calls.", color: "primary" as const },
+              { step: "02", title: "Estimate", desc: "Total cost calculated and presented to the user before any charge.", color: "primary" as const },
+              { step: "03", title: "Execute", desc: "Services dispatched in order, each paid via x402.", color: "primary" as const },
+              { step: "04", title: "Settle", desc: "Each step settles as it completes; on failure execution stops and the user sees what was charged.", color: "primary" as const }
+            ].map(({ step, title, desc, color }) => (
+              <motion.div key={step} variants={fadeInUp}>
+                <Card>
                   <p className='text-[10px] tracking-[0.2em] text-[#757575] uppercase mb-2'>{step}</p>
                   <Heading level='h4' color={color} className='mb-3'>{title}</Heading>
                   <p className='text-sm text-[#E5E5E5]'>{desc}</p>
@@ -231,7 +221,7 @@ export default function LedgerlingDocs() {
         </section>
 
         <section id='security' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-purple' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <SecurityIcon /> Security & Guarantees
           </Heading>
 
@@ -242,26 +232,25 @@ export default function LedgerlingDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>User Protections</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>User Protections</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>No silent charges</li>
                   <li>Pre-execution cost disclosure</li>
-                  <li>Atomic all-or-nothing billing</li>
-                  <li>Budget cap enforcement</li>
+                  <li>Fail-fast billing with charge disclosure</li>
+                  <li>Cost warning above $0.10</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>Payment Integrity</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Payment Integrity</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>x402 receipt verification</li>
-                  <li>Tamper-evident charge log</li>
-                  <li>Idempotent execution</li>
-                  <li>Replay attack prevention</li>
+                  <li>Payment verification via CDP facilitator (paywall server)</li>
+                  <li>Idempotent wallet provisioning</li>
+                  <li>Endpoint-scoped facilitator JWTs</li>
                 </ul>
               </Card>
             </motion.div>

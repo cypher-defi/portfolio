@@ -47,70 +47,62 @@ export default function LendaFinanceDocs() {
           <div className='flex items-center gap-4 flex-wrap'>
             <Heading
               level='display-lg'
-              color='accent-green'
+              color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
               Lenda Finance
             </Heading>
-            <span className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Full Stack
             </span>
-            <span className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Live on Vercel
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
             A full-stack lending platform where users deposit real-world
             collateral (property, crypto, vehicles), borrow credit against it,
-            and track their financial position in real time. Built with a
-            FastAPI backend on PostgreSQL/AWS RDS and a Next.js 16 dashboard
+            and track their financial position. Built with a
+            FastAPI backend on PostgreSQL and a Next.js 16 dashboard
             with TanStack Query and NextAuth.js.
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95] hover:bg-[rgba(107,255,149,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               FastAPI
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF] hover:bg-[rgba(167,200,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Next.js 16
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF] hover:bg-[rgba(167,200,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               TypeScript
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95] hover:bg-[rgba(107,255,149,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
-              PostgreSQL / AWS RDS
+              PostgreSQL
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF] hover:bg-[rgba(195,166,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               TanStack Query
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF] hover:bg-[rgba(195,166,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               NextAuth.js
-            </a>
-            <a
-              href='https://opensource.org/licenses/MIT'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'
-            >
-              License: MIT
             </a>
           </div>
         </header>
@@ -119,7 +111,7 @@ export default function LendaFinanceDocs() {
         <section id='overview' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-8 flex items-center gap-3'
           >
             <BankIcon /> Core Features
@@ -132,61 +124,61 @@ export default function LendaFinanceDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }} className='h-full'>
-              <Card glow='green' className='h-full'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+            <motion.div variants={fadeInUp} className='h-full'>
+              <Card className='h-full'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Real-World Collateral
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Users deposit property, crypto, or vehicles as collateral.
-                  Each asset type carries its own depreciation rate: property
-                  1%, crypto 5%, car 10%.
+                  Each asset type carries its own loan-to-value ratio: property
+                  70%, crypto 50%, car 60%.
                 </p>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }} className='h-full'>
-              <Card glow='blue' className='h-full'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp} className='h-full'>
+              <Card className='h-full'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Credit Against Collateral
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Available credit equals total deposited assets minus
-                  outstanding loans. Users can only borrow up to their
+                  Available credit equals LTV-weighted collateral minus
+                  outstanding debt (principal + accrued interest). Users can
+                  only borrow up to their
                   available credit. Default interest rate: 5%.
                 </p>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }} className='h-full'>
-              <Card glow='purple' className='h-full'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+            <motion.div variants={fadeInUp} className='h-full'>
+              <Card className='h-full'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Financial Position Tracking
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Real-time dashboard tracks each user&apos;s position : 
+                  The dashboard shows each user&apos;s position:
                   collateral value, outstanding debt, available credit, and
                   repayment history across all loans.
                 </p>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }} className='h-full'>
-              <Card glow='green' className='h-full'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+            <motion.div variants={fadeInUp} className='h-full'>
+              <Card className='h-full'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Loan Lifecycle Management
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Full loan lifecycle: pending → approved → repaid. Supports
-                  partial and full repayments, plus batch repayment across
-                  multiple loans in a single request.
+                  Loan lifecycle: pending → active → repaid (or rejected /
+                  liquidated). Supports partial and full repayments.
                 </p>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }} className='h-full'>
-              <Card glow='blue' className='h-full'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp} className='h-full'>
+              <Card className='h-full'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Layered Architecture
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -197,9 +189,9 @@ export default function LendaFinanceDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }} className='h-full'>
-              <Card glow='purple' className='h-full'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+            <motion.div variants={fadeInUp} className='h-full'>
+              <Card className='h-full'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Secure Authentication
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -216,7 +208,7 @@ export default function LendaFinanceDocs() {
         <section id='architecture' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-blue'
+            color='primary'
             className='mb-4 flex items-center gap-3'
           >
             <ArchitectureIcon /> Architecture
@@ -235,32 +227,32 @@ export default function LendaFinanceDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-10'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Backend: FastAPI
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li><code className='text-[#6BFF95]'>main.py</code>: Controller layer (all endpoints)</li>
-                  <li><code className='text-[#6BFF95]'>service.py</code>: Business logic</li>
-                  <li><code className='text-[#6BFF95]'>repository.py</code>: Database queries</li>
-                  <li><code className='text-[#6BFF95]'>models.py</code>: SQLAlchemy ORM models</li>
-                  <li><code className='text-[#6BFF95]'>schemas.py</code>: Pydantic request/response schemas</li>
-                  <li><code className='text-[#6BFF95]'>rules.py</code>: Business rules (asset types, statuses)</li>
+                  <li><code className='text-[#E5E5E5]'>main.py</code>: Controller layer (all endpoints)</li>
+                  <li><code className='text-[#E5E5E5]'>service.py</code>: Business logic</li>
+                  <li><code className='text-[#E5E5E5]'>repository.py</code>: Database queries</li>
+                  <li><code className='text-[#E5E5E5]'>models.py</code>: SQLAlchemy ORM models</li>
+                  <li><code className='text-[#E5E5E5]'>schemas.py</code>: Pydantic request/response schemas</li>
+                  <li><code className='text-[#E5E5E5]'>rules.py</code>: Business rules (asset types, statuses)</li>
                   <li>Alembic for database migrations</li>
                   <li>Pytest test suite</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Frontend: Next.js 16
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Auth-protected <code className='text-[#A7C8FF]'>(dashboard)</code> route group</li>
-                  <li>Pages: Overview, Users, Assets, Loans, Settings</li>
+                  <li>Auth-protected <code className='text-[#E5E5E5]'>(dashboard)</code> route group</li>
+                  <li>Pages: Overview, Assets, Loans, Settings</li>
                   <li>TanStack Query hooks for server state</li>
                   <li>Axios service layer for all API calls</li>
                   <li>Recharts for data visualizations</li>
@@ -272,7 +264,7 @@ export default function LendaFinanceDocs() {
             </motion.div>
           </motion.div>
 
-          <Heading level='h4' color='accent-green' className='mb-4'>
+          <Heading level='h4' color='primary' className='mb-4'>
             Tech Stack
           </Heading>
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0'>
@@ -285,55 +277,55 @@ export default function LendaFinanceDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>API Framework</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>API Framework</Td>
                   <Td>FastAPI</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>ORM</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>ORM</Td>
                   <Td>SQLAlchemy + Alembic migrations</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Validation</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Validation</Td>
                   <Td>Pydantic (request/response + settings)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Database</Td>
-                  <Td>PostgreSQL on AWS RDS</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Database</Td>
+                  <Td>PostgreSQL</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Auth (backend)</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Auth (backend)</Td>
                   <Td>Passlib + bcrypt (password hashing)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Frontend Framework</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Frontend Framework</Td>
                   <Td>Next.js 16: App Router</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Language</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Language</Td>
                   <Td>TypeScript</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Styling</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Styling</Td>
                   <Td>Tailwind CSS v4</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>State Management</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>State Management</Td>
                   <Td>TanStack Query (server state)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Auth (frontend)</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Auth (frontend)</Td>
                   <Td>NextAuth.js v4: Credentials + JWT</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Charts</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Charts</Td>
                   <Td>Recharts</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>HTTP Client</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>HTTP Client</Td>
                   <Td>Axios</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Deployment</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Deployment</Td>
                   <Td>Vercel (frontend)</Td>
                 </Tr>
               </TBody>
@@ -345,14 +337,14 @@ export default function LendaFinanceDocs() {
         <section id='api' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-purple'
+            color='primary'
             className='mb-4 flex items-center gap-3'
           >
             <CodeIcon /> API Reference
           </Heading>
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
             All endpoints are defined in the FastAPI backend. Authentication
-            uses a POST to <code className='text-[#A7C8FF]'>/auth/login</code>{" "}
+            uses a POST to <code className='text-[#E5E5E5]'>/auth/login</code>{" "}
             which returns a token used for protected routes.
           </p>
 
@@ -367,59 +359,59 @@ export default function LendaFinanceDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='text-[#FFC36B]'>POST</Td>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/auth/login</Td>
+                  <Td className='text-[#E5E5E5]'>POST</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/auth/register</Td>
+                  <Td>Create account</Td>
+                </Tr>
+                <Tr>
+                  <Td className='text-[#E5E5E5]'>POST</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/auth/login</Td>
                   <Td>Authenticate user (email + password)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='text-[#6BFF95]'>POST</Td>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/users</Td>
-                  <Td>Register a new user</Td>
+                  <Td className='text-[#E5E5E5]'>GET</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/auth/me</Td>
+                  <Td>Current user</Td>
                 </Tr>
                 <Tr>
-                  <Td className='text-[#A7C8FF]'>GET</Td>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/users</Td>
-                  <Td>List all users</Td>
+                  <Td className='text-[#E5E5E5]'>POST</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/assets/preview</Td>
+                  <Td>Valuation dry-run (not saved)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='text-[#A7C8FF]'>GET</Td>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/users/{`{user_id}`}</Td>
-                  <Td>Get user by ID</Td>
-                </Tr>
-                <Tr>
-                  <Td className='text-[#6BFF95]'>POST</Td>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/assets</Td>
+                  <Td className='text-[#E5E5E5]'>POST</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/assets</Td>
                   <Td>Deposit a new asset</Td>
                 </Tr>
                 <Tr>
-                  <Td className='text-[#A7C8FF]'>GET</Td>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/assets</Td>
-                  <Td>List all assets</Td>
+                  <Td className='text-[#E5E5E5]'>GET</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/assets</Td>
+                  <Td>List the current user&apos;s assets</Td>
                 </Tr>
                 <Tr>
-                  <Td className='text-[#6BFF95]'>POST</Td>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/borrow</Td>
-                  <Td>Request a loan against available credit</Td>
+                  <Td className='text-[#E5E5E5]'>POST</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/loans/evaluate</Td>
+                  <Td>Risk-engine dry-run (not saved)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='text-[#A7C8FF]'>GET</Td>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/loans</Td>
-                  <Td>List all loans</Td>
+                  <Td className='text-[#E5E5E5]'>POST</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/loans</Td>
+                  <Td>Request a loan</Td>
                 </Tr>
                 <Tr>
-                  <Td className='text-[#6BFF95]'>POST</Td>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/repay/{`{loan_id}`}</Td>
-                  <Td>Repay a loan (partial or full)</Td>
+                  <Td className='text-[#E5E5E5]'>GET</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/loans</Td>
+                  <Td>List the current user&apos;s loans</Td>
                 </Tr>
                 <Tr>
-                  <Td className='text-[#6BFF95]'>POST</Td>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/repay/batch</Td>
-                  <Td>Batch repay multiple loans</Td>
+                  <Td className='text-[#E5E5E5]'>POST</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/loans/{`{loan_id}`}/repay</Td>
+                  <Td>Repay (partial or full)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='text-[#A7C8FF]'>GET</Td>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/positions/{`{user_id}`}</Td>
-                  <Td>Get user&apos;s full financial position</Td>
+                  <Td className='text-[#E5E5E5]'>GET</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/position</Td>
+                  <Td>Current user&apos;s financial position</Td>
                 </Tr>
               </TBody>
             </Table>
@@ -430,7 +422,7 @@ export default function LendaFinanceDocs() {
         <section id='data-model' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-4 flex items-center gap-3'
           >
             <TestIcon /> Data Model
@@ -448,54 +440,61 @@ export default function LendaFinanceDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-3 gap-6 mb-10'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   users
                 </Heading>
                 <ul className='space-y-1 text-sm text-[#E5E5E5]'>
-                  <li><code className='text-[#6BFF95]'>id</code>: Primary key</li>
-                  <li><code className='text-[#6BFF95]'>name</code>: Full name</li>
-                  <li><code className='text-[#6BFF95]'>email</code>: Unique identifier</li>
-                  <li><code className='text-[#6BFF95]'>password_hash</code>: bcrypt hash</li>
+                  <li><code className='text-[#E5E5E5]'>id</code>: Primary key</li>
+                  <li><code className='text-[#E5E5E5]'>name</code>: Full name</li>
+                  <li><code className='text-[#E5E5E5]'>email</code>: Unique identifier</li>
+                  <li><code className='text-[#E5E5E5]'>password_hash</code>: bcrypt hash</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   assets
                 </Heading>
                 <ul className='space-y-1 text-sm text-[#E5E5E5]'>
-                  <li><code className='text-[#A7C8FF]'>id</code>: Primary key</li>
-                  <li><code className='text-[#A7C8FF]'>user_id</code>: FK → users</li>
-                  <li><code className='text-[#A7C8FF]'>type</code>: property | crypto | car</li>
-                  <li><code className='text-[#A7C8FF]'>value</code>: Deposited value</li>
-                  <li><code className='text-[#A7C8FF]'>created_at</code>: Timestamp</li>
+                  <li><code className='text-[#E5E5E5]'>id</code>: Primary key</li>
+                  <li><code className='text-[#E5E5E5]'>user_id</code>: FK → users</li>
+                  <li><code className='text-[#E5E5E5]'>type</code>: property | crypto | car</li>
+                  <li><code className='text-[#E5E5E5]'>value</code>: Deposited value</li>
+                  <li><code className='text-[#E5E5E5]'>appraised_value</code>: value × LTV</li>
+                  <li><code className='text-[#E5E5E5]'>ltv_ratio</code>: Per asset type</li>
+                  <li><code className='text-[#E5E5E5]'>status</code>: active | locked | rejected</li>
+                  <li><code className='text-[#E5E5E5]'>created_at</code>: Timestamp</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   loans
                 </Heading>
                 <ul className='space-y-1 text-sm text-[#E5E5E5]'>
-                  <li><code className='text-[#C3A6FF]'>id</code>: Primary key</li>
-                  <li><code className='text-[#C3A6FF]'>user_id</code>: FK → users</li>
-                  <li><code className='text-[#C3A6FF]'>amount</code>: Loan principal</li>
-                  <li><code className='text-[#C3A6FF]'>amount_repaid</code>: Running repayment</li>
-                  <li><code className='text-[#C3A6FF]'>interest_rate</code>: Default 5%</li>
-                  <li><code className='text-[#C3A6FF]'>status</code>: pending | approved | repaid</li>
-                  <li><code className='text-[#C3A6FF]'>created_at</code>: Timestamp</li>
+                  <li><code className='text-[#E5E5E5]'>id</code>: Primary key</li>
+                  <li><code className='text-[#E5E5E5]'>user_id</code>: FK → users</li>
+                  <li><code className='text-[#E5E5E5]'>amount</code>: Loan principal</li>
+                  <li><code className='text-[#E5E5E5]'>amount_repaid</code>: Running repayment</li>
+                  <li><code className='text-[#E5E5E5]'>accrued_interest</code>: Interest owed</li>
+                  <li><code className='text-[#E5E5E5]'>interest_rate</code>: Default 5%</li>
+                  <li><code className='text-[#E5E5E5]'>status</code>: pending | active | repaid | rejected | liquidated</li>
+                  <li><code className='text-[#E5E5E5]'>health_factor_snapshot</code>: At origination</li>
+                  <li><code className='text-[#E5E5E5]'>created_at</code>: Timestamp</li>
+                  <li><code className='text-[#E5E5E5]'>activated_at</code>: Timestamp</li>
+                  <li><code className='text-[#E5E5E5]'>repaid_at</code>: Timestamp</li>
                 </ul>
               </Card>
             </motion.div>
           </motion.div>
 
-          <Heading level='h4' color='accent-blue' className='mb-4'>
+          <Heading level='h4' color='primary' className='mb-4'>
             Business Rules
           </Heading>
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0'>
@@ -508,31 +507,35 @@ export default function LendaFinanceDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Allowed asset types</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Allowed asset types</Td>
                   <Td>property, crypto, car</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Depreciation: property</Td>
-                  <Td>1% per period</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>LTV: property</Td>
+                  <Td>70% (liquidation threshold 85%)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Depreciation: crypto</Td>
-                  <Td>5% per period</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>LTV: crypto</Td>
+                  <Td>50% (liquidation threshold 65%)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Depreciation: car</Td>
-                  <Td>10% per period</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>LTV: car</Td>
+                  <Td>60% (liquidation threshold 75%)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#FFC36B]'>Default interest rate</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Default interest rate</Td>
                   <Td>5%</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#C3A6FF]'>Available credit formula</Td>
-                  <Td>Total deposited assets − total outstanding loans</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Available credit formula</Td>
+                  <Td>Σ(stated value × LTV) − outstanding debt</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#FF6B6B]'>Borrow limit</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Health factor</Td>
+                  <Td>Eligible collateral / debt ≥ 1.0 (checked at origination)</Td>
+                </Tr>
+                <Tr>
+                  <Td className='font-medium text-[#E5E5E5]'>Borrow limit</Td>
                   <Td>Users cannot borrow beyond their available credit</Td>
                 </Tr>
               </TBody>
@@ -544,7 +547,7 @@ export default function LendaFinanceDocs() {
         <section id='deployment' className='py-20'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <SecurityIcon /> Deployment
@@ -557,9 +560,9 @@ export default function LendaFinanceDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Frontend
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -570,25 +573,25 @@ export default function LendaFinanceDocs() {
                       href='https://lenda-finance.vercel.app/'
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='text-[#6BFF95] hover:underline'
+                      className='text-[#E5E5E5] hover:underline'
                     >
                       lenda-finance.vercel.app
                     </a>
                   </li>
                   <li>Next.js 16 App Router + Turbopack</li>
-                  <li>Environment: NEXT_PUBLIC_API_URL, NEXTAUTH_URL, NEXTAUTH_SECRET</li>
+                  <li>Environment: API_URL, NEXT_PUBLIC_API_URL, NEXTAUTH_URL, NEXTAUTH_SECRET</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Backend & Database
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>FastAPI served via Uvicorn</li>
-                  <li>PostgreSQL on AWS RDS</li>
+                  <li>PostgreSQL</li>
                   <li>Alembic migrations for schema management</li>
                   <li>Environment: DATABASE_URL, SECRET_KEY, FRONTEND_URL</li>
                 </ul>

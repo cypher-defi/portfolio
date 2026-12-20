@@ -46,42 +46,43 @@ export default function VaultForgeDocs() {
           <div className='flex items-center gap-4 flex-wrap'>
             <Heading
               level='display-lg'
-              color='accent-blue'
+              color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
               VaultForge
             </Heading>
-            <span className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Multi-Tier Savings Protocol
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
-            A comprehensive multi-tier crypto savings system with lock periods,
-            tiered APY rates, and penalty redistribution mechanisms.
+            A multi-tier, multi-token savings system with lock periods, per-tier
+            rates that size early-exit penalties, and penalty redistribution to
+            remaining depositors.
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF] hover:bg-[rgba(167,200,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               DeFi
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF] hover:bg-[rgba(195,166,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Savings
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(255,149,0,0.1)] border border-[rgba(255,149,0,0.3)] rounded-full text-sm text-[#FF9500] hover:bg-[rgba(255,149,0,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Tiered
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95] hover:bg-[rgba(107,255,149,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               ERC-20
             </a>
@@ -89,17 +90,9 @@ export default function VaultForgeDocs() {
               href='https://getfoundry.sh/'
               target='_blank'
               rel='noopener noreferrer'
-              className='px-3 py-1 bg-[rgba(255,107,107,0.1)] border border-[rgba(255,107,107,0.3)] rounded-full text-sm text-[#FF6B6B] hover:bg-[rgba(255,107,107,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Tested With Foundry
-            </a>
-            <a
-              href='https://opensource.org/licenses/MIT'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'
-            >
-              License: MIT
             </a>
           </div>
         </header>
@@ -107,7 +100,7 @@ export default function VaultForgeDocs() {
         <section id='overview' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-blue'
+            color='primary'
             className='mb-8 flex items-center gap-3'
           >
             <TierIcon /> Key Features
@@ -120,33 +113,33 @@ export default function VaultForgeDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Four-Tier System
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Flexible four-tier vault structure with varying lock periods
-                  and corresponding APY incentives.
+                  Four tiers (no lock, 30, 90, 180 days) with configured rates of
+                  0/2/5/8%.
                 </p>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Lock Period Protection
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Configurable lock durations enforce savings discipline while
-                  maximizing yield for committed capital.
+                  Owner-configurable lock durations; early exit forfeits 50% of
+                  the tier&apos;s accrued-interest amount to the pool.
                 </p>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Penalty Redistribution
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -161,7 +154,7 @@ export default function VaultForgeDocs() {
         <section id='tiers' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <BankIcon /> Vault Tiers
@@ -174,30 +167,33 @@ export default function VaultForgeDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Tier Configuration
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Tier 1: 30-day lock</li>
-                  <li>Tier 2: 90-day lock</li>
-                  <li>Tier 3: 180-day lock</li>
-                  <li>Tier 4: 365-day lock</li>
+                  <li>Tier 0: no lock (0%)</li>
+                  <li>Tier 1: 30 days (2%)</li>
+                  <li>Tier 2: 90 days (5%)</li>
+                  <li>Tier 3: 180 days (8%)</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
-                  APY Structure
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
+                  Rate &amp; Penalty Structure
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Higher APY for longer locks</li>
-                  <li>Penalty scaling with tiers</li>
-                  <li>Operator commission tracking</li>
-                  <li>Dynamic reward distribution</li>
+                  <li>
+                    Higher configured rate for longer locks (sets the penalty
+                    basis)
+                  </li>
+                  <li>Flat 50%-of-accrued-interest penalty</li>
+                  <li>Referral codes (referrer recorded per position)</li>
+                  <li>Penalties raise share value for all depositors of that token</li>
                 </ul>
               </Card>
             </motion.div>
@@ -207,7 +203,7 @@ export default function VaultForgeDocs() {
         <section id='security' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-red'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <SecurityIcon /> Security Architecture
@@ -220,20 +216,17 @@ export default function VaultForgeDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Protection Mechanisms
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>
-                    <i>Lock Time Enforcement</i> on withdrawals
+                    <i>Lock-end check</i> on withdrawal; early exit penalised
                   </li>
                   <li>
                     <i>Penalty Validation</i> calculations
-                  </li>
-                  <li>
-                    <i>State Consistency</i> checks
                   </li>
                   <li>
                     <i>Access Control</i> enforcement
@@ -242,16 +235,15 @@ export default function VaultForgeDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='red'>
-                <Heading level='h4' color='accent-red' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Risk Mitigation
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Premature withdrawal prevention</li>
+                  <li>Early-withdrawal penalty (50% of accrued interest)</li>
                   <li>Penalty calculation integrity</li>
-                  <li>Reward distribution safety</li>
-                  <li>Commission tracking accuracy</li>
+                  <li>distributeYield restricted to Bank and reentrancy-guarded</li>
                 </ul>
               </Card>
             </motion.div>
@@ -261,10 +253,10 @@ export default function VaultForgeDocs() {
         <section id='testing' className='py-20'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
-            <TestIcon /> Comprehensive Testing
+            <TestIcon /> Testing
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
@@ -276,39 +268,30 @@ export default function VaultForgeDocs() {
             <Table>
               <THead>
                 <Tr isHeader={true}>
-                  <Th>Test Category</Th>
-                  <Th>Count</Th>
-                  <Th>Coverage</Th>
+                  <Th>Test Suite</Th>
+                  <Th>Tests</Th>
                 </Tr>
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#FFC36B]'>
-                    Tier Operations
-                  </Td>
-                  <Td>40+</Td>
-                  <Td>Deposits, withdrawals per tier</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Bank</Td>
+                  <Td>25</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>
-                    Lock Period Logic
-                  </Td>
-                  <Td>30+</Td>
-                  <Td>Time validation, enforcement</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>VaultManager</Td>
+                  <Td>29</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>
-                    Withdrawal Management
-                  </Td>
-                  <Td>25+</Td>
-                  <Td>Early exit, penalty processing</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>TierManager</Td>
+                  <Td>48</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#C3A6FF]'>
-                    Penalty Calculations
-                  </Td>
-                  <Td>15+</Td>
-                  <Td>Scaling, distribution, edge cases</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Integration</Td>
+                  <Td>13</Td>
+                </Tr>
+                <Tr>
+                  <Td className='font-medium text-[#E5E5E5]'>Total</Td>
+                  <Td>115</Td>
                 </Tr>
               </TBody>
             </Table>

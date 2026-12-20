@@ -74,7 +74,7 @@ export const TestIcon = () => (
 
 // --- PROTOCOL-SPECIFIC ICONS ---
 
-// Meridian Vault / VaultForge Icons
+// Meridian Finance / VaultForge Icons
 export const VaultIcon = () => (
   <Icon icon="mdi:safe" className="w-6 h-6" />
 )
@@ -105,23 +105,6 @@ export const RoyaltyIcon = () => (
   <Icon icon="mdi:star" className="w-8 h-8" />
 )
 
-// RWA Stablecoin Icons
-export const PropertyIcon = () => (
-  <Icon icon="mdi:home-city" className="w-6 h-6" />
-)
-
-export const CollateralIcon = () => (
-  <Icon icon="mdi:wallet" className="w-8 h-8" />
-)
-
-export const IncomeIcon = () => (
-  <Icon icon="mdi:trending-up" className="w-8 h-8" />
-)
-
-export const WhitelistIcon = () => (
-  <Icon icon="mdi:check-circle" className="w-8 h-8" />
-)
-
 // SwapHub DEX Icons
 export const SwapIcon = () => (
   <Icon icon="mdi:swap-horizontal" className="w-6 h-6" />
@@ -139,19 +122,6 @@ export const RouterIcon = () => (
   <Icon icon="mdi:routes" className="w-8 h-8" />
 )
 
-// Token Launchpad Icons
-export const PriceIcon = () => (
-  <Icon icon="mdi:currency-usd" className="w-8 h-8" />
-)
-
-export const ClockIcon = () => (
-  <Icon icon="mdi:clock-outline" className="w-8 h-8" />
-)
-
-export const RefundIcon = () => (
-  <Icon icon="mdi:refresh" className="w-8 h-8" />
-)
-
 // VaultForge Icons
 export const TierIcon = () => (
   <Icon icon="mdi:layers" className="w-8 h-8" />
@@ -161,21 +131,9 @@ export const GasIcon = () => (
   <Icon icon="mdi:gas-station" className="w-8 h-8" />
 )
 
-// ArbWave Icons
-export const WaveIcon = () => (
-  <Icon icon="mdi:wave" className="w-6 h-6" />
-)
-
-export const FlashIcon = () => (
-  <Icon icon="mdi:lightning-bolt" className="w-8 h-8" />
-)
-
+// Shared Icons
 export const ArchitectureIcon = () => (
   <Icon icon="mdi:sitemap" className="w-8 h-8" />
-)
-
-export const StrategyIcon = () => (
-  <Icon icon="mdi:strategy" className="w-8 h-8" />
 )
 
 // MEV Liquidation Engine Icons

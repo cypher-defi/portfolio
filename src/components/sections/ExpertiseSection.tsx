@@ -47,7 +47,7 @@ const ITEMS: ExpertiseItem[] = [
     icon: <FullStackIcon />,
     title: "Full Stack Development",
     description:
-      "End-to-end applications with Next.js frontends, FastAPI backends, PostgreSQL and Supabase databases, and AWS cloud infrastructure.",
+      "End-to-end applications with Next.js frontends, FastAPI backends, PostgreSQL and Supabase databases, deployed on Vercel and Railway.",
     tags: ["TypeScript", "React", "React Native", "Next.js", "Python", "Node.js", "SQL", "Prisma"]
   },
   {
@@ -55,24 +55,24 @@ const ITEMS: ExpertiseItem[] = [
     icon: <AIAgentIcon />,
     title: "AI Agent Infrastructure",
     description:
-      "On-chain payment gateways (x402), autonomous agent marketplaces, SDK tooling for predictions markets, and NLP-driven payment orchestration.",
-    tags: ["x402", "TypeScript", "Solana", "ERC-4337"]
+      "x402-style payment gateways, client SDK tooling for prediction markets, and fail-fast orchestration of paid agent services.",
+    tags: ["x402", "TypeScript", "Solana"]
   },
   {
     number: "03",
     icon: <ObservabilityIcon />,
     title: "Security & Observability",
     description:
-      "Foundry test suites, Slither static analysis, event-driven indexers, Grafana monitoring dashboards, and multi-sig Timelock governance.",
-    tags: ["Slither", "Grafana", "Timelock", "viem"]
+      "Foundry test suites, event-driven indexers, Grafana monitoring dashboards, and multi-sig Timelock governance.",
+    tags: ["Foundry", "Grafana", "Timelock", "viem"]
   },
   {
     number: "04",
     icon: <SmartContractsIcon />,
     title: "Smart Contracts & DeFi",
     description:
-      "ERC-4626 vaults, isolated lending markets, DEX infrastructure, and flash loan systems. Solidity and Rust deployed across EVM-compatible chains.",
-    tags: ["Solidity", "Foundry", "EVM", "Rust"]
+      "ERC-4626 vaults, isolated lending markets and DEX infrastructure. Solidity deployed across EVM-compatible chains.",
+    tags: ["Solidity", "Foundry", "EVM"]
   }
 ]
 
@@ -144,8 +144,6 @@ export const ExpertiseSection = () => {
             </h2>
             <p className="text-[#A8A8A8] text-sm max-w-sm md:text-right leading-relaxed">
               Four domains. One engineer.
-              <br className="hidden md:block" />
-              Production-grade, end to end.
             </p>
           </div>
         </motion.div>

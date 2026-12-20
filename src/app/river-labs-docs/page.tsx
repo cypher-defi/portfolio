@@ -12,7 +12,7 @@ import {
   RocketIcon,
   AIIcon,
   UIIcon,
-  AgentIcon,
+  DocsIcon,
   SecurityIcon
 } from "@/components/icons"
 
@@ -38,39 +38,34 @@ export default function RiverLabsDocs() {
           <div className='flex items-center gap-4 flex-wrap'>
             <Heading
               level='display-lg'
-              color='accent-purple'
+              color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
               River Labs
             </Heading>
-            <span className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF]'>
-              AI Platform
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
+              AI Consultancy
             </span>
-            <span className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Live
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
-            AI-powered platform for autonomous agent infrastructure and tooling.
-            A full-stack Next.js application with a production-grade interface,
-            designed to help teams build, deploy, and manage AI agents at scale.
+            Website for River Labs, an AI consultancy: diagnostics, custom
+            systems and AI training. A full-stack Next.js application with a
+            responsive, multilingual (PT/EN/ES) interface. It presents the
+            firm&apos;s services and runs the free diagnostic and contact intake.
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
             {[
-              { label: "Next.js", color: "purple" },
-              { label: "TailwindCSS", color: "purple" },
-              { label: "AI Agents", color: "blue" },
-              { label: "TypeScript", color: "purple" },
-              { label: "Live", color: "green" }
-            ].map(({ label, color }) => {
-              const styles: Record<string, string> = {
-                blue: "bg-[rgba(167,200,255,0.1)] border-[rgba(167,200,255,0.3)] text-[#A7C8FF]",
-                green: "bg-[rgba(107,255,149,0.1)] border-[rgba(107,255,149,0.3)] text-[#6BFF95]",
-                purple: "bg-[rgba(195,166,255,0.1)] border-[rgba(195,166,255,0.3)] text-[#C3A6FF]"
-              }
+              { label: "Next.js" },
+              { label: "TailwindCSS" },
+              { label: "TypeScript" },
+              { label: "Live" }
+            ].map(({ label }) => {
               return (
-                <span key={label} className={`px-3 py-1 border rounded-full text-sm ${styles[color]}`}>
+                <span key={label} className='px-3 py-1 border rounded-full text-sm bg-white/5 border-white/15 text-[#E5E5E5]'>
                   {label}
                 </span>
               )
@@ -79,22 +74,22 @@ export default function RiverLabsDocs() {
         </header>
 
         <section id='overview' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-purple' className='mb-8 flex items-center gap-3'>
-            <AgentIcon /> Overview
+          <Heading level='h2' color='primary' className='mb-8 flex items-center gap-3'>
+            <DocsIcon /> Overview
           </Heading>
 
-          <div className='mb-8 p-6 bg-[rgba(195,166,255,0.05)] border border-[rgba(195,166,255,0.2)] rounded-lg'>
+          <div className='mb-8 p-6 bg-white/[0.03] border border-white/10 rounded-lg'>
             <p className='text-[#E5E5E5] leading-relaxed'>
-              <strong className='text-[#C3A6FF]'>Mission:</strong> River Labs
-              provides the infrastructure layer for teams building with autonomous
-              agents. The platform offers tooling, documentation, and deployment
-              utilities that make agent development faster and more reliable : 
+              <strong className='text-[#E5E5E5]'>Mission:</strong> River Labs
+              is an AI consultancy: diagnostics, custom systems built inside the
+              client&apos;s infrastructure, and AI training. This site presents
+              those services in PT/EN/ES and runs the free diagnostic intake,
               available live at{" "}
               <a
                 href='https://www.riverlabs-ai.com/'
                 target='_blank'
                 rel='noopener noreferrer'
-                className='text-[#C3A6FF] hover:underline'
+                className='text-[#E5E5E5] hover:underline'
               >
                 riverlabs-ai.com
               </a>
@@ -109,32 +104,30 @@ export default function RiverLabsDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>Agent Infrastructure</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Diagnostic Intake</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Tools and primitives for building, deploying, and scaling
-                  autonomous agents in production environments.
+                  Multi-step diagnostic form (lib/diagnostic-steps.ts) posted to
+                  /api/diagnostic-free and emailed via Nodemailer.
                 </p>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Production-Grade UI</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Responsive UI</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Clean, responsive Next.js interface built for developer
-                  productivity and clear information architecture.
+                  Multilingual Next.js interface (app/[lang], PT/EN/ES).
                 </p>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>Live Platform</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Live Platform</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Deployed and accessible at riverlabs-ai.com: a fully
-                  operational platform serving real users.
+                  Deployed at riverlabs-ai.com.
                 </p>
               </Card>
             </motion.div>
@@ -142,7 +135,7 @@ export default function RiverLabsDocs() {
         </section>
 
         <section id='architecture' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-blue' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <ArchitectureIcon /> Architecture
           </Heading>
 
@@ -153,9 +146,9 @@ export default function RiverLabsDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>Frontend</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Frontend</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Next.js App Router</li>
                   <li>TailwindCSS styling system</li>
@@ -165,9 +158,9 @@ export default function RiverLabsDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Deployment</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Deployment</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Vercel deployment pipeline</li>
                   <li>Custom domain (riverlabs-ai.com)</li>
@@ -180,7 +173,7 @@ export default function RiverLabsDocs() {
         </section>
 
         <section id='features' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-green' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <RocketIcon /> Features
           </Heading>
 
@@ -191,26 +184,26 @@ export default function RiverLabsDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>Agent Tooling</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Services and Intake</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Agent configuration management</li>
-                  <li>Deployment utilities</li>
-                  <li>Monitoring integrations</li>
-                  <li>SDK documentation</li>
+                  <li>Free diagnostic flow (/[lang]/diagnostic)</li>
+                  <li>Contact form to email (Nodemailer)</li>
+                  <li>Case studies and articles (/[lang]/cases, /conteudo/artigos)</li>
+                  <li>AI training page (/[lang]/capacitacao)</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Platform Interface</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Site Structure</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Clean dashboard design</li>
-                  <li>Documentation portal</li>
-                  <li>Developer resources</li>
-                  <li>API reference</li>
+                  <li>Localized routes PT/EN/ES</li>
+                  <li>Client study pages</li>
+                  <li>SEO: sitemap.ts, robots.ts, OG image</li>
+                  <li>Privacy page</li>
                 </ul>
               </Card>
             </motion.div>
@@ -218,7 +211,7 @@ export default function RiverLabsDocs() {
         </section>
 
         <section id='stack' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-purple' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <UIIcon /> Tech Stack
           </Heading>
 
@@ -230,13 +223,13 @@ export default function RiverLabsDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'
           >
             {[
-              { name: "Next.js", desc: "React framework with App Router", glow: "purple" as const, color: "accent-purple" as const },
-              { name: "TailwindCSS", desc: "Utility-first styling", glow: "purple" as const, color: "accent-purple" as const },
-              { name: "TypeScript", desc: "Type-safe development", glow: "blue" as const, color: "accent-blue" as const },
-              { name: "Vercel", desc: "Production deployment", glow: "green" as const, color: "accent-green" as const }
-            ].map(({ name, desc, glow, color }) => (
-              <motion.div key={name} variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-                <Card glow={glow}>
+              { name: "Next.js", desc: "React framework with App Router", color: "primary" as const },
+              { name: "TailwindCSS", desc: "Utility-first styling", color: "primary" as const },
+              { name: "TypeScript", desc: "Type-safe development", color: "primary" as const },
+              { name: "Vercel", desc: "Production deployment", color: "primary" as const }
+            ].map(({ name, desc, color }) => (
+              <motion.div key={name} variants={fadeInUp}>
+                <Card>
                   <Heading level='h4' color={color} className='mb-2'>{name}</Heading>
                   <p className='text-sm text-[#E5E5E5]'>{desc}</p>
                 </Card>

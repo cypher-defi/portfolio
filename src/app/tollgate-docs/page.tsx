@@ -37,42 +37,36 @@ export default function TollgateDocs() {
           <div className='flex items-center gap-4 flex-wrap'>
             <Heading
               level='display-lg'
-              color='accent-blue'
+              color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
               Tollgate
             </Heading>
-            <span className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               AI Agent Infrastructure
             </span>
-            <span className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF]'>
-              Base Network
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
+              Base Sepolia
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
             Pay-per-use WireGuard VPN gateway for autonomous agents. No
             subscriptions, no pre-auth: each access is gated by a USDC
-            micropayment verified on Base, enabling agents to purchase network
-            access atomically without human intervention.
+            micropayment verified on Base Sepolia, enabling agents to purchase
+            network access programmatically without human intervention.
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
             {[
-              { label: "AI Agents", color: "blue" },
-              { label: "x402 Payments", color: "blue" },
-              { label: "WireGuard", color: "blue" },
-              { label: "Base", color: "blue" },
-              { label: "USDC", color: "green" },
-              { label: "TypeScript", color: "purple" },
-              { label: "License: MIT", color: "green" }
-            ].map(({ label, color }) => {
-              const styles: Record<string, string> = {
-                blue: "bg-[rgba(167,200,255,0.1)] border-[rgba(167,200,255,0.3)] text-[#A7C8FF]",
-                green: "bg-[rgba(107,255,149,0.1)] border-[rgba(107,255,149,0.3)] text-[#6BFF95]",
-                purple: "bg-[rgba(195,166,255,0.1)] border-[rgba(195,166,255,0.3)] text-[#C3A6FF]"
-              }
+              { label: "AI Agents" },
+              { label: "x402-style 402 challenge (tx-hash proof)" },
+              { label: "WireGuard" },
+              { label: "Base Sepolia" },
+              { label: "USDC" },
+              { label: "TypeScript" }
+            ].map(({ label }) => {
               return (
-                <span key={label} className={`px-3 py-1 border rounded-full text-sm ${styles[color]}`}>
+                <span key={label} className='px-3 py-1 border rounded-full text-sm bg-white/5 border-white/15 text-[#E5E5E5]'>
                   {label}
                 </span>
               )
@@ -81,16 +75,16 @@ export default function TollgateDocs() {
         </header>
 
         <section id='overview' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-blue' className='mb-8 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-8 flex items-center gap-3'>
             <AgentIcon /> Overview
           </Heading>
 
-          <div className='mb-8 p-6 bg-[rgba(167,200,255,0.05)] border border-[rgba(167,200,255,0.2)] rounded-lg'>
+          <div className='mb-8 p-6 bg-white/[0.03] border border-white/10 rounded-lg'>
             <p className='text-[#E5E5E5] leading-relaxed'>
-              <strong className='text-[#A7C8FF]'>Core Concept:</strong> Tollgate
+              <strong className='text-[#E5E5E5]'>Core Concept:</strong> Tollgate
               removes the need for pre-registered credentials or subscriptions when
               autonomous agents need network access. Each WireGuard session is
-              unlocked only after a USDC micropayment is verified on Base: making
+              unlocked only after a USDC micropayment is verified on Base Sepolia: making
               network access a composable, payable primitive for AI agents.
             </p>
           </div>
@@ -102,9 +96,9 @@ export default function TollgateDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Pay-Per-Use Access
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -114,21 +108,21 @@ export default function TollgateDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
-                  Atomic Verification
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
+                  Verify Before Provision
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Payment is verified on-chain before the WireGuard tunnel is
-                  provisioned. No partial access, no trust required.
+                  provisioned. Verification reads the tx receipt via Alchemy RPC.
                 </p>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Agent-Native Design
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -141,14 +135,14 @@ export default function TollgateDocs() {
         </section>
 
         <section id='architecture' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-blue' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <ArchitectureIcon /> Architecture
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            Tollgate combines a WireGuard VPN layer with an x402 payment
-            middleware and an on-chain verifier on Base, creating a fully
-            autonomous access control system.
+            Tollgate combines a WireGuard VPN layer with an x402-style payment
+            middleware and a server-side verifier that reads Base Sepolia
+            receipts, creating a fully autonomous access control system.
           </p>
 
           <motion.div
@@ -158,57 +152,54 @@ export default function TollgateDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   VPN Layer
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>WireGuard tunnel provisioning</li>
-                  <li>Session lifecycle management</li>
+                  <li>Redis session records with TTL</li>
                   <li>Per-agent key generation</li>
-                  <li>Automatic session expiry</li>
+                  <li>1-hour session TTL (peer removal is manual for now)</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Payment Middleware
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>x402 payment protocol</li>
-                  <li>USDC on Base</li>
-                  <li>Backend wallet via Openfort</li>
-                  <li>Atomic charge + provision</li>
+                  <li>x402-style 402 challenge</li>
+                  <li>USDC on Base Sepolia</li>
+                  <li>Verify-then-provision, peer removed if the session store fails</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
-                  On-Chain Verifier
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
+                  Payment Verifier
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Base network verification</li>
+                  <li>Base Sepolia receipt verification</li>
                   <li>Payment receipt validation</li>
-                  <li>Tamper-proof audit trail</li>
-                  <li>No trusted intermediary</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='red'>
-                <Heading level='h4' color='accent-red' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Agent Interface
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Headless API endpoints</li>
-                  <li>Wallet abstraction layer</li>
-                  <li>TypeScript SDK</li>
+                  <li>Openfort backend wallet in demo agent</li>
+                  <li>TypeScript agent simulation script</li>
                   <li>Zero human touch-points</li>
                 </ul>
               </Card>
@@ -217,13 +208,13 @@ export default function TollgateDocs() {
         </section>
 
         <section id='payment' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-green' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <AtomicIcon /> Payment Flow
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            The entire access flow: from payment request to tunnel provision : 
-            is atomic and requires no human interaction.
+            The entire access flow, from payment request to tunnel provision,
+            is fully programmatic and requires no human interaction.
           </p>
 
           <motion.div
@@ -234,12 +225,12 @@ export default function TollgateDocs() {
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
             {[
-              { step: "01", title: "Agent Requests Access", desc: "Autonomous agent sends an access request to the Tollgate endpoint.", glow: "blue" as const, color: "accent-blue" as const },
-              { step: "02", title: "x402 Payment Issued", desc: "Tollgate responds with a 402 Payment Required. Agent pays USDC via backend wallet on Base.", glow: "green" as const, color: "accent-green" as const },
-              { step: "03", title: "Tunnel Provisioned", desc: "Payment verified on-chain. WireGuard tunnel is provisioned and keys returned to the agent.", glow: "purple" as const, color: "accent-purple" as const }
-            ].map(({ step, title, desc, glow, color }) => (
-              <motion.div key={step} variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-                <Card glow={glow}>
+              { step: "01", title: "Agent Requests Access", desc: "Autonomous agent sends an access request to the Tollgate endpoint.", color: "primary" as const },
+              { step: "02", title: "402 Challenge, Agent Pays", desc: "Tollgate responds with a 402 Payment Required. Agent pays USDC via an Openfort backend wallet on Base Sepolia.", color: "primary" as const },
+              { step: "03", title: "Tunnel Provisioned", desc: "Payment verified on-chain. WireGuard tunnel is provisioned and keys returned to the agent.", color: "primary" as const }
+            ].map(({ step, title, desc, color }) => (
+              <motion.div key={step} variants={fadeInUp}>
+                <Card>
                   <p className='text-[10px] tracking-[0.2em] text-[#757575] uppercase mb-2'>{step}</p>
                   <Heading level='h4' color={color} className='mb-3'>{title}</Heading>
                   <p className='text-sm text-[#E5E5E5]'>{desc}</p>
@@ -250,7 +241,7 @@ export default function TollgateDocs() {
         </section>
 
         <section id='security' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-purple' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <SecurityIcon /> Security
           </Heading>
 
@@ -261,9 +252,9 @@ export default function TollgateDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Payment Security</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Payment Security</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>On-chain payment verification</li>
                   <li>No pre-auth credentials stored</li>
@@ -273,13 +264,13 @@ export default function TollgateDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>Network Security</Heading>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>Network Security</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>WireGuard encryption</li>
-                  <li>Session expiry enforcement</li>
-                  <li>Isolated agent tunnels</li>
+                  <li>Session TTL tracked in Redis</li>
+                  <li>Per-session peer and IP (/32)</li>
                   <li>No shared credentials</li>
                 </ul>
               </Card>

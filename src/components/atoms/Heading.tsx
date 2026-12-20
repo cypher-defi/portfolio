@@ -2,12 +2,7 @@ import React, { createElement } from "react"
 
 interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
   level?: "display-lg" | "display-md" | "h1" | "h2" | "h3" | "h4"
-  color?:
-    | "primary"
-    | "accent-blue"
-    | "accent-green"
-    | "accent-red"
-    | "accent-purple"
+  color?: "primary"
   className?: string
   children: React.ReactNode
 }
@@ -47,11 +42,7 @@ export const Heading: React.FC<HeadingProps> = ({
   }
 
   const colorMap = {
-    primary: "text-[var(--color-text-primary)]",
-    "accent-blue": "text-[var(--color-accent-blue)]",
-    "accent-green": "text-[var(--color-accent-green)]",
-    "accent-red": "text-[var(--color-accent-red)]",
-    "accent-purple": "text-[var(--color-accent-purple)]"
+    primary: "text-[var(--color-text-primary)]"
   }
 
   const { size, weight } = styleMap[level]

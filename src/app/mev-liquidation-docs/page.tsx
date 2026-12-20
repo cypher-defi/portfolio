@@ -32,7 +32,7 @@ export default function MEVLiquidationDocs() {
     <>
       <Navigation
         variant='docs'
-        protocolName='MEV Liquidation'
+        protocolName='MEV Liquidation Engine'
         protocolIcon={<MEVIcon />}
         githubLink='https://github.com/Enricrypto/mev-liquidation-phase-a'
         navItems={[
@@ -49,17 +49,17 @@ export default function MEVLiquidationDocs() {
           <div className='flex items-center gap-4 flex-wrap'>
             <Heading
               level='display-lg'
-              color='accent-purple'
+              color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
               MEV Liquidation Engine
             </Heading>
-            <span className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Phase A Research
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
-            Production-grade research system for validating liquidation MEV hypotheses
+            Research-grade simulation framework for validating liquidation MEV hypotheses
             on Aave v3 Arbitrum. Monte Carlo simulation with deterministic reproducibility
             and safety-first design.
           </p>
@@ -67,41 +67,33 @@ export default function MEVLiquidationDocs() {
           <div className='flex flex-wrap gap-2 pt-4'>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF] hover:bg-[rgba(195,166,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               MEV Research
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF] hover:bg-[rgba(167,200,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Aave V3
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(255,149,0,0.1)] border border-[rgba(255,149,0,0.3)] rounded-full text-sm text-[#FF9500] hover:bg-[rgba(255,149,0,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Arbitrum
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95] hover:bg-[rgba(107,255,149,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Monte Carlo
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(255,107,107,0.1)] border border-[rgba(255,107,107,0.3)] rounded-full text-sm text-[#FF6B6B] hover:bg-[rgba(255,107,107,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               157 Tests
-            </a>
-            <a
-              href='https://opensource.org/licenses/MIT'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'
-            >
-              License: MIT
             </a>
           </div>
         </header>
@@ -109,20 +101,20 @@ export default function MEVLiquidationDocs() {
         <section id='overview' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-purple'
+            color='primary'
             className='mb-8 flex items-center gap-3'
           >
             <ResearchIcon /> Core Findings
           </Heading>
 
-          <div className='mb-8 p-6 bg-[rgba(195,166,255,0.05)] border border-[rgba(195,166,255,0.2)] rounded-lg'>
+          <div className='mb-8 p-6 bg-white/[0.03] border border-white/10 rounded-lg'>
             <p className='text-[#E5E5E5] leading-relaxed'>
-              <strong className='text-[#C3A6FF]'>Primary Discovery:</strong> Latency creates an insurmountable
-              barrier for non-privileged liquidators. A liquidator operating at ~75ms latency achieves
+              <strong className='text-[#E5E5E5]'>Primary Discovery:</strong> In simulation, latency is the
+              dominant barrier for non-privileged liquidators. A liquidator operating at ~75ms latency achieves
               approximately 0% capture probability against frontrunners executing at effective latencies
-              around 25ms. This represents a <em>structural constraint</em> rather than an optimization
-              problem: no programming language choice or incremental improvements can overcome
-              network-level timing disadvantages.
+              around 25ms. In the model, this is a <em>structural constraint</em> rather than an optimization
+              problem: faster local execution alone does not close a ~50ms gap to frontrunners
+              in the model.
             </p>
           </div>
 
@@ -133,9 +125,9 @@ export default function MEVLiquidationDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Deterministic Simulation
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -145,21 +137,21 @@ export default function MEVLiquidationDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Rolling-Window Backtesting
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Out-of-sample validation preventing overfitting with
-                  comprehensive historical data analysis.
+                  Rolling-window backtesting with bootstrap CIs and Bonferroni
+                  correction on synthetic and sample position data.
                 </p>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Safety-First Design
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -174,7 +166,7 @@ export default function MEVLiquidationDocs() {
         <section id='architecture' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-blue'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <ArchitectureIcon /> System Architecture
@@ -182,7 +174,7 @@ export default function MEVLiquidationDocs() {
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
             Layered architecture designed for research integrity, reproducibility,
-            and comprehensive auditability across all simulation components.
+            and auditability across the simulation components.
           </p>
 
           <motion.div
@@ -192,37 +184,37 @@ export default function MEVLiquidationDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='red'>
-                <Heading level='h4' color='accent-red' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Safety Layer
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Environment verification</li>
                   <li>SAFE_MODE enforcement</li>
-                  <li>Testnet-only execution</li>
+                  <li>Chain-ID allowlist (testnets, local, mainnet fork only)</li>
                   <li>Hash-chained logging</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Data Layer
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Position loading (multi-format)</li>
                   <li>Health factor calculations</li>
                   <li>Aave V3 protocol data</li>
-                  <li>Arbitrum network state</li>
+                  <li>Arbitrum Aave v3 client interface</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Simulation Layer
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -234,9 +226,9 @@ export default function MEVLiquidationDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Analysis Layer
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -248,16 +240,16 @@ export default function MEVLiquidationDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Interface Layer
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>CLI interaction</li>
                   <li>Jupyter dashboard</li>
                   <li>Result visualization</li>
-                  <li>Report generation</li>
+                  <li>JSON result export</li>
                 </ul>
               </Card>
             </motion.div>
@@ -267,15 +259,15 @@ export default function MEVLiquidationDocs() {
         <section id='bots' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-purple'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
-            <BotIcon /> Ten Bot Archetypes
+            <BotIcon /> Six Bot Archetypes (10-bot default pool)
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
             Diverse competitor models simulating real-world MEV competition dynamics,
-            from aggressive frontrunners to conservative tail-event strategists.
+            from aggressive frontrunners to rare, high-impact tail-event bots.
           </p>
 
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0 mb-8'>
@@ -289,28 +281,33 @@ export default function MEVLiquidationDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#FF6B6B]'>Frontrunner</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Frontrunner</Td>
                   <Td>Aggressive pre-execution targeting</Td>
                   <Td>~25ms (privileged)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#C3A6FF]'>Backrunner</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Backrunner</Td>
                   <Td>Post-transaction opportunity capture</Td>
-                  <Td>~40ms</Td>
+                  <Td>~150ms nominal (×1.5 effective)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Gas-Sensitive</Td>
-                  <Td>Dynamic gas optimization</Td>
-                  <Td>~60ms</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Gas-Sensitive</Td>
+                  <Td>Acts only below a gas threshold</Td>
+                  <Td>~100ms</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Tail-Event</Td>
-                  <Td>High-value opportunity focus</Td>
-                  <Td>~75ms</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Tail-Event</Td>
+                  <Td>Rare (2%), 5× size</Td>
+                  <Td>bimodal ~30ms / ~200ms</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#FFC36B]'>Conservative</Td>
-                  <Td>Risk-adjusted execution</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Random</Td>
+                  <Td>Stochastic activation (30%)</Td>
+                  <Td>~100ms</Td>
+                </Tr>
+                <Tr>
+                  <Td className='font-medium text-[#E5E5E5]'>Slippage-Aware</Td>
+                  <Td>Acts when slippage ≤1.5%</Td>
                   <Td>~100ms</Td>
                 </Tr>
               </TBody>
@@ -324,30 +321,26 @@ export default function MEVLiquidationDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Competition Dynamics
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Multi-bot simultaneous targeting</li>
-                  <li>Gas price auction modeling</li>
-                  <li>Priority fee competition</li>
-                  <li>MEV-Share integration analysis</li>
+                  <li>Gas cost modeling</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Latency Analysis
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Network propagation modeling</li>
-                  <li>Block builder relationships</li>
-                  <li>Geographic positioning effects</li>
-                  <li>Infrastructure advantages</li>
+                  <li>Per-bot latency distributions</li>
+                  <li>Privileged-latency multiplier (frontrunner ×0.5)</li>
                 </ul>
               </Card>
             </motion.div>
@@ -357,7 +350,7 @@ export default function MEVLiquidationDocs() {
         <section id='safety' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <SafetyIcon /> Safety & Auditability
@@ -370,13 +363,13 @@ export default function MEVLiquidationDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   SAFE_MODE Enforcement
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Testnet-only transaction execution</li>
+                  <li>Chain-ID allowlist; mainnet only as fork</li>
                   <li>Fork environment validation</li>
                   <li>Mainnet protection guards</li>
                   <li>Environment variable checks</li>
@@ -384,9 +377,9 @@ export default function MEVLiquidationDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Hash-Chained Logging
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -398,30 +391,28 @@ export default function MEVLiquidationDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Documentation
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>7 comprehensive research documents</li>
+                  <li>7 research documents</li>
                   <li>Hypothesis documentation</li>
                   <li>Experimental design specs</li>
-                  <li>Failure analysis reports</li>
+                  <li>Failure taxonomy and replay spec</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='red'>
-                <Heading level='h4' color='accent-red' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Risk Controls
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Pydantic data validation</li>
                   <li>Type-safe implementations</li>
-                  <li>Comprehensive error handling</li>
-                  <li>Graceful degradation</li>
                 </ul>
               </Card>
             </motion.div>
@@ -431,15 +422,14 @@ export default function MEVLiquidationDocs() {
         <section id='testing' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
-            <TestIcon /> Comprehensive Testing
+            <TestIcon /> Testing
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            157 passing tests across 10 test files with 100% coverage of critical paths,
-            ensuring research integrity and reproducibility.
+            157 passing tests across 10 test files, ensuring research integrity and reproducibility.
           </p>
 
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0'>
@@ -453,44 +443,54 @@ export default function MEVLiquidationDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#FF6B6B]'>Safe Mode</Td>
-                  <Td>15+</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Safe Mode</Td>
+                  <Td>22</Td>
                   <Td>Environment, guards, enforcement</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#C3A6FF]'>Logging</Td>
-                  <Td>20+</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Logging</Td>
+                  <Td>13</Td>
                   <Td>Hash chains, integrity, audit</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Data Models</Td>
-                  <Td>25+</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Data Models</Td>
+                  <Td>18</Td>
                   <Td>Positions, validation, parsing</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Health Factor</Td>
-                  <Td>20+</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Health Factor</Td>
+                  <Td>11</Td>
                   <Td>Calculations, edge cases, precision</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#FFC36B]'>Bot Behavior</Td>
-                  <Td>30+</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Bot Behavior</Td>
+                  <Td>24</Td>
                   <Td>Archetypes, strategies, competition</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#C3A6FF]'>Simulation Engine</Td>
-                  <Td>25+</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Simulation Engine</Td>
+                  <Td>16</Td>
                   <Td>Monte Carlo, seeding, reproducibility</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Opportunity Detection</Td>
-                  <Td>15+</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Opportunity Detection</Td>
+                  <Td>11</Td>
                   <Td>Identification, filtering, ranking</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Backtesting</Td>
-                  <Td>12+</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Backtesting</Td>
+                  <Td>16</Td>
                   <Td>Rolling window, validation, metrics</Td>
+                </Tr>
+                <Tr>
+                  <Td className='font-medium text-[#E5E5E5]'>Position Loader</Td>
+                  <Td>6</Td>
+                  <Td>Multi-format position loading</Td>
+                </Tr>
+                <Tr>
+                  <Td className='font-medium text-[#E5E5E5]'>CLI</Td>
+                  <Td>20</Td>
+                  <Td>Command-line interface</Td>
                 </Tr>
               </TBody>
             </Table>
@@ -500,7 +500,7 @@ export default function MEVLiquidationDocs() {
         <section className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-purple'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <SimulationIcon /> Future Phases
@@ -518,9 +518,9 @@ export default function MEVLiquidationDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Phase B: Pre-positioned Strategies
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -530,9 +530,9 @@ export default function MEVLiquidationDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
-              <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+            <motion.div variants={fadeInUp}>
+              <Card>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Phase C: Cross-Protocol
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
