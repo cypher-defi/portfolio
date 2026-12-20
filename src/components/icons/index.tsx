@@ -74,7 +74,7 @@ export const TestIcon = () => (
 
 // --- PROTOCOL-SPECIFIC ICONS ---
 
-// Meridian Vault / VaultForge Icons
+// Meridian Finance / VaultForge Icons
 export const VaultIcon = () => (
   <Icon icon="mdi:safe" className="w-6 h-6" />
 )
@@ -105,15 +105,6 @@ export const RoyaltyIcon = () => (
   <Icon icon="mdi:star" className="w-8 h-8" />
 )
 
-// RWA Stablecoin Icons
-export const IncomeIcon = () => (
-  <Icon icon="mdi:trending-up" className="w-8 h-8" />
-)
-
-export const WhitelistIcon = () => (
-  <Icon icon="mdi:check-circle" className="w-8 h-8" />
-)
-
 // SwapHub DEX Icons
 export const SwapIcon = () => (
   <Icon icon="mdi:swap-horizontal" className="w-6 h-6" />
@@ -131,7 +122,6 @@ export const RouterIcon = () => (
   <Icon icon="mdi:routes" className="w-8 h-8" />
 )
 
-// Token Launchpad Icons
 // VaultForge Icons
 export const TierIcon = () => (
   <Icon icon="mdi:layers" className="w-8 h-8" />
@@ -141,7 +131,7 @@ export const GasIcon = () => (
   <Icon icon="mdi:gas-station" className="w-8 h-8" />
 )
 
-// ArbWave Icons
+// Shared Icons
 export const ArchitectureIcon = () => (
   <Icon icon="mdi:sitemap" className="w-8 h-8" />
 )

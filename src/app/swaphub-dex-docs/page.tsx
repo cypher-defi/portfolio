@@ -114,19 +114,18 @@ export default function SwapHubDEXDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Automated Market Maker
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Constant product AMM formula providing continuous liquidity
-                  with efficient price discovery mechanisms.
+                  Constant product AMM formula providing continuous liquidity.
                 </p>
               </Card>
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Multi-Hop Routing
                 </Heading>
@@ -138,12 +137,12 @@ export default function SwapHubDEXDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Liquidity Management
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Sophisticated liquidity provision with LP tokens and fee
+                  Liquidity provision with LP tokens and fee
                   distribution.
                 </p>
               </Card>
@@ -168,7 +167,7 @@ export default function SwapHubDEXDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Pool Creation
                 </Heading>
@@ -182,7 +181,7 @@ export default function SwapHubDEXDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   LP Token Mechanics
                 </Heading>
@@ -214,7 +213,7 @@ export default function SwapHubDEXDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Protection Mechanisms
                 </Heading>
@@ -233,7 +232,7 @@ export default function SwapHubDEXDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='red'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Risk Mitigation
                 </Heading>
@@ -251,7 +250,7 @@ export default function SwapHubDEXDocs() {
             color='primary'
             className='mb-6 flex items-center gap-3'
           >
-            <TestIcon /> Comprehensive Testing
+            <TestIcon /> Testing
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>

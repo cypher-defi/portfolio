@@ -133,7 +133,7 @@ export default function LendCoreDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp} className='h-full'>
-              <Card glow='blue' className='h-full'>
+              <Card className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Multi-Collateral Support
                 </Heading>
@@ -146,7 +146,7 @@ export default function LendCoreDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className='h-full'>
-              <Card glow='green' className='h-full'>
+              <Card className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Jump Rate Model
                 </Heading>
@@ -159,7 +159,7 @@ export default function LendCoreDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className='h-full'>
-              <Card glow='purple' className='h-full'>
+              <Card className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Permissionless Liquidations
                 </Heading>
@@ -172,7 +172,7 @@ export default function LendCoreDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className='h-full'>
-              <Card glow='blue' className='h-full'>
+              <Card className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
                   ERC-4626 Vaults
                 </Heading>
@@ -185,7 +185,7 @@ export default function LendCoreDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className='h-full'>
-              <Card glow='green' className='h-full'>
+              <Card className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
                   OracleRouter
                 </Heading>
@@ -199,7 +199,7 @@ export default function LendCoreDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className='h-full'>
-              <Card glow='purple' className='h-full'>
+              <Card className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Real-Time Monitoring
                 </Heading>
@@ -236,7 +236,7 @@ export default function LendCoreDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-12'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Dashboard & Deposit UI
                 </Heading>
@@ -250,7 +250,7 @@ export default function LendCoreDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Monitoring Sub-Pages
                 </Heading>
@@ -336,7 +336,7 @@ export default function LendCoreDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-12'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Event Listener
                 </Heading>
@@ -350,7 +350,7 @@ export default function LendCoreDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Snapshot Generator
                 </Heading>
@@ -364,7 +364,7 @@ export default function LendCoreDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Position & Liquidation Tracker
                 </Heading>
@@ -377,7 +377,7 @@ export default function LendCoreDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Database Schema
                 </Heading>
@@ -410,7 +410,7 @@ export default function LendCoreDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-10'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   UUPS Proxy Pattern
                 </Heading>
@@ -424,7 +424,7 @@ export default function LendCoreDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Timelock Governance
                 </Heading>
@@ -613,7 +613,7 @@ export default function LendCoreDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Safety Mechanisms
                 </Heading>
@@ -628,7 +628,7 @@ export default function LendCoreDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='red'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Risk Mitigation
                 </Heading>

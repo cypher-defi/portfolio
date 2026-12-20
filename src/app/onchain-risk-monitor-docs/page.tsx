@@ -66,20 +66,15 @@ export default function OnchainRiskMonitorDocs() {
 
           <div className='flex flex-wrap gap-2 pt-4'>
             {[
-              { label: "Aave V3", color: "green" },
-              { label: "Grafana", color: "green" },
-              { label: "TypeScript", color: "blue" },
-              { label: "Monitoring", color: "green" },
-              { label: "Email Alerts", color: "blue" },
-              { label: "Telegram Alerts", color: "blue" }
-            ].map(({ label, color }) => {
-              const styles: Record<string, string> = {
-                blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
-                green: "bg-white/5 border-white/15 text-[#E5E5E5]",
-                purple: "bg-white/5 border-white/15 text-[#E5E5E5]"
-              }
+              { label: "Aave V3" },
+              { label: "Grafana" },
+              { label: "TypeScript" },
+              { label: "Monitoring" },
+              { label: "Email Alerts" },
+              { label: "Telegram Alerts" }
+            ].map(({ label }) => {
               return (
-                <span key={label} className={`px-3 py-1 border rounded-full text-sm ${styles[color]}`}>
+                <span key={label} className='px-3 py-1 border rounded-full text-sm bg-white/5 border-white/15 text-[#E5E5E5]'>
                   {label}
                 </span>
               )
@@ -111,7 +106,7 @@ export default function OnchainRiskMonitorDocs() {
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Real-Time Metrics</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Continuously collects on-chain data from Aave V3 and streams
@@ -121,7 +116,7 @@ export default function OnchainRiskMonitorDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Multi-Channel Alerts</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Threshold-based alerting delivers notifications via both email
@@ -131,7 +126,7 @@ export default function OnchainRiskMonitorDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Full Auditability</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Structured logging and operational documentation provide a
@@ -155,7 +150,7 @@ export default function OnchainRiskMonitorDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Data Collection</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>On-chain RPC calls</li>
@@ -166,7 +161,7 @@ export default function OnchainRiskMonitorDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Visualization</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Grafana dashboard integration</li>
@@ -178,7 +173,7 @@ export default function OnchainRiskMonitorDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Alert Engine</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Configurable thresholds</li>
@@ -190,7 +185,7 @@ export default function OnchainRiskMonitorDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='red'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Logging & Audit</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Structured winston logs + JSONL audit trail</li>
@@ -261,7 +256,7 @@ export default function OnchainRiskMonitorDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Email Alerts</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Configurable recipient (ALERT_EMAIL_TO)</li>
@@ -272,7 +267,7 @@ export default function OnchainRiskMonitorDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Telegram Alerts</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Bot-based message delivery</li>

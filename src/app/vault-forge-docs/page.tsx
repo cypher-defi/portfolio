@@ -114,7 +114,7 @@ export default function VaultForgeDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Four-Tier System
                 </Heading>
@@ -126,7 +126,7 @@ export default function VaultForgeDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Lock Period Protection
                 </Heading>
@@ -138,7 +138,7 @@ export default function VaultForgeDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Penalty Redistribution
                 </Heading>
@@ -168,7 +168,7 @@ export default function VaultForgeDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Tier Configuration
                 </Heading>
@@ -182,7 +182,7 @@ export default function VaultForgeDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Rate &amp; Penalty Structure
                 </Heading>
@@ -217,7 +217,7 @@ export default function VaultForgeDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Protection Mechanisms
                 </Heading>
@@ -236,7 +236,7 @@ export default function VaultForgeDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='red'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Risk Mitigation
                 </Heading>
@@ -256,7 +256,7 @@ export default function VaultForgeDocs() {
             color='primary'
             className='mb-6 flex items-center gap-3'
           >
-            <TestIcon /> Comprehensive Testing
+            <TestIcon /> Testing
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>

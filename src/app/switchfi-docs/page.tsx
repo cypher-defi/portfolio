@@ -57,20 +57,15 @@ export default function SwitchFiDocs() {
 
           <div className='flex flex-wrap gap-2 pt-4'>
             {[
-              { label: "Next.js", color: "blue" },
-              { label: "TailwindCSS", color: "blue" },
-              { label: "wagmi", color: "purple" },
-              { label: "viem", color: "purple" },
-              { label: "TypeScript", color: "blue" },
-              { label: "DEX", color: "green" }
-            ].map(({ label, color }) => {
-              const styles: Record<string, string> = {
-                blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
-                green: "bg-white/5 border-white/15 text-[#E5E5E5]",
-                purple: "bg-white/5 border-white/15 text-[#E5E5E5]"
-              }
+              { label: "Next.js" },
+              { label: "TailwindCSS" },
+              { label: "wagmi" },
+              { label: "viem" },
+              { label: "TypeScript" },
+              { label: "DEX" }
+            ].map(({ label }) => {
               return (
-                <span key={label} className={`px-3 py-1 border rounded-full text-sm ${styles[color]}`}>
+                <span key={label} className='px-3 py-1 border rounded-full text-sm bg-white/5 border-white/15 text-[#E5E5E5]'>
                   {label}
                 </span>
               )
@@ -101,7 +96,7 @@ export default function SwitchFiDocs() {
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Token Swaps</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Constant-product quotes from on-chain reserves (USD values
@@ -112,7 +107,7 @@ export default function SwitchFiDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Liquidity Management</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Add and remove liquidity to pools with LP token tracking,
@@ -122,7 +117,7 @@ export default function SwitchFiDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>On-Chain Interactions</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   All writes go straight from the user&apos;s wallet to the
@@ -146,7 +141,7 @@ export default function SwitchFiDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Frontend (Next.js)</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>App Router architecture</li>
@@ -158,7 +153,7 @@ export default function SwitchFiDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Web3 Layer (wagmi + viem)</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>wagmi for wallet connection</li>
@@ -170,7 +165,7 @@ export default function SwitchFiDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>State Management</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Mock USD price table + on-chain reserves</li>
@@ -181,7 +176,7 @@ export default function SwitchFiDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='red'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Contract Integration</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>ERC-20 token approval flow</li>
@@ -206,7 +201,7 @@ export default function SwitchFiDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Swap Interface</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Token selector dropdown</li>
@@ -217,7 +212,7 @@ export default function SwitchFiDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Liquidity Interface</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Pool creation and joining</li>
@@ -243,13 +238,13 @@ export default function SwitchFiDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'
           >
             {[
-              { name: "Next.js", desc: "React framework with App Router", glow: "blue" as const, color: "primary" as const },
-              { name: "TailwindCSS", desc: "Utility-first styling", glow: "blue" as const, color: "primary" as const },
-              { name: "wagmi", desc: "React hooks for Web3", glow: "purple" as const, color: "primary" as const },
-              { name: "viem", desc: "TypeScript EVM client", glow: "purple" as const, color: "primary" as const }
-            ].map(({ name, desc, glow, color }) => (
+              { name: "Next.js", desc: "React framework with App Router", color: "primary" as const },
+              { name: "TailwindCSS", desc: "Utility-first styling", color: "primary" as const },
+              { name: "wagmi", desc: "React hooks for Web3", color: "primary" as const },
+              { name: "viem", desc: "TypeScript EVM client", color: "primary" as const }
+            ].map(({ name, desc, color }) => (
               <motion.div key={name} variants={fadeInUp}>
-                <Card glow={glow}>
+                <Card>
                   <Heading level='h4' color={color} className='mb-2'>{name}</Heading>
                   <p className='text-sm text-[#E5E5E5]'>{desc}</p>
                 </Card>

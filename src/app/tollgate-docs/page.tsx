@@ -58,20 +58,15 @@ export default function TollgateDocs() {
 
           <div className='flex flex-wrap gap-2 pt-4'>
             {[
-              { label: "AI Agents", color: "blue" },
-              { label: "x402-style 402 challenge (tx-hash proof)", color: "blue" },
-              { label: "WireGuard", color: "blue" },
-              { label: "Base Sepolia", color: "blue" },
-              { label: "USDC", color: "green" },
-              { label: "TypeScript", color: "purple" }
-            ].map(({ label, color }) => {
-              const styles: Record<string, string> = {
-                blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
-                green: "bg-white/5 border-white/15 text-[#E5E5E5]",
-                purple: "bg-white/5 border-white/15 text-[#E5E5E5]"
-              }
+              { label: "AI Agents" },
+              { label: "x402-style 402 challenge (tx-hash proof)" },
+              { label: "WireGuard" },
+              { label: "Base Sepolia" },
+              { label: "USDC" },
+              { label: "TypeScript" }
+            ].map(({ label }) => {
               return (
-                <span key={label} className={`px-3 py-1 border rounded-full text-sm ${styles[color]}`}>
+                <span key={label} className='px-3 py-1 border rounded-full text-sm bg-white/5 border-white/15 text-[#E5E5E5]'>
                   {label}
                 </span>
               )
@@ -102,7 +97,7 @@ export default function TollgateDocs() {
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Pay-Per-Use Access
                 </Heading>
@@ -114,7 +109,7 @@ export default function TollgateDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Verify Before Provision
                 </Heading>
@@ -126,7 +121,7 @@ export default function TollgateDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Agent-Native Design
                 </Heading>
@@ -158,7 +153,7 @@ export default function TollgateDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   VPN Layer
                 </Heading>
@@ -172,7 +167,7 @@ export default function TollgateDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Payment Middleware
                 </Heading>
@@ -185,7 +180,7 @@ export default function TollgateDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Payment Verifier
                 </Heading>
@@ -197,7 +192,7 @@ export default function TollgateDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='red'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Agent Interface
                 </Heading>
@@ -230,12 +225,12 @@ export default function TollgateDocs() {
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
             {[
-              { step: "01", title: "Agent Requests Access", desc: "Autonomous agent sends an access request to the Tollgate endpoint.", glow: "blue" as const, color: "primary" as const },
-              { step: "02", title: "x402 Payment Issued", desc: "Tollgate responds with a 402 Payment Required. Agent pays USDC via an Openfort backend wallet on Base Sepolia.", glow: "green" as const, color: "primary" as const },
-              { step: "03", title: "Tunnel Provisioned", desc: "Payment verified on-chain. WireGuard tunnel is provisioned and keys returned to the agent.", glow: "purple" as const, color: "primary" as const }
-            ].map(({ step, title, desc, glow, color }) => (
+              { step: "01", title: "Agent Requests Access", desc: "Autonomous agent sends an access request to the Tollgate endpoint.", color: "primary" as const },
+              { step: "02", title: "402 Challenge, Agent Pays", desc: "Tollgate responds with a 402 Payment Required. Agent pays USDC via an Openfort backend wallet on Base Sepolia.", color: "primary" as const },
+              { step: "03", title: "Tunnel Provisioned", desc: "Payment verified on-chain. WireGuard tunnel is provisioned and keys returned to the agent.", color: "primary" as const }
+            ].map(({ step, title, desc, color }) => (
               <motion.div key={step} variants={fadeInUp}>
-                <Card glow={glow}>
+                <Card>
                   <p className='text-[10px] tracking-[0.2em] text-[#757575] uppercase mb-2'>{step}</p>
                   <Heading level='h4' color={color} className='mb-3'>{title}</Heading>
                   <p className='text-sm text-[#E5E5E5]'>{desc}</p>
@@ -258,7 +253,7 @@ export default function TollgateDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Payment Security</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>On-chain payment verification</li>
@@ -270,7 +265,7 @@ export default function TollgateDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Network Security</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>WireGuard encryption</li>

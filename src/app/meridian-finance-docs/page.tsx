@@ -124,7 +124,7 @@ export default function MeridianVaultDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   ERC-4626 Vault
                 </Heading>
@@ -136,7 +136,7 @@ export default function MeridianVaultDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Harvest Compounding
                 </Heading>
@@ -149,7 +149,7 @@ export default function MeridianVaultDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   MRD Voting Token
                 </Heading>
@@ -179,9 +179,9 @@ export default function MeridianVaultDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
-                  Comprehensive Protections
+                  Protections
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>
@@ -200,7 +200,7 @@ export default function MeridianVaultDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='red'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Attack Vectors Considered
                 </Heading>
