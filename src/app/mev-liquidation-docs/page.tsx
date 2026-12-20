@@ -112,7 +112,7 @@ export default function MEVLiquidationDocs() {
               <strong className='text-[#E5E5E5]'>Primary Discovery:</strong> In simulation, latency is the
               dominant barrier for non-privileged liquidators. A liquidator operating at ~75ms latency achieves
               approximately 0% capture probability against frontrunners executing at effective latencies
-              around 25ms. This represents a <em>structural constraint</em> rather than an optimization
+              around 25ms. In the model, this is a <em>structural constraint</em> rather than an optimization
               problem: faster local execution alone does not close a ~50ms gap to frontrunners
               in the model.
             </p>
@@ -126,7 +126,7 @@ export default function MEVLiquidationDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Deterministic Simulation
                 </Heading>
@@ -138,7 +138,7 @@ export default function MEVLiquidationDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Rolling-Window Backtesting
                 </Heading>
@@ -150,7 +150,7 @@ export default function MEVLiquidationDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Safety-First Design
                 </Heading>
@@ -174,7 +174,7 @@ export default function MEVLiquidationDocs() {
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
             Layered architecture designed for research integrity, reproducibility,
-            and comprehensive auditability across all simulation components.
+            and auditability across the simulation components.
           </p>
 
           <motion.div
@@ -185,7 +185,7 @@ export default function MEVLiquidationDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='red'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Safety Layer
                 </Heading>
@@ -199,7 +199,7 @@ export default function MEVLiquidationDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Data Layer
                 </Heading>
@@ -213,7 +213,7 @@ export default function MEVLiquidationDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Simulation Layer
                 </Heading>
@@ -227,7 +227,7 @@ export default function MEVLiquidationDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Analysis Layer
                 </Heading>
@@ -241,7 +241,7 @@ export default function MEVLiquidationDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Interface Layer
                 </Heading>
@@ -322,7 +322,7 @@ export default function MEVLiquidationDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Competition Dynamics
                 </Heading>
@@ -334,7 +334,7 @@ export default function MEVLiquidationDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Latency Analysis
                 </Heading>
@@ -364,7 +364,7 @@ export default function MEVLiquidationDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   SAFE_MODE Enforcement
                 </Heading>
@@ -378,7 +378,7 @@ export default function MEVLiquidationDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Hash-Chained Logging
                 </Heading>
@@ -392,12 +392,12 @@ export default function MEVLiquidationDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Documentation
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>7 comprehensive research documents</li>
+                  <li>7 research documents</li>
                   <li>Hypothesis documentation</li>
                   <li>Experimental design specs</li>
                   <li>Failure taxonomy and replay spec</li>
@@ -406,7 +406,7 @@ export default function MEVLiquidationDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='red'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Risk Controls
                 </Heading>
@@ -425,7 +425,7 @@ export default function MEVLiquidationDocs() {
             color='primary'
             className='mb-6 flex items-center gap-3'
           >
-            <TestIcon /> Comprehensive Testing
+            <TestIcon /> Testing
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
@@ -519,7 +519,7 @@ export default function MEVLiquidationDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Phase B: Pre-positioned Strategies
                 </Heading>
@@ -531,7 +531,7 @@ export default function MEVLiquidationDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Phase C: Cross-Protocol
                 </Heading>

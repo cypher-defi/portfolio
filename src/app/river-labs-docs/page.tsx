@@ -59,18 +59,13 @@ export default function RiverLabsDocs() {
 
           <div className='flex flex-wrap gap-2 pt-4'>
             {[
-              { label: "Next.js", color: "purple" },
-              { label: "TailwindCSS", color: "purple" },
-              { label: "TypeScript", color: "purple" },
-              { label: "Live", color: "green" }
-            ].map(({ label, color }) => {
-              const styles: Record<string, string> = {
-                blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
-                green: "bg-white/5 border-white/15 text-[#E5E5E5]",
-                purple: "bg-white/5 border-white/15 text-[#E5E5E5]"
-              }
+              { label: "Next.js" },
+              { label: "TailwindCSS" },
+              { label: "TypeScript" },
+              { label: "Live" }
+            ].map(({ label }) => {
               return (
-                <span key={label} className={`px-3 py-1 border rounded-full text-sm ${styles[color]}`}>
+                <span key={label} className='px-3 py-1 border rounded-full text-sm bg-white/5 border-white/15 text-[#E5E5E5]'>
                   {label}
                 </span>
               )
@@ -110,7 +105,7 @@ export default function RiverLabsDocs() {
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Diagnostic Intake</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Multi-step diagnostic form (lib/diagnostic-steps.ts) posted to
@@ -120,7 +115,7 @@ export default function RiverLabsDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Responsive UI</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Multilingual Next.js interface (app/[lang], PT/EN/ES).
@@ -129,7 +124,7 @@ export default function RiverLabsDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Live Platform</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Deployed at riverlabs-ai.com.
@@ -152,7 +147,7 @@ export default function RiverLabsDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Frontend</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Next.js App Router</li>
@@ -164,7 +159,7 @@ export default function RiverLabsDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Deployment</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Vercel deployment pipeline</li>
@@ -190,7 +185,7 @@ export default function RiverLabsDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Services and Intake</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Free diagnostic flow (/[lang]/diagnostic)</li>
@@ -202,7 +197,7 @@ export default function RiverLabsDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Site Structure</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Localized routes PT/EN/ES</li>
@@ -228,13 +223,13 @@ export default function RiverLabsDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'
           >
             {[
-              { name: "Next.js", desc: "React framework with App Router", glow: "purple" as const, color: "primary" as const },
-              { name: "TailwindCSS", desc: "Utility-first styling", glow: "purple" as const, color: "primary" as const },
-              { name: "TypeScript", desc: "Type-safe development", glow: "blue" as const, color: "primary" as const },
-              { name: "Vercel", desc: "Production deployment", glow: "green" as const, color: "primary" as const }
-            ].map(({ name, desc, glow, color }) => (
+              { name: "Next.js", desc: "React framework with App Router", color: "primary" as const },
+              { name: "TailwindCSS", desc: "Utility-first styling", color: "primary" as const },
+              { name: "TypeScript", desc: "Type-safe development", color: "primary" as const },
+              { name: "Vercel", desc: "Production deployment", color: "primary" as const }
+            ].map(({ name, desc, color }) => (
               <motion.div key={name} variants={fadeInUp}>
-                <Card glow={glow}>
+                <Card>
                   <Heading level='h4' color={color} className='mb-2'>{name}</Heading>
                   <p className='text-sm text-[#E5E5E5]'>{desc}</p>
                 </Card>

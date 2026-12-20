@@ -55,7 +55,7 @@ export default function NFTMarketplaceDocs() {
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
-            A comprehensive NFT marketplace system supporting fixed-price
+            An NFT marketplace system supporting fixed-price
             listings, English auctions, and peer-to-peer offers, with
             reentrancy guards, CEI and pull-based refunds.
           </p>
@@ -127,7 +127,7 @@ export default function NFTMarketplaceDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Fixed-Price Listings
                 </Heading>
@@ -139,7 +139,7 @@ export default function NFTMarketplaceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   English Auctions
                 </Heading>
@@ -151,7 +151,7 @@ export default function NFTMarketplaceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Royalty System
                 </Heading>
@@ -181,7 +181,7 @@ export default function NFTMarketplaceDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   English Auction Details
                 </Heading>
@@ -195,7 +195,7 @@ export default function NFTMarketplaceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Reserve Price &amp; Anti-Sniping
                 </Heading>
@@ -226,7 +226,7 @@ export default function NFTMarketplaceDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Protection Mechanisms
                 </Heading>
@@ -248,7 +248,7 @@ export default function NFTMarketplaceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='red'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Risk Mitigation
                 </Heading>
@@ -269,7 +269,7 @@ export default function NFTMarketplaceDocs() {
             color='primary'
             className='mb-6 flex items-center gap-3'
           >
-            <TestIcon /> Comprehensive Testing
+            <TestIcon /> Testing
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>

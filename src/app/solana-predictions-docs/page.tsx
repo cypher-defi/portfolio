@@ -34,7 +34,7 @@ export default function SolanaPredictionsDocs() {
         navItems={[
           { label: "Overview", href: "#overview" },
           { label: "Architecture", href: "#architecture" },
-          { label: "Order Matching", href: "#order-matching" },
+          { label: "Order Flow", href: "#order-flow" },
           { label: "Security", href: "#security" }
         ]}
       />
@@ -65,20 +65,15 @@ export default function SolanaPredictionsDocs() {
 
           <div className='flex flex-wrap gap-2 pt-4'>
             {[
-              { label: "Solana", color: "purple" },
-              { label: "AI Agents", color: "purple" },
-              { label: "Market Making", color: "blue" },
-              { label: "CLOB client", color: "blue" },
-              { label: "SPL settlement (stubbed)", color: "green" },
-              { label: "TypeScript", color: "purple" }
-            ].map(({ label, color }) => {
-              const styles: Record<string, string> = {
-                blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
-                green: "bg-white/5 border-white/15 text-[#E5E5E5]",
-                purple: "bg-white/5 border-white/15 text-[#E5E5E5]"
-              }
+              { label: "Solana" },
+              { label: "AI Agents" },
+              { label: "Market Making" },
+              { label: "CLOB client" },
+              { label: "SPL settlement (stubbed)" },
+              { label: "TypeScript" }
+            ].map(({ label }) => {
               return (
-                <span key={label} className={`px-3 py-1 border rounded-full text-sm ${styles[color]}`}>
+                <span key={label} className='px-3 py-1 border rounded-full text-sm bg-white/5 border-white/15 text-[#E5E5E5]'>
                   {label}
                 </span>
               )
@@ -107,7 +102,7 @@ export default function SolanaPredictionsDocs() {
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Agent Market Making</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   SDK exposes primitives for AI agents to place, cancel, and
@@ -117,7 +112,7 @@ export default function SolanaPredictionsDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Off-Chain CLOB Client</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   The SDK consumes an off-chain CLOB&apos;s REST/WS API: book
@@ -127,7 +122,7 @@ export default function SolanaPredictionsDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Settlement Client</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Settlement client (deposit / withdraw / claimWinnings) on a
@@ -152,7 +147,7 @@ export default function SolanaPredictionsDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>SDK Layer</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>TypeScript client library</li>
@@ -164,7 +159,7 @@ export default function SolanaPredictionsDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>CLOB Client</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Off-chain CLOB client (REST + WS)</li>
@@ -175,7 +170,7 @@ export default function SolanaPredictionsDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Settlement Client</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Deposit / withdraw / claim tx pipeline (stubbed instructions)</li>
@@ -184,7 +179,7 @@ export default function SolanaPredictionsDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='red'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Agent Integration</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Headless operation mode</li>
@@ -197,9 +192,9 @@ export default function SolanaPredictionsDocs() {
           </motion.div>
         </section>
 
-        <section id='order-matching' className='py-20 border-t border-white/5'>
+        <section id='order-flow' className='py-20 border-t border-white/5'>
           <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
-            <OrderBookIcon /> Order Matching
+            <OrderBookIcon /> Order Flow
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
@@ -245,7 +240,7 @@ export default function SolanaPredictionsDocs() {
             className='grid grid-cols-1 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>Security Properties</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Agent-held keys: SDK signs locally with a KeyPairSigner</li>

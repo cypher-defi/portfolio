@@ -4,6 +4,7 @@ import { Heading } from "@/components/atoms/Heading"
 import { Text } from "@/components/atoms/Text"
 import { Card } from "@/components/molecules/Card"
 import { useState } from "react"
+import { X } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 // --- ICONS ---
@@ -94,7 +95,6 @@ interface ProjectProps {
   videoUrl?: string
   metadata: ProjectMetadata
   tags: ProjectTag[]
-  glow: "blue" | "purple" | "green" | "red"
 }
 
 // --- PROJECT CARD COMPONENT ---
@@ -108,15 +108,13 @@ const ProjectCard = ({
   loomUrl,
   videoUrl,
   metadata,
-  tags,
-  glow
+  tags
 }: ProjectProps) => {
   const [videoOpen, setVideoOpen] = useState(false)
 
   return (
     <div className='group relative'>
-      {/* We keep your original glow color logic but the styling will be 'Calm' via globals.css */}
-      <Card glow={glow}>
+      <Card>
         <div className='flex flex-col sm:flex-row sm:justify-between sm:items-start mb-6 gap-4'>
           <div className='flex-1'>
             <Heading
@@ -194,7 +192,7 @@ const ProjectCard = ({
             { label: metadata.label4, value: metadata.value4 },
           ] as const).map(({ label, value }) => (
             <div key={label}>
-              <p className='font-mono text-[10px] tracking-[0.2em] text-[#909090] uppercase mb-1'>
+              <p className='font-mono text-[11px] tracking-[0.12em] text-[#909090] uppercase mb-1'>
                 {label}
               </p>
               <p className='font-mono text-xs font-light text-[#CCCCCC] tracking-wider'>
@@ -208,7 +206,7 @@ const ProjectCard = ({
           {tags.map((tag) => (
             <span
               key={tag.label}
-              className='px-3 py-1 rounded-full text-[10px] font-light uppercase tracking-widest border border-white/15 bg-white/3 text-[#B8B8B8]'
+              className='px-3 py-1 rounded-full text-[11px] font-light uppercase tracking-[0.12em] border border-white/15 bg-white/3 text-[#B8B8B8]'
             >
               {tag.label}
             </span>
@@ -227,14 +225,15 @@ const ProjectCard = ({
             onClick={e => e.stopPropagation()}
           >
             <div className='flex items-center justify-between px-4 py-3 border-b border-white/5'>
-              <span className='font-mono text-[10px] uppercase tracking-[0.2em] text-white/40'>
+              <span className='font-mono text-[11px] uppercase tracking-[0.12em] text-white/40'>
                 {title} · Demo
               </span>
               <button
                 onClick={() => setVideoOpen(false)}
                 className='text-white/40 hover:text-white transition-colors duration-150 text-sm leading-none'
+                aria-label='Close video'
               >
-                ✕
+                <X size={16} aria-hidden='true' />
               </button>
             </div>
             <video
@@ -275,8 +274,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       { label: "Yield Farming", color: "blue" },
       { label: "ERC20Votes", color: "blue" },
       { label: "Foundry", color: "blue" }
-    ],
-    glow: "blue"
+    ]
   },
   {
     title: "LendCore Protocol",
@@ -303,8 +301,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       { label: "Event-Driven Indexer", color: "blue" },
       { label: "Supabase", color: "blue" },
       { label: "Next.js", color: "blue" }
-    ],
-    glow: "blue"
+    ]
   },
   {
     title: "SwapHub DEX",
@@ -327,8 +324,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       { label: "Liquidity Pools", color: "purple" },
       { label: "AMM", color: "purple" },
       { label: "Constant Product", color: "purple" }
-    ],
-    glow: "purple"
+    ]
   },
   {
     title: "VaultForge",
@@ -350,8 +346,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       { label: "Staking", color: "green" },
       { label: "Rewards", color: "green" },
       { label: "ERC-4626-style", color: "green" }
-    ],
-    glow: "green"
+    ]
   },
   {
     title: "NFT Marketplace",
@@ -374,8 +369,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       { label: "Auctions", color: "purple" },
       { label: "ERC-2981 Royalties", color: "purple" },
       { label: "Sepolia Live", color: "purple" }
-    ],
-    glow: "purple"
+    ]
   },
   {
     title: "Yield Guard Bot",
@@ -402,8 +396,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       { label: "Aave", color: "purple" },
       { label: "Morpho", color: "purple" },
       { label: "CI/CD", color: "purple" }
-    ],
-    glow: "purple"
+    ]
   },
   {
     title: "MEV Liquidation Engine",
@@ -428,8 +421,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       { label: "Aave V3", color: "purple" },
       { label: "Python", color: "purple" },
       { label: "Research", color: "purple" }
-    ],
-    glow: "purple"
+    ]
   },
   {
     title: "Onchain Risk Monitor",
@@ -455,8 +447,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       { label: "Aave V3", color: "green" },
       { label: "Monitoring", color: "green" },
       { label: "Alerts", color: "green" }
-    ],
-    glow: "green"
+    ]
   }
 ]
 
@@ -483,8 +474,7 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
       { label: "WireGuard", color: "blue" },
       { label: "Base Sepolia", color: "blue" },
       { label: "TypeScript", color: "blue" }
-    ],
-    glow: "blue"
+    ]
   },
   {
     title: "Solana Predictions SDK",
@@ -497,7 +487,7 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
       value1: "DEVELOPMENT",
       label2: "CHAIN",
       value2: "SOLANA",
-      label3: "MATCHING",
+      label3: "ORDERS",
       value3: "CLOB CLIENT",
       label4: "SETTLEMENT",
       value4: "STUBBED"
@@ -508,8 +498,7 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
       { label: "Market Making", color: "purple" },
       { label: "CLOB Client", color: "purple" },
       { label: "TypeScript", color: "purple" }
-    ],
-    glow: "purple"
+    ]
   },
   {
     title: "Ledgerling",
@@ -533,8 +522,7 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
       { label: "Intent Classification", color: "purple" },
       { label: "TypeScript", color: "purple" },
       { label: "Orchestration", color: "purple" }
-    ],
-    glow: "purple"
+    ]
   }
 ]
 
@@ -543,7 +531,7 @@ const CLIENT_PROJECTS: ProjectProps[] = [
   {
     title: "Washdog",
     description:
-      "Pet grooming booking platform for a dog grooming business in Santiago, Chile. Multi-step booking wizard backed by Google Calendar availability, real-time Google Places ratings, an interactive grooming frequency calculator, and automated email confirmations.",
+      "Pet grooming booking platform for a dog grooming business in Santiago, Chile. Multi-step booking wizard backed by Google Calendar availability, Google Places ratings refreshed daily, an interactive grooming frequency calculator, and automated email confirmations.",
     docs: "https://www.washdog.cl",
     docsIcon: "dashboard",
     liveUrl: "https://www.washdog.cl",
@@ -562,8 +550,7 @@ const CLIENT_PROJECTS: ProjectProps[] = [
       { label: "Google Calendar API", color: "green" },
       { label: "Google Places", color: "green" },
       { label: "TypeScript", color: "green" }
-    ],
-    glow: "green"
+    ]
   },
   {
     title: "Weigsding Investments",
@@ -588,8 +575,7 @@ const CLIENT_PROJECTS: ProjectProps[] = [
       { label: "next-intl", color: "blue" },
       { label: "TypeScript", color: "blue" },
       { label: "Resend", color: "blue" }
-    ],
-    glow: "blue"
+    ]
   },
   {
     title: "River Labs",
@@ -611,8 +597,7 @@ const CLIENT_PROJECTS: ProjectProps[] = [
       { label: "Next.js", color: "purple" },
       { label: "TypeScript", color: "purple" },
       { label: "TailwindCSS", color: "purple" }
-    ],
-    glow: "purple"
+    ]
   },
   {
     title: "Rebroker",
@@ -638,8 +623,7 @@ const CLIENT_PROJECTS: ProjectProps[] = [
       { label: "PostgreSQL", color: "purple" },
       { label: "Redis", color: "purple" },
       { label: "Claude AI", color: "purple" }
-    ],
-    glow: "purple"
+    ]
   }
 ]
 
@@ -668,8 +652,7 @@ const WEB_APP_PROJECTS: ProjectProps[] = [
       { label: "TypeScript", color: "green" },
       { label: "TanStack Query", color: "green" },
       { label: "PostgreSQL", color: "green" }
-    ],
-    glow: "green"
+    ]
   },
   {
     title: "SwitchFi",
@@ -693,8 +676,7 @@ const WEB_APP_PROJECTS: ProjectProps[] = [
       { label: "wagmi", color: "blue" },
       { label: "viem", color: "blue" },
       { label: "TypeScript", color: "blue" }
-    ],
-    glow: "blue"
+    ]
   }
 ]
 

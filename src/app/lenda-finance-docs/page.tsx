@@ -125,7 +125,7 @@ export default function LendaFinanceDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
             <motion.div variants={fadeInUp} className='h-full'>
-              <Card glow='green' className='h-full'>
+              <Card className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Real-World Collateral
                 </Heading>
@@ -138,7 +138,7 @@ export default function LendaFinanceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className='h-full'>
-              <Card glow='blue' className='h-full'>
+              <Card className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Credit Against Collateral
                 </Heading>
@@ -152,7 +152,7 @@ export default function LendaFinanceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className='h-full'>
-              <Card glow='purple' className='h-full'>
+              <Card className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Financial Position Tracking
                 </Heading>
@@ -165,7 +165,7 @@ export default function LendaFinanceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className='h-full'>
-              <Card glow='green' className='h-full'>
+              <Card className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Loan Lifecycle Management
                 </Heading>
@@ -177,7 +177,7 @@ export default function LendaFinanceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className='h-full'>
-              <Card glow='blue' className='h-full'>
+              <Card className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Layered Architecture
                 </Heading>
@@ -190,7 +190,7 @@ export default function LendaFinanceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className='h-full'>
-              <Card glow='purple' className='h-full'>
+              <Card className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Secure Authentication
                 </Heading>
@@ -228,7 +228,7 @@ export default function LendaFinanceDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-10'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Backend: FastAPI
                 </Heading>
@@ -246,7 +246,7 @@ export default function LendaFinanceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Frontend: Next.js 16
                 </Heading>
@@ -441,7 +441,7 @@ export default function LendaFinanceDocs() {
             className='grid grid-cols-1 md:grid-cols-3 gap-6 mb-10'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   users
                 </Heading>
@@ -455,7 +455,7 @@ export default function LendaFinanceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   assets
                 </Heading>
@@ -473,7 +473,7 @@ export default function LendaFinanceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='purple'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   loans
                 </Heading>
@@ -561,7 +561,7 @@ export default function LendaFinanceDocs() {
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
             <motion.div variants={fadeInUp}>
-              <Card glow='green'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Frontend
                 </Heading>
@@ -585,7 +585,7 @@ export default function LendaFinanceDocs() {
             </motion.div>
 
             <motion.div variants={fadeInUp}>
-              <Card glow='blue'>
+              <Card>
                 <Heading level='h4' color='primary' className='mb-3'>
                   Backend & Database
                 </Heading>
