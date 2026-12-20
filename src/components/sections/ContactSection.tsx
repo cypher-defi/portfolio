@@ -32,9 +32,6 @@ export const ContactSection = () => {
   return (
     <section id='contact' className='bg-[#F7F7F8] border-t border-black/6'>
       <div className='max-w-2xl mx-auto px-6 py-24 text-center'>
-        <span className='font-mono text-[10px] text-black/30 uppercase tracking-[0.5em] mb-6 block'>
-          / Contact
-        </span>
         <h2 className='text-4xl md:text-5xl font-extralight tracking-tighter text-[#111111] mb-6'>
           Let's build something together.
         </h2>
@@ -43,7 +40,7 @@ export const ContactSection = () => {
         </p>
 
         {status === "success" ? (
-          <p className='text-[#4353ff] font-light'>
+          <p className='text-[#111111] font-light'>
             ✓ Message sent — I'll be in touch soon.
           </p>
         ) : (
@@ -54,7 +51,7 @@ export const ContactSection = () => {
               onChange={e => setEmail(e.target.value)}
               placeholder='your@email.com'
               required
-              className='px-4 py-3 bg-white border border-black/10 rounded-lg text-[#111111] placeholder-[#AAAAAA] focus:outline-none focus:border-[#4353ff] focus:shadow-[0_0_0_3px_rgba(67,83,255,0.1)] transition'
+              className='px-4 py-3 bg-white border border-black/10 rounded-lg text-[#111111] placeholder-[#AAAAAA] focus:outline-none focus:border-[#4353ff] focus:shadow-[0_0_0_3px_rgba(67,83,255,0.1)] transition-[border-color,box-shadow] duration-150'
             />
             <textarea
               value={message}
@@ -62,7 +59,7 @@ export const ContactSection = () => {
               placeholder='Tell me about your project...'
               required
               rows={4}
-              className='px-4 py-3 bg-white border border-black/10 rounded-lg text-[#111111] placeholder-[#AAAAAA] focus:outline-none focus:border-[#4353ff] focus:shadow-[0_0_0_3px_rgba(67,83,255,0.1)] transition resize-none'
+              className='px-4 py-3 bg-white border border-black/10 rounded-lg text-[#111111] placeholder-[#AAAAAA] focus:outline-none focus:border-[#4353ff] focus:shadow-[0_0_0_3px_rgba(67,83,255,0.1)] transition-[border-color,box-shadow] duration-150 resize-none'
             />
             {status === "error" && (
               <p className='text-red-500 text-sm text-center'>

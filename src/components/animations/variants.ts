@@ -15,20 +15,6 @@ export const staggerContainer: Variants = {
   }
 }
 
-export const scaleOnHover = {
-  initial: { scale: 1 },
-  whileHover: { scale: 1.05, y: -5 },
-  transition: { duration: 0.3, ease: "easeOut" }
-}
-
-export const cardHover = {
-  initial: { opacity: 0, scale: 0.8 },
-  whileInView: { opacity: 1, scale: 1 },
-  viewport: { once: true },
-  whileHover: { scale: 1.05, y: -5 },
-  transition: { duration: 0.5, ease: "easeOut" }
-}
-
 // Animation configuration presets
 export const animationConfig = {
   fast: { duration: 0.3 },

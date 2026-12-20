@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import "./globals.css"
 import { Inter, Roboto_Mono } from "next/font/google"
+import { MotionProvider } from "@/components/MotionProvider"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -39,7 +40,7 @@ export default function RootLayout({
         <div className='noise-bg' />
 
         {/* Page content */}
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   )

@@ -13,7 +13,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    "font-sans font-medium transition-all duration-300 ease-out rounded-lg cursor-pointer border focus:outline-none focus:ring-2 focus:ring-offset-2"
+    "font-sans font-medium transition-[background-color,border-color,color,box-shadow] duration-150 ease-(--ease-out) rounded-lg cursor-pointer border focus:outline-none focus:ring-2 focus:ring-offset-2"
 
   const sizeStyles = {
     sm: "px-3 py-1.5 text-sm",

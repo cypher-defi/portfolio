@@ -18,23 +18,16 @@ export const Card: React.FC<CardProps> = ({
     light: "bg-[var(--color-bg-light-card)] border border-[var(--color-border-light)]"
   }
 
-  const glowMap = {
-    blue: "hover:shadow-[0_0_20px_rgba(167,200,255,0.3)] hover:border-[rgba(167,200,255,0.5)]",
-    green:
-      "hover:shadow-[0_0_20px_rgba(107,255,149,0.3)] hover:border-[rgba(107,255,149,0.5)]",
-    purple:
-      "hover:shadow-[0_0_20px_rgba(195,166,255,0.3)] hover:border-[rgba(195,166,255,0.5)]",
-    red: "hover:shadow-[0_0_20px_rgba(255,107,107,0.3)] hover:border-[rgba(255,107,107,0.5)]",
-    false: ""
-  }
+  // One neutral hover edge for every card; the glow colour no longer changes the style
+  const hoverStyle = "hover:border-[var(--color-border-hover)]"
 
   return (
     <div
       className={`
         rounded-2xl p-6
-        transition-colors duration-(--transition-normal)
+        transition-colors duration-150
         ${variantStyles[variant]}
-        ${glow ? glowMap[glow] : ""}
+        ${glow ? hoverStyle : ""}
         ${className}
       `}
       {...props}
