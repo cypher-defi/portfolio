@@ -135,7 +135,7 @@ const ProjectCard = ({
               href={github}
               target='_blank'
               rel='noopener noreferrer'
-              className='p-3 sm:p-2.5 rounded-full border border-white/5 bg-white/2 text-[#A8A8A8] hover:text-white transition-all duration-500'
+              className='p-3 sm:p-2.5 rounded-full border border-white/5 bg-white/2 text-[#A8A8A8] hover:text-white transition-colors duration-150'
               aria-label={`View ${title} on GitHub`}
             >
               <GitHubIcon />
@@ -144,7 +144,7 @@ const ProjectCard = ({
               href={docs}
               target={docs.startsWith("http") ? "_blank" : undefined}
               rel={docs.startsWith("http") ? "noopener noreferrer" : undefined}
-              className='p-3 sm:p-2.5 rounded-full border border-white/5 bg-white/2 text-[#A8A8A8] hover:text-white transition-all duration-500'
+              className='p-3 sm:p-2.5 rounded-full border border-white/5 bg-white/2 text-[#A8A8A8] hover:text-white transition-colors duration-150'
               aria-label={`View ${title} ${docsIcon === "dashboard" ? "dashboard" : "documentation"}`}
             >
               {docsIcon === "dashboard" ? <DashboardIcon /> : <DocsIcon />}
@@ -154,7 +154,7 @@ const ProjectCard = ({
                 href={liveUrl}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='p-3 sm:p-2.5 rounded-full border border-white/5 bg-white/2 text-[#A8A8A8] hover:text-white transition-all duration-500'
+                className='p-3 sm:p-2.5 rounded-full border border-white/5 bg-white/2 text-[#A8A8A8] hover:text-white transition-colors duration-150'
                 aria-label={`Open ${title} live app`}
               >
                 <ExternalLinkIcon />
@@ -165,7 +165,7 @@ const ProjectCard = ({
                 href={loomUrl}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='p-3 sm:p-2.5 rounded-full border border-white/5 bg-white/2 text-[#A8A8A8] hover:text-white transition-all duration-500'
+                className='p-3 sm:p-2.5 rounded-full border border-white/5 bg-white/2 text-[#A8A8A8] hover:text-white transition-colors duration-150'
                 aria-label={`Watch ${title} demo`}
               >
                 <LoomIcon />
@@ -174,7 +174,7 @@ const ProjectCard = ({
             {videoUrl && (
               <button
                 onClick={() => setVideoOpen(true)}
-                className='p-3 sm:p-2.5 rounded-full border border-white/5 bg-white/2 text-[#A8A8A8] hover:text-white transition-all duration-500'
+                className='p-3 sm:p-2.5 rounded-full border border-white/5 bg-white/2 text-[#A8A8A8] hover:text-white transition-colors duration-150'
                 aria-label={`Watch ${title} demo video`}
               >
                 <LoomIcon />
@@ -229,7 +229,7 @@ const ProjectCard = ({
               </span>
               <button
                 onClick={() => setVideoOpen(false)}
-                className='text-white/40 hover:text-white transition-colors text-sm leading-none'
+                className='text-white/40 hover:text-white transition-colors duration-150 text-sm leading-none'
               >
                 ✕
               </button>
@@ -838,9 +838,6 @@ export const WorkSection = () => {
   return (
     <section id='work' className='max-w-6xl mx-auto px-6 py-32 relative'>
       <div className='mb-20'>
-        <span className='font-mono text-[10px] text-white/30 uppercase tracking-[0.5em] mb-4 block'>
-          / Selected Work
-        </span>
         <Heading
           level='h2'
           className='text-4xl md:text-5xl font-extralight tracking-tighter text-[#E5E5E5] mb-6'
@@ -853,7 +850,7 @@ export const WorkSection = () => {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`flex-1 sm:flex-none px-3 sm:px-8 py-2 rounded-full text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.2em] transition-all duration-500 ${
+              className={`flex-1 sm:flex-none px-3 sm:px-8 py-2 rounded-full text-xs uppercase tracking-[0.08em] sm:tracking-[0.12em] whitespace-nowrap transition-colors duration-150 ${
                 activeTab === tab
                   ? "bg-[#4353ff] text-white"
                   : "text-white/30 hover:text-white/60"
@@ -865,32 +862,17 @@ export const WorkSection = () => {
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
+      {/* Tab switch: a 150 ms crossfade (60 out + 90 in), no stagger or movement — tabs are clicked repeatedly */}
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={activeTab}
           className='space-y-6'
-          initial="hidden"
-          animate="visible"
-          exit={{ opacity: 0, transition: { duration: 0.15 } }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.08 } }
-          }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: { duration: 0.09, ease: [0.23, 1, 0.32, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.06 } }}
         >
           {projects.map((project: ProjectProps) => (
-            <motion.div
-              key={project.title}
-              variants={{
-                hidden: { opacity: 0, y: 24 },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }
-                }
-              }}
-            >
-              <ProjectCard {...project} />
-            </motion.div>
+            <ProjectCard key={project.title} {...project} />
           ))}
         </motion.div>
       </AnimatePresence>

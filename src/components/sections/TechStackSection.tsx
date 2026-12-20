@@ -105,9 +105,6 @@ export const TechStackSection = () => {
     <section className="relative py-16 bg-[#F7F7F8] border-t border-black/6 overflow-hidden">
       {/* Section Header */}
       <div className="text-center mb-10 px-4">
-        <span className="font-mono text-[10px] text-black/30 uppercase tracking-[0.5em] mb-4 block">
-          / Technology Stack
-        </span>
         <h2 className="text-4xl md:text-5xl font-extralight tracking-tighter text-[#111111]">
           Built with Modern Tools
         </h2>

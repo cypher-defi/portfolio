@@ -32,6 +32,9 @@
   --transition-fast: 0.3s;
   --transition-normal: 0.6s;
   --transition-slow: 0.9s;
+
+  /* Strong ease-out for UI enter/exit and state changes */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* Performance optimizations */
@@ -121,11 +124,6 @@ canvas {
 .marquee-right { animation: marquee-right linear infinite; }
 .marquee-left:hover,
 .marquee-right:hover { animation-play-state: paused; }
-
-/* Character-by-character reveal (HeroSection label) */
-@keyframes charReveal {
-  to { opacity: 1; }
-}
 
 /* ===== Tailwind Utility Classes for CSS Variables ===== */
 @layer utilities {

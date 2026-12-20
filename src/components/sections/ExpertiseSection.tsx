@@ -33,19 +33,11 @@ const ObservabilityIcon = () => (
   </svg>
 )
 
-const accentColors: Record<string, string> = {
-  blue:   "text-[#A7C8FF]",
-  purple: "text-[#C3A6FF]",
-  green:  "text-[#6BFF95]",
-  red:    "text-[#FF6B6B]"
-}
-
 interface ExpertiseItem {
   number: string
   icon: React.ReactNode
   title: string
   description: string
-  accent: string
   tags: string[]
 }
 
@@ -56,7 +48,6 @@ const ITEMS: ExpertiseItem[] = [
     title: "Full Stack Development",
     description:
       "End-to-end applications with Next.js frontends, FastAPI backends, PostgreSQL and Supabase databases, and AWS cloud infrastructure.",
-    accent: "green",
     tags: ["TypeScript", "React", "React Native", "Next.js", "Python", "Node.js", "SQL", "Prisma"]
   },
   {
@@ -65,7 +56,6 @@ const ITEMS: ExpertiseItem[] = [
     title: "AI Agent Infrastructure",
     description:
       "On-chain payment gateways (x402), autonomous agent marketplaces, SDK tooling for predictions markets, and NLP-driven payment orchestration.",
-    accent: "purple",
     tags: ["x402", "TypeScript", "Solana", "ERC-4337"]
   },
   {
@@ -74,7 +64,6 @@ const ITEMS: ExpertiseItem[] = [
     title: "Security & Observability",
     description:
       "Foundry test suites, Slither static analysis, event-driven indexers, Grafana monitoring dashboards, and multi-sig Timelock governance.",
-    accent: "red",
     tags: ["Slither", "Grafana", "Timelock", "viem"]
   },
   {
@@ -83,7 +72,6 @@ const ITEMS: ExpertiseItem[] = [
     title: "Smart Contracts & DeFi",
     description:
       "ERC-4626 vaults, isolated lending markets, DEX infrastructure, and flash loan systems. Solidity and Rust deployed across EVM-compatible chains.",
-    accent: "blue",
     tags: ["Solidity", "Foundry", "EVM", "Rust"]
   }
 ]
@@ -101,15 +89,15 @@ const ExpertiseRow = ({ item, index }: { item: ExpertiseItem; index: number }) =
     }}
   >
     {/* Number */}
-    <div className="font-mono text-4xl md:text-5xl font-light text-white/20 group-hover:text-white/40 transition-colors duration-500 leading-none pt-1 select-none">
+    <div className="font-mono text-4xl md:text-5xl font-light text-white/20 group-hover:text-white/40 transition-colors duration-150 leading-none pt-1 select-none">
       {item.number}
     </div>
 
     {/* Content */}
     <div>
       <div className="flex items-center gap-3 mb-3">
-        <span className={accentColors[item.accent]}>{item.icon}</span>
-        <h3 className="text-lg md:text-xl font-light tracking-tight text-[#E5E5E5] group-hover:text-white transition-colors duration-300">
+        <span className="text-[#A8A8A8] group-hover:text-[#E5E5E5] transition-colors duration-150">{item.icon}</span>
+        <h3 className="text-lg md:text-xl font-light tracking-tight text-[#E5E5E5] group-hover:text-white transition-colors duration-150">
           {item.title}
         </h3>
       </div>
@@ -120,7 +108,7 @@ const ExpertiseRow = ({ item, index }: { item: ExpertiseItem; index: number }) =
         {item.tags.map(tag => (
           <span
             key={tag}
-            className="font-mono text-[9px] uppercase tracking-[0.15em] text-white/50 border border-white/20 px-2.5 py-1 rounded-sm"
+            className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/60 border border-white/20 px-2.5 py-1 rounded-sm"
           >
             {tag}
           </span>
@@ -129,7 +117,7 @@ const ExpertiseRow = ({ item, index }: { item: ExpertiseItem; index: number }) =
     </div>
 
     {/* Hover arrow — desktop only */}
-    <div className="hidden md:flex items-start pt-2 opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1 transform">
+    <div className="hidden md:flex items-start pt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white/30">
         <path d="M5 12h14M13 6l6 6-6 6" />
       </svg>
@@ -150,15 +138,12 @@ export const ExpertiseSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="font-mono text-[10px] text-white/30 uppercase tracking-[0.5em] mb-6 block">
-            / Capabilities
-          </span>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-0">
             <h2 className="text-4xl md:text-5xl font-extralight tracking-tighter text-[#E5E5E5]">
               What I Build
             </h2>
             <p className="text-[#A8A8A8] text-sm max-w-sm md:text-right leading-relaxed">
-              Three domains. One engineer.
+              Four domains. One engineer.
               <br className="hidden md:block" />
               Production-grade, end to end.
             </p>
