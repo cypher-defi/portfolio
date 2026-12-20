@@ -44,12 +44,12 @@ export default function MeridianVaultDocs() {
           <div className='flex items-center gap-4 flex-wrap'>
             <Heading
               level='display-lg'
-              color='accent-blue'
+              color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
               Meridian Vault
             </Heading>
-            <span className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               ERC-4626 Yield Farming
             </span>
           </div>
@@ -61,37 +61,37 @@ export default function MeridianVaultDocs() {
           <div className='flex flex-wrap gap-2 pt-4'>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF] hover:bg-[rgba(167,200,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               DeFi
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF] hover:bg-[rgba(195,166,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Smart Contracts
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(255,149,0,0.1)] border border-[rgba(255,149,0,0.3)] rounded-full text-sm text-[#FF9500] hover:bg-[rgba(255,149,0,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               ERC-4626
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95] hover:bg-[rgba(107,255,149,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Yield Farming
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(153,69,255,0.1)] border border-[rgba(153,69,255,0.3)] rounded-full text-sm text-[#C3A6FF] hover:bg-[rgba(153,69,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               ERC-20
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(255,107,107,0.1)] border border-[rgba(255,107,107,0.3)] rounded-full text-sm text-[#FF6B6B] hover:bg-[rgba(255,107,107,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Governance
             </a>
@@ -99,7 +99,7 @@ export default function MeridianVaultDocs() {
               href='https://getfoundry.sh/'
               target='_blank'
               rel='noopener noreferrer'
-              className='px-3 py-1 bg-[rgba(255,107,107,0.1)] border border-[rgba(255,107,107,0.3)] rounded-full text-sm text-[#FF6B6B] hover:bg-[rgba(255,107,107,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Tested With Foundry
             </a>
@@ -107,7 +107,7 @@ export default function MeridianVaultDocs() {
               href='https://opensource.org/licenses/MIT'
               target='_blank'
               rel='noopener noreferrer'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'
             >
               License: MIT
             </a>
@@ -117,7 +117,7 @@ export default function MeridianVaultDocs() {
         <section id='overview' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-blue'
+            color='primary'
             className='mb-8 flex items-center gap-3'
           >
             <VaultIcon /> Key Features
@@ -130,9 +130,9 @@ export default function MeridianVaultDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   ERC-4626 Compliance
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -142,9 +142,9 @@ export default function MeridianVaultDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Auto-Compounding Rewards
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -154,9 +154,9 @@ export default function MeridianVaultDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Governance Integration
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -171,7 +171,7 @@ export default function MeridianVaultDocs() {
         <section id='security' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-red'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <SecurityIcon /> Security Features
@@ -184,9 +184,9 @@ export default function MeridianVaultDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Comprehensive Protections
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -206,9 +206,9 @@ export default function MeridianVaultDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='red'>
-                <Heading level='h4' color='accent-red' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Attack Vectors Considered
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -225,7 +225,7 @@ export default function MeridianVaultDocs() {
         <section id='testing' className='py-20'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <TestIcon /> Testing & Quality Assurance
@@ -247,17 +247,17 @@ export default function MeridianVaultDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#FFC36B]'>Unit Tests</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Unit Tests</Td>
                   <Td>75+</Td>
                   <Td>Core vault operations, deposit/withdraw logic</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Integration</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Integration</Td>
                   <Td>20+</Td>
                   <Td>Multi-contract interactions, reward distribution</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Security</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Security</Td>
                   <Td>10+</Td>
                   <Td>Reentrancy protection, edge cases</Td>
                 </Tr>

@@ -37,15 +37,15 @@ export default function TollgateDocs() {
           <div className='flex items-center gap-4 flex-wrap'>
             <Heading
               level='display-lg'
-              color='accent-blue'
+              color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
               Tollgate
             </Heading>
-            <span className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               AI Agent Infrastructure
             </span>
-            <span className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Base Network
             </span>
           </div>
@@ -67,9 +67,9 @@ export default function TollgateDocs() {
               { label: "License: MIT", color: "green" }
             ].map(({ label, color }) => {
               const styles: Record<string, string> = {
-                blue: "bg-[rgba(167,200,255,0.1)] border-[rgba(167,200,255,0.3)] text-[#A7C8FF]",
-                green: "bg-[rgba(107,255,149,0.1)] border-[rgba(107,255,149,0.3)] text-[#6BFF95]",
-                purple: "bg-[rgba(195,166,255,0.1)] border-[rgba(195,166,255,0.3)] text-[#C3A6FF]"
+                blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
+                green: "bg-white/5 border-white/15 text-[#E5E5E5]",
+                purple: "bg-white/5 border-white/15 text-[#E5E5E5]"
               }
               return (
                 <span key={label} className={`px-3 py-1 border rounded-full text-sm ${styles[color]}`}>
@@ -81,13 +81,13 @@ export default function TollgateDocs() {
         </header>
 
         <section id='overview' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-blue' className='mb-8 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-8 flex items-center gap-3'>
             <AgentIcon /> Overview
           </Heading>
 
-          <div className='mb-8 p-6 bg-[rgba(167,200,255,0.05)] border border-[rgba(167,200,255,0.2)] rounded-lg'>
+          <div className='mb-8 p-6 bg-white/[0.03] border border-white/10 rounded-lg'>
             <p className='text-[#E5E5E5] leading-relaxed'>
-              <strong className='text-[#A7C8FF]'>Core Concept:</strong> Tollgate
+              <strong className='text-[#E5E5E5]'>Core Concept:</strong> Tollgate
               removes the need for pre-registered credentials or subscriptions when
               autonomous agents need network access. Each WireGuard session is
               unlocked only after a USDC micropayment is verified on Base: making
@@ -102,9 +102,9 @@ export default function TollgateDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Pay-Per-Use Access
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -114,9 +114,9 @@ export default function TollgateDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Atomic Verification
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -126,9 +126,9 @@ export default function TollgateDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Agent-Native Design
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -141,7 +141,7 @@ export default function TollgateDocs() {
         </section>
 
         <section id='architecture' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-blue' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <ArchitectureIcon /> Architecture
           </Heading>
 
@@ -158,9 +158,9 @@ export default function TollgateDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   VPN Layer
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -172,9 +172,9 @@ export default function TollgateDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Payment Middleware
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -186,9 +186,9 @@ export default function TollgateDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   On-Chain Verifier
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -200,9 +200,9 @@ export default function TollgateDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='red'>
-                <Heading level='h4' color='accent-red' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Agent Interface
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -217,7 +217,7 @@ export default function TollgateDocs() {
         </section>
 
         <section id='payment' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-green' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <AtomicIcon /> Payment Flow
           </Heading>
 
@@ -234,11 +234,11 @@ export default function TollgateDocs() {
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
             {[
-              { step: "01", title: "Agent Requests Access", desc: "Autonomous agent sends an access request to the Tollgate endpoint.", glow: "blue" as const, color: "accent-blue" as const },
-              { step: "02", title: "x402 Payment Issued", desc: "Tollgate responds with a 402 Payment Required. Agent pays USDC via backend wallet on Base.", glow: "green" as const, color: "accent-green" as const },
-              { step: "03", title: "Tunnel Provisioned", desc: "Payment verified on-chain. WireGuard tunnel is provisioned and keys returned to the agent.", glow: "purple" as const, color: "accent-purple" as const }
+              { step: "01", title: "Agent Requests Access", desc: "Autonomous agent sends an access request to the Tollgate endpoint.", glow: "blue" as const, color: "primary" as const },
+              { step: "02", title: "x402 Payment Issued", desc: "Tollgate responds with a 402 Payment Required. Agent pays USDC via backend wallet on Base.", glow: "green" as const, color: "primary" as const },
+              { step: "03", title: "Tunnel Provisioned", desc: "Payment verified on-chain. WireGuard tunnel is provisioned and keys returned to the agent.", glow: "purple" as const, color: "primary" as const }
             ].map(({ step, title, desc, glow, color }) => (
-              <motion.div key={step} variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+              <motion.div key={step} variants={fadeInUp}>
                 <Card glow={glow}>
                   <p className='text-[10px] tracking-[0.2em] text-[#757575] uppercase mb-2'>{step}</p>
                   <Heading level='h4' color={color} className='mb-3'>{title}</Heading>
@@ -250,7 +250,7 @@ export default function TollgateDocs() {
         </section>
 
         <section id='security' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-purple' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <SecurityIcon /> Security
           </Heading>
 
@@ -261,9 +261,9 @@ export default function TollgateDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Payment Security</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Payment Security</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>On-chain payment verification</li>
                   <li>No pre-auth credentials stored</li>
@@ -273,9 +273,9 @@ export default function TollgateDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>Network Security</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Network Security</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>WireGuard encryption</li>
                   <li>Session expiry enforcement</li>

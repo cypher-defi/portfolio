@@ -38,15 +38,15 @@ export default function RiverLabsDocs() {
           <div className='flex items-center gap-4 flex-wrap'>
             <Heading
               level='display-lg'
-              color='accent-purple'
+              color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
               River Labs
             </Heading>
-            <span className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               AI Platform
             </span>
-            <span className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Live
             </span>
           </div>
@@ -65,9 +65,9 @@ export default function RiverLabsDocs() {
               { label: "Live", color: "green" }
             ].map(({ label, color }) => {
               const styles: Record<string, string> = {
-                blue: "bg-[rgba(167,200,255,0.1)] border-[rgba(167,200,255,0.3)] text-[#A7C8FF]",
-                green: "bg-[rgba(107,255,149,0.1)] border-[rgba(107,255,149,0.3)] text-[#6BFF95]",
-                purple: "bg-[rgba(195,166,255,0.1)] border-[rgba(195,166,255,0.3)] text-[#C3A6FF]"
+                blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
+                green: "bg-white/5 border-white/15 text-[#E5E5E5]",
+                purple: "bg-white/5 border-white/15 text-[#E5E5E5]"
               }
               return (
                 <span key={label} className={`px-3 py-1 border rounded-full text-sm ${styles[color]}`}>
@@ -79,13 +79,13 @@ export default function RiverLabsDocs() {
         </header>
 
         <section id='overview' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-purple' className='mb-8 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-8 flex items-center gap-3'>
             <AgentIcon /> Overview
           </Heading>
 
-          <div className='mb-8 p-6 bg-[rgba(195,166,255,0.05)] border border-[rgba(195,166,255,0.2)] rounded-lg'>
+          <div className='mb-8 p-6 bg-white/[0.03] border border-white/10 rounded-lg'>
             <p className='text-[#E5E5E5] leading-relaxed'>
-              <strong className='text-[#C3A6FF]'>Mission:</strong> River Labs
+              <strong className='text-[#E5E5E5]'>Mission:</strong> River Labs
               provides the infrastructure layer for teams building with autonomous
               agents. The platform offers tooling, documentation, and deployment
               utilities that make agent development faster and more reliable : 
@@ -94,7 +94,7 @@ export default function RiverLabsDocs() {
                 href='https://www.riverlabs-ai.com/'
                 target='_blank'
                 rel='noopener noreferrer'
-                className='text-[#C3A6FF] hover:underline'
+                className='text-[#E5E5E5] hover:underline'
               >
                 riverlabs-ai.com
               </a>
@@ -109,9 +109,9 @@ export default function RiverLabsDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>Agent Infrastructure</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Agent Infrastructure</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Tools and primitives for building, deploying, and scaling
                   autonomous agents in production environments.
@@ -119,9 +119,9 @@ export default function RiverLabsDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Production-Grade UI</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Production-Grade UI</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Clean, responsive Next.js interface built for developer
                   productivity and clear information architecture.
@@ -129,9 +129,9 @@ export default function RiverLabsDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>Live Platform</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Live Platform</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Deployed and accessible at riverlabs-ai.com: a fully
                   operational platform serving real users.
@@ -142,7 +142,7 @@ export default function RiverLabsDocs() {
         </section>
 
         <section id='architecture' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-blue' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <ArchitectureIcon /> Architecture
           </Heading>
 
@@ -153,9 +153,9 @@ export default function RiverLabsDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>Frontend</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Frontend</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Next.js App Router</li>
                   <li>TailwindCSS styling system</li>
@@ -165,9 +165,9 @@ export default function RiverLabsDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Deployment</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Deployment</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Vercel deployment pipeline</li>
                   <li>Custom domain (riverlabs-ai.com)</li>
@@ -180,7 +180,7 @@ export default function RiverLabsDocs() {
         </section>
 
         <section id='features' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-green' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <RocketIcon /> Features
           </Heading>
 
@@ -191,9 +191,9 @@ export default function RiverLabsDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>Agent Tooling</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Agent Tooling</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Agent configuration management</li>
                   <li>Deployment utilities</li>
@@ -203,9 +203,9 @@ export default function RiverLabsDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Platform Interface</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Platform Interface</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Clean dashboard design</li>
                   <li>Documentation portal</li>
@@ -218,7 +218,7 @@ export default function RiverLabsDocs() {
         </section>
 
         <section id='stack' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-purple' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <UIIcon /> Tech Stack
           </Heading>
 
@@ -230,12 +230,12 @@ export default function RiverLabsDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'
           >
             {[
-              { name: "Next.js", desc: "React framework with App Router", glow: "purple" as const, color: "accent-purple" as const },
-              { name: "TailwindCSS", desc: "Utility-first styling", glow: "purple" as const, color: "accent-purple" as const },
-              { name: "TypeScript", desc: "Type-safe development", glow: "blue" as const, color: "accent-blue" as const },
-              { name: "Vercel", desc: "Production deployment", glow: "green" as const, color: "accent-green" as const }
+              { name: "Next.js", desc: "React framework with App Router", glow: "purple" as const, color: "primary" as const },
+              { name: "TailwindCSS", desc: "Utility-first styling", glow: "purple" as const, color: "primary" as const },
+              { name: "TypeScript", desc: "Type-safe development", glow: "blue" as const, color: "primary" as const },
+              { name: "Vercel", desc: "Production deployment", glow: "green" as const, color: "primary" as const }
             ].map(({ name, desc, glow, color }) => (
-              <motion.div key={name} variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+              <motion.div key={name} variants={fadeInUp}>
                 <Card glow={glow}>
                   <Heading level='h4' color={color} className='mb-2'>{name}</Heading>
                   <p className='text-sm text-[#E5E5E5]'>{desc}</p>

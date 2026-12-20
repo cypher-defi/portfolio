@@ -15,7 +15,7 @@ export const THead: React.FC<React.PropsWithChildren> = ({ children }) => (
 )
 
 export const Th: React.FC<React.PropsWithChildren> = ({ children }) => (
-  <th className='px-6 py-3 text-left text-xs font-light uppercase tracking-wider text-[#A7C8FF] bg-[#1A1B1E]'>
+  <th className='px-6 py-3 text-left text-xs font-light uppercase tracking-wider text-[#A8A8A8] bg-[#1A1B1E]'>
     {children}
   </th>
 )

@@ -45,15 +45,15 @@ export default function OnchainRiskMonitorDocs() {
           <div className='flex items-center gap-4 flex-wrap'>
             <Heading
               level='display-lg'
-              color='accent-green'
+              color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
               Onchain Risk Monitor
             </Heading>
-            <span className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Testnet Ready
             </span>
-            <span className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Aave V3
             </span>
           </div>
@@ -75,9 +75,9 @@ export default function OnchainRiskMonitorDocs() {
               { label: "License: MIT", color: "green" }
             ].map(({ label, color }) => {
               const styles: Record<string, string> = {
-                blue: "bg-[rgba(167,200,255,0.1)] border-[rgba(167,200,255,0.3)] text-[#A7C8FF]",
-                green: "bg-[rgba(107,255,149,0.1)] border-[rgba(107,255,149,0.3)] text-[#6BFF95]",
-                purple: "bg-[rgba(195,166,255,0.1)] border-[rgba(195,166,255,0.3)] text-[#C3A6FF]"
+                blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
+                green: "bg-white/5 border-white/15 text-[#E5E5E5]",
+                purple: "bg-white/5 border-white/15 text-[#E5E5E5]"
               }
               return (
                 <span key={label} className={`px-3 py-1 border rounded-full text-sm ${styles[color]}`}>
@@ -89,13 +89,13 @@ export default function OnchainRiskMonitorDocs() {
         </header>
 
         <section id='overview' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-green' className='mb-8 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-8 flex items-center gap-3'>
             <GrafanaIcon /> Overview
           </Heading>
 
-          <div className='mb-8 p-6 bg-[rgba(107,255,149,0.05)] border border-[rgba(107,255,149,0.2)] rounded-lg'>
+          <div className='mb-8 p-6 bg-white/[0.03] border border-white/10 rounded-lg'>
             <p className='text-[#E5E5E5] leading-relaxed'>
-              <strong className='text-[#6BFF95]'>Purpose:</strong> The Onchain Risk
+              <strong className='text-[#E5E5E5]'>Purpose:</strong> The Onchain Risk
               Monitor provides DeFi teams and treasury managers with real-time
               visibility into Aave V3 protocol health. It tracks position health
               factors, liquidity metrics, and risk indicators: surfacing anomalies
@@ -110,9 +110,9 @@ export default function OnchainRiskMonitorDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>Real-Time Metrics</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Real-Time Metrics</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Continuously collects on-chain data from Aave V3 and streams
                   metrics into Grafana for live dashboard visualization.
@@ -120,9 +120,9 @@ export default function OnchainRiskMonitorDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Multi-Channel Alerts</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Multi-Channel Alerts</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Threshold-based alerting delivers notifications via both email
                   and Telegram, ensuring oncall teams are always informed.
@@ -130,9 +130,9 @@ export default function OnchainRiskMonitorDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>Full Auditability</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Full Auditability</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Structured logging and operational documentation provide a
                   complete audit trail of all monitored events and alerts.
@@ -143,7 +143,7 @@ export default function OnchainRiskMonitorDocs() {
         </section>
 
         <section id='architecture' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-blue' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <ArchitectureIcon /> Architecture
           </Heading>
 
@@ -154,9 +154,9 @@ export default function OnchainRiskMonitorDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>Data Collection</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Data Collection</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Aave V3 subgraph queries</li>
                   <li>On-chain RPC calls</li>
@@ -166,9 +166,9 @@ export default function OnchainRiskMonitorDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Visualization</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Visualization</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Grafana dashboard integration</li>
                   <li>Time-series metric storage</li>
@@ -178,9 +178,9 @@ export default function OnchainRiskMonitorDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>Alert Engine</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Alert Engine</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Configurable thresholds</li>
                   <li>Alert deduplication</li>
@@ -190,9 +190,9 @@ export default function OnchainRiskMonitorDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='red'>
-                <Heading level='h4' color='accent-red' className='mb-3'>Logging & Audit</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Logging & Audit</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Structured JSON logs</li>
                   <li>Event timestamping</li>
@@ -205,7 +205,7 @@ export default function OnchainRiskMonitorDocs() {
         </section>
 
         <section id='metrics' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-green' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <NetworkIcon /> Tracked Metrics
           </Heading>
 
@@ -225,27 +225,27 @@ export default function OnchainRiskMonitorDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Health Factor</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Health Factor</Td>
                   <Td>Aave V3 on-chain</Td>
                   <Td>Below 1.2 triggers warning</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Liquidity Depth</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Liquidity Depth</Td>
                   <Td>Reserve data RPC</Td>
                   <Td>Drop &gt; 20% triggers alert</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#C3A6FF]'>Utilization Rate</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Utilization Rate</Td>
                   <Td>Aave V3 subgraph</Td>
                   <Td>Above 90% triggers warning</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#FFC36B]'>Borrow APY</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Borrow APY</Td>
                   <Td>Reserve data RPC</Td>
                   <Td>Spike &gt; 50% triggers alert</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#FF6B6B]'>At-Risk Positions</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>At-Risk Positions</Td>
                   <Td>Position query</Td>
                   <Td>HF &lt; 1.05 triggers critical</Td>
                 </Tr>
@@ -255,7 +255,7 @@ export default function OnchainRiskMonitorDocs() {
         </section>
 
         <section id='alerts' className='py-20 border-t border-white/5'>
-          <Heading level='h2' color='accent-blue' className='mb-6 flex items-center gap-3'>
+          <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
             <AlertIcon /> Alert Channels
           </Heading>
 
@@ -266,9 +266,9 @@ export default function OnchainRiskMonitorDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>Email Alerts</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Email Alerts</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Configurable recipient list</li>
                   <li>HTML formatted reports</li>
@@ -278,9 +278,9 @@ export default function OnchainRiskMonitorDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>Telegram Alerts</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Telegram Alerts</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Bot-based message delivery</li>
                   <li>Channel and DM support</li>

@@ -45,12 +45,12 @@ export default function NFTMarketplaceDocs() {
           <div className='flex items-center gap-4 flex-wrap'>
             <Heading
               level='display-lg'
-              color='accent-blue'
+              color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
               NFT Marketplace
             </Heading>
-            <span className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Smart Contract System
             </span>
           </div>
@@ -63,31 +63,31 @@ export default function NFTMarketplaceDocs() {
           <div className='flex flex-wrap gap-2 pt-4'>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF] hover:bg-[rgba(167,200,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               NFT
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF] hover:bg-[rgba(195,166,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Marketplace
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(255,149,0,0.1)] border border-[rgba(255,149,0,0.3)] rounded-full text-sm text-[#FF9500] hover:bg-[rgba(255,149,0,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               ERC-721
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95] hover:bg-[rgba(107,255,149,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Auction System
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(153,69,255,0.1)] border border-[rgba(153,69,255,0.3)] rounded-full text-sm text-[#C3A6FF] hover:bg-[rgba(153,69,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Royalties
             </a>
@@ -95,7 +95,7 @@ export default function NFTMarketplaceDocs() {
               href='https://getfoundry.sh/'
               target='_blank'
               rel='noopener noreferrer'
-              className='px-3 py-1 bg-[rgba(255,107,107,0.1)] border border-[rgba(255,107,107,0.3)] rounded-full text-sm text-[#FF6B6B] hover:bg-[rgba(255,107,107,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Tested With Foundry
             </a>
@@ -103,7 +103,7 @@ export default function NFTMarketplaceDocs() {
               href='https://sepolia.etherscan.io'
               target='_blank'
               rel='noopener noreferrer'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'
             >
               Sepolia Testnet
             </a>
@@ -113,7 +113,7 @@ export default function NFTMarketplaceDocs() {
         <section id='overview' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-blue'
+            color='primary'
             className='mb-8 flex items-center gap-3'
           >
             <MarketplaceIcon /> Core Features
@@ -126,9 +126,9 @@ export default function NFTMarketplaceDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Fixed-Price Listings
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -138,9 +138,9 @@ export default function NFTMarketplaceDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   English Auctions
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -150,9 +150,9 @@ export default function NFTMarketplaceDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Royalty System
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -167,7 +167,7 @@ export default function NFTMarketplaceDocs() {
         <section id='auctions' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <AuctionIcon /> Auction Mechanisms
@@ -180,9 +180,9 @@ export default function NFTMarketplaceDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   English Auction Details
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -194,9 +194,9 @@ export default function NFTMarketplaceDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Buyout Options
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -213,7 +213,7 @@ export default function NFTMarketplaceDocs() {
         <section id='security' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-red'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <SecurityIcon /> Security Features
@@ -226,9 +226,9 @@ export default function NFTMarketplaceDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Protection Mechanisms
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -248,9 +248,9 @@ export default function NFTMarketplaceDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='red'>
-                <Heading level='h4' color='accent-red' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Risk Mitigation
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -267,7 +267,7 @@ export default function NFTMarketplaceDocs() {
         <section id='testing' className='py-20'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <TestIcon /> Comprehensive Testing
@@ -289,24 +289,24 @@ export default function NFTMarketplaceDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#FFC36B]'>Fixed Listings</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Fixed Listings</Td>
                   <Td>25+</Td>
                   <Td>Create, cancel, purchase listings</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>
+                  <Td className='font-medium text-[#E5E5E5]'>
                     English Auctions
                   </Td>
                   <Td>35+</Td>
                   <Td>Bidding, settlement, buyout logic</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Royalties</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Royalties</Td>
                   <Td>20+</Td>
                   <Td>Distribution, calculations, edge cases</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#C3A6FF]'>Security</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Security</Td>
                   <Td>15+</Td>
                   <Td>Reentrancy, state validation</Td>
                 </Tr>

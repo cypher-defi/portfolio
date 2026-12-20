@@ -42,18 +42,18 @@ export default function LendCoreDocs() {
           <div className='flex items-center gap-4 flex-wrap'>
             <Heading
               level='display-lg'
-              color='accent-blue'
+              color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
               LendCore
             </Heading>
-            <span className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Lending Protocol
             </span>
-            <span className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Sepolia Live
             </span>
-            <span className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF]'>
+            <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Next.js Frontend
             </span>
           </div>
@@ -68,37 +68,37 @@ export default function LendCoreDocs() {
           <div className='flex flex-wrap gap-2 pt-4'>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(167,200,255,0.1)] border border-[rgba(167,200,255,0.3)] rounded-full text-sm text-[#A7C8FF] hover:bg-[rgba(167,200,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               DeFi
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(195,166,255,0.1)] border border-[rgba(195,166,255,0.3)] rounded-full text-sm text-[#C3A6FF] hover:bg-[rgba(195,166,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Lending
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(255,149,0,0.1)] border border-[rgba(255,149,0,0.3)] rounded-full text-sm text-[#FF9500] hover:bg-[rgba(255,149,0,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               UUPS Upgradeable
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95] hover:bg-[rgba(107,255,149,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               ERC-4626 Vaults
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(153,69,255,0.1)] border border-[rgba(153,69,255,0.3)] rounded-full text-sm text-[#C3A6FF] hover:bg-[rgba(153,69,255,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Timelock Governance
             </a>
             <a
               href='#'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95] hover:bg-[rgba(107,255,149,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Event-Driven Indexer
             </a>
@@ -106,7 +106,7 @@ export default function LendCoreDocs() {
               href='https://getfoundry.sh/'
               target='_blank'
               rel='noopener noreferrer'
-              className='px-3 py-1 bg-[rgba(255,107,107,0.1)] border border-[rgba(255,107,107,0.3)] rounded-full text-sm text-[#FF6B6B] hover:bg-[rgba(255,107,107,0.2)] transition'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Tested With Foundry
             </a>
@@ -114,7 +114,7 @@ export default function LendCoreDocs() {
               href='https://opensource.org/licenses/MIT'
               target='_blank'
               rel='noopener noreferrer'
-              className='px-3 py-1 bg-[rgba(107,255,149,0.1)] border border-[rgba(107,255,149,0.3)] rounded-full text-sm text-[#6BFF95]'
+              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'
             >
               License: MIT
             </a>
@@ -125,7 +125,7 @@ export default function LendCoreDocs() {
         <section id='overview' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-blue'
+            color='primary'
             className='mb-8 flex items-center gap-3'
           >
             <BankIcon /> Core Features
@@ -138,9 +138,9 @@ export default function LendCoreDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }} className='h-full'>
+            <motion.div variants={fadeInUp} className='h-full'>
               <Card glow='blue' className='h-full'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Multi-Collateral Support
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -151,9 +151,9 @@ export default function LendCoreDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }} className='h-full'>
+            <motion.div variants={fadeInUp} className='h-full'>
               <Card glow='green' className='h-full'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Jump Rate Model
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -164,9 +164,9 @@ export default function LendCoreDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }} className='h-full'>
+            <motion.div variants={fadeInUp} className='h-full'>
               <Card glow='purple' className='h-full'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Automated Liquidations
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -177,9 +177,9 @@ export default function LendCoreDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }} className='h-full'>
+            <motion.div variants={fadeInUp} className='h-full'>
               <Card glow='blue' className='h-full'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   ERC-4626 Vaults
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -190,9 +190,9 @@ export default function LendCoreDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }} className='h-full'>
+            <motion.div variants={fadeInUp} className='h-full'>
               <Card glow='green' className='h-full'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   OracleRouter
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -203,9 +203,9 @@ export default function LendCoreDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }} className='h-full'>
+            <motion.div variants={fadeInUp} className='h-full'>
               <Card glow='purple' className='h-full'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Real-Time Monitoring
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
@@ -222,7 +222,7 @@ export default function LendCoreDocs() {
         <section id='frontend' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-blue'
+            color='primary'
             className='mb-4 flex items-center gap-3'
           >
             <BankIcon /> Frontend & Monitoring
@@ -240,9 +240,9 @@ export default function LendCoreDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-12'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Dashboard & Deposit UI
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -254,9 +254,9 @@ export default function LendCoreDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Monitoring Sub-Pages
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -269,7 +269,7 @@ export default function LendCoreDocs() {
             </motion.div>
           </motion.div>
 
-          <Heading level='h4' color='accent-green' className='mb-4'>
+          <Heading level='h4' color='primary' className='mb-4'>
             API Reference
           </Heading>
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0'>
@@ -283,33 +283,33 @@ export default function LendCoreDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/api/vaults</Td>
-                  <Td className='text-[#6BFF95]'>GET</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/api/vaults</Td>
+                  <Td className='text-[#E5E5E5]'>GET</Td>
                   <Td>All markets with latest snapshot (TVL, utilization, severity)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/api/metrics?vault=&lt;addr&gt;</Td>
-                  <Td className='text-[#6BFF95]'>GET</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/api/metrics?vault=&lt;addr&gt;</Td>
+                  <Td className='text-[#E5E5E5]'>GET</Td>
                   <Td>Current metrics for a specific market</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/api/history?signal=&lt;type&gt;&amp;range=&lt;r&gt;</Td>
-                  <Td className='text-[#6BFF95]'>GET</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/api/history?signal=&lt;type&gt;&amp;range=&lt;r&gt;</Td>
+                  <Td className='text-[#E5E5E5]'>GET</Td>
                   <Td>Time-series data. Signals: liquidity, utilization, borrowRate, oracle. Ranges: 24h, 7d, 30d, 90d</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/api/positions?user=&lt;addr&gt;</Td>
-                  <Td className='text-[#6BFF95]'>GET</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/api/positions?user=&lt;addr&gt;</Td>
+                  <Td className='text-[#E5E5E5]'>GET</Td>
                   <Td>User positions across all markets (latest per market)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/api/liquidations?limit=&lt;n&gt;</Td>
-                  <Td className='text-[#6BFF95]'>GET</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/api/liquidations?limit=&lt;n&gt;</Td>
+                  <Td className='text-[#E5E5E5]'>GET</Td>
                   <Td>Recent liquidation events (default 20, max 100)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-mono text-xs text-[#A7C8FF]'>/api/indexer</Td>
-                  <Td className='text-[#FFC36B]'>GET / POST</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/api/indexer</Td>
+                  <Td className='text-[#E5E5E5]'>GET / POST</Td>
                   <Td>Indexer status; start/stop via POST {`{"action":"start"|"stop"}`}</Td>
                 </Tr>
               </TBody>
@@ -321,13 +321,13 @@ export default function LendCoreDocs() {
         <section id='indexer' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-4 flex items-center gap-3'
           >
             <SecurityIcon /> Event-Driven Indexer
           </Heading>
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            The indexer (<code className='text-[#A7C8FF]'>frontend/src/lib/indexer/</code>) bridges
+            The indexer (<code className='text-[#E5E5E5]'>frontend/src/lib/indexer/</code>) bridges
             on-chain state to the Supabase database via viem event polling at a
             15-second interval. Market snapshots are written every 60 seconds;
             user positions and liquidations update on each relevant event.
@@ -340,13 +340,13 @@ export default function LendCoreDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-12'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Event Listener
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Polls MarketV1 via <code className='text-[#A7C8FF]'>viem.watchContractEvent</code></li>
+                  <li>Polls MarketV1 via <code className='text-[#E5E5E5]'>viem.watchContractEvent</code></li>
                   <li>CollateralDeposited / CollateralWithdrawn</li>
                   <li>Borrowed / Repaid / Liquidated</li>
                   <li>GlobalBorrowIndexUpdated</li>
@@ -354,9 +354,9 @@ export default function LendCoreDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Snapshot Generator
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -368,22 +368,22 @@ export default function LendCoreDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Position & Liquidation Tracker
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Calls <code className='text-[#A7C8FF]'>getUserPosition(user)</code> on each user event</li>
+                  <li>Calls <code className='text-[#E5E5E5]'>getUserPosition(user)</code> on each user event</li>
                   <li>Stores collateral value, debt, health factor, borrowing power</li>
                   <li>Liquidation events upserted idempotently on (txHash, logIndex)</li>
                 </ul>
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Database Schema
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -401,7 +401,7 @@ export default function LendCoreDocs() {
         <section id='governance' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-purple'
+            color='primary'
             className='mb-8 flex items-center gap-3'
           >
             <SecurityIcon /> Upgradeability & Governance
@@ -414,9 +414,9 @@ export default function LendCoreDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-10'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='accent-purple' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   UUPS Proxy Pattern
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -428,9 +428,9 @@ export default function LendCoreDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='accent-blue' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Timelock Governance
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -454,22 +454,22 @@ export default function LendCoreDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#C3A6FF]'>Owner</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Owner</Td>
                   <Td>Upgrade contract, set parameters, add collateral</Td>
                   <Td>2 days (via Timelock)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Guardian</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Guardian</Td>
                   <Td>Pause borrowing only (emergency)</Td>
                   <Td>Instant</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Timelock</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Timelock</Td>
                   <Td>Holds ownership, enforces delay on all owner actions</Td>
                   <Td>2 days</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#FFC36B]'>Multisig</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Multisig</Td>
                   <Td>Proposes and executes timelock operations</Td>
                   <Td>: </Td>
                 </Tr>
@@ -482,7 +482,7 @@ export default function LendCoreDocs() {
         <section id='deployment' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <BankIcon /> Sepolia Testnet Deployment
@@ -503,65 +503,65 @@ export default function LendCoreDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>MarketV1 (Proxy)</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>MarketV1 (Proxy)</Td>
                   <Td>
                     <a
                       href='https://sepolia.etherscan.io/address/0xC223C0634c6312Cb3Bf23e847f1C21Ae9ee9E907'
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='font-mono text-xs text-[#A7C8FF] hover:underline'
+                      className='font-mono text-xs text-[#E5E5E5] hover:underline'
                     >
                       0xC223...E907
                     </a>
                   </Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Vault (ERC-4626)</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Vault (ERC-4626)</Td>
                   <Td>
                     <a
                       href='https://sepolia.etherscan.io/address/0xE5543F72AF9411936497Dc7816eB4131bB705D3B'
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='font-mono text-xs text-[#6BFF95] hover:underline'
+                      className='font-mono text-xs text-[#E5E5E5] hover:underline'
                     >
                       0xE554...D3B
                     </a>
                   </Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#C3A6FF]'>OracleRouter</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>OracleRouter</Td>
                   <Td>
                     <a
                       href='https://sepolia.etherscan.io/address/0xaA6B38118a2581fe6659aFEA79cBF3829b848bD7'
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='font-mono text-xs text-[#C3A6FF] hover:underline'
+                      className='font-mono text-xs text-[#E5E5E5] hover:underline'
                     >
                       0xaA6B...8bD7
                     </a>
                   </Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#FFC36B]'>InterestRateModel</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>InterestRateModel</Td>
                   <Td>
                     <a
                       href='https://sepolia.etherscan.io/address/0x9997ACfd06004a2073B46A974258a9EC1066D7E0'
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='font-mono text-xs text-[#FFC36B] hover:underline'
+                      className='font-mono text-xs text-[#E5E5E5] hover:underline'
                     >
                       0x9997...7E0
                     </a>
                   </Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#FF6B6B]'>MarketTimelock</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>MarketTimelock</Td>
                   <Td>
                     <a
                       href='https://sepolia.etherscan.io/address/0xF36B006869bF22c11B1746a7207A250f2ab0D838'
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='font-mono text-xs text-[#FF6B6B] hover:underline'
+                      className='font-mono text-xs text-[#E5E5E5] hover:underline'
                     >
                       0xF36B...D838
                     </a>
@@ -571,7 +571,7 @@ export default function LendCoreDocs() {
             </Table>
           </div>
 
-          <Heading level='h4' color='accent-blue' className='mb-4'>
+          <Heading level='h4' color='primary' className='mb-4'>
             Test Assets (Mock Tokens)
           </Heading>
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0'>
@@ -584,15 +584,15 @@ export default function LendCoreDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>USDC</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>USDC</Td>
                   <Td className='font-mono text-xs'>0x4949E3c0fBA71d2A0031D9a648A17632E65ae495</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>WETH</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>WETH</Td>
                   <Td className='font-mono text-xs'>0x4F61DeD7391d6F7EbEb8002481aFEc2ebd1D535c</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#FFC36B]'>WBTC</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>WBTC</Td>
                   <Td className='font-mono text-xs'>0x773269dE75Ec35Bd786337407af9E725e0E32dD5</Td>
                 </Tr>
               </TBody>
@@ -604,7 +604,7 @@ export default function LendCoreDocs() {
         <section id='security' className='py-20 border-t border-white/5'>
           <Heading
             level='h2'
-            color='accent-red'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <SecurityIcon /> Security Architecture
@@ -617,9 +617,9 @@ export default function LendCoreDocs() {
             viewport={{ once: true }}
             className='grid grid-cols-1 md:grid-cols-2 gap-6'
           >
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='accent-green' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Safety Mechanisms
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -632,9 +632,9 @@ export default function LendCoreDocs() {
               </Card>
             </motion.div>
 
-            <motion.div variants={fadeInUp} whileHover={{ scale: 1.05, y: -5 }}>
+            <motion.div variants={fadeInUp}>
               <Card glow='red'>
-                <Heading level='h4' color='accent-red' className='mb-3'>
+                <Heading level='h4' color='primary' className='mb-3'>
                   Risk Mitigation
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
@@ -653,7 +653,7 @@ export default function LendCoreDocs() {
         <section id='testing' className='py-20'>
           <Heading
             level='h2'
-            color='accent-green'
+            color='primary'
             className='mb-6 flex items-center gap-3'
           >
             <TestIcon /> Testing & Validation
@@ -674,27 +674,27 @@ export default function LendCoreDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#FFC36B]'>Market Unit Tests</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Market Unit Tests</Td>
                   <Td>Collateral, borrowing, repayment, liquidations, health factors, emergency pause</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#A7C8FF]'>Vault / ERC-4626</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Vault / ERC-4626</Td>
                   <Td>Standard compliance, market-controlled borrows, share pricing</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#6BFF95]'>Oracle</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Oracle</Td>
                   <Td>Price feed management, staleness checks, decimal normalization</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#C3A6FF]'>Governance</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Governance</Td>
                   <Td>Timelock delays, guardian pause, role-based access, risk proposals</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#FF6B6B]'>Integration</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Integration</Td>
                   <Td>Full lending cycles, price crash liquidation, bad debt scenarios</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#FFC36B]'>Upgrade Simulation</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Upgrade Simulation</Td>
                   <Td>UUPS proxy upgrade safety, storage layout compatibility</Td>
                 </Tr>
               </TBody>
