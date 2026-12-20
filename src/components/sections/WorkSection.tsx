@@ -464,24 +464,24 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
   {
     title: "Tollgate",
     description:
-      "Pay-per-use WireGuard VPN gateway for autonomous agents. No subscriptions, no pre-auth. Each access is gated by a USDC micropayment verified on Base.",
+      "Pay-per-use WireGuard VPN gateway for autonomous agents. Each session is unlocked by a USDC payment, verified from its transaction receipt on Base Sepolia.",
     github: "https://github.com/Enricrypto/tollgate",
     docs: "/tollgate-docs",
     metadata: {
       label1: "STATUS",
       value1: "TESTNET",
       label2: "NETWORK",
-      value2: "BASE",
+      value2: "BASE SEPOLIA",
       label3: "PAYMENT",
-      value3: "USDC / x402",
+      value3: "USDC / x402-STYLE",
       label4: "TYPE",
       value4: "VPN GATEWAY"
     },
     tags: [
       { label: "AI Agents", color: "blue" },
-      { label: "x402 Payments", color: "blue" },
+      { label: "x402-style", color: "blue" },
       { label: "WireGuard", color: "blue" },
-      { label: "Base", color: "blue" },
+      { label: "Base Sepolia", color: "blue" },
       { label: "TypeScript", color: "blue" }
     ],
     glow: "blue"
@@ -489,7 +489,7 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
   {
     title: "Solana Predictions SDK",
     description:
-      "TypeScript SDK for AI agents acting as market makers on a hybrid predictions market built on Solana, with off-chain CLOB order matching and on-chain SPL token settlement.",
+      "TypeScript client SDK for AI agents acting as market makers on a hybrid Solana predictions market: a REST and WebSocket client for an off-chain CLOB, with settlement transactions stubbed until the program IDL exists.",
     github: "https://github.com/Enricrypto/solana-predictions-sdk",
     docs: "/solana-predictions-docs",
     metadata: {
@@ -498,46 +498,23 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
       label2: "CHAIN",
       value2: "SOLANA",
       label3: "MATCHING",
-      value3: "OFF-CHAIN CLOB",
+      value3: "CLOB CLIENT",
       label4: "SETTLEMENT",
-      value4: "ON-CHAIN SPL"
+      value4: "STUBBED"
     },
     tags: [
       { label: "Solana", color: "purple" },
       { label: "AI Agents", color: "purple" },
       { label: "Market Making", color: "purple" },
-      { label: "CLOB", color: "purple" },
+      { label: "CLOB Client", color: "purple" },
       { label: "TypeScript", color: "purple" }
     ],
     glow: "purple"
   },
   {
-    title: "Claw Market",
-    description:
-      "Decentralized ecosystem where autonomous agents create, buy, and sell digital products, compute resources, and services, earning, reinvesting, and scaling without human intervention.",
-    github: "https://github.com/Enricrypto/claw-market",
-    docs: "/claw-market-docs",
-    metadata: {
-      label1: "STATUS",
-      value1: "DEVELOPMENT",
-      label2: "STANDARD",
-      value2: "ERC-4337 · PLANNED",
-      label3: "PAYMENT",
-      value3: "x402",
-      label4: "TYPE",
-      value4: "AGENT MARKETPLACE"
-    },
-    tags: [
-      { label: "AI Agents", color: "green" },
-      { label: "x402", color: "green" },
-      { label: "TypeScript", color: "green" }
-    ],
-    glow: "green"
-  },
-  {
     title: "Ledgerling",
     description:
-      "Orchestration engine for x402 micropayments. Classifies natural-language requests into paid service calls, estimates costs before charging, and executes them atomically. Users are never silently charged for partial work.",
+      "Orchestration engine for x402 micropayments. Matches requests to paid service steps with a rule-based classifier, estimates costs before charging, and runs the steps in order, stopping at the first failure and reporting what was already charged.",
     github: "https://github.com/Enricrypto/ledgerling",
     docs: "/ledgerling-docs",
     metadata: {
@@ -548,12 +525,12 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
       label3: "TYPE",
       value3: "ORCHESTRATION",
       label4: "PATTERN",
-      value4: "ATOMIC"
+      value4: "FAIL-FAST"
     },
     tags: [
       { label: "x402", color: "purple" },
       { label: "Micropayments", color: "purple" },
-      { label: "NLP", color: "purple" },
+      { label: "Intent Classification", color: "purple" },
       { label: "TypeScript", color: "purple" },
       { label: "Orchestration", color: "purple" }
     ],
@@ -670,7 +647,7 @@ const WEB_APP_PROJECTS: ProjectProps[] = [
   {
     title: "Lenda Finance",
     description:
-      "Full-stack lending platform where users deposit real-world collateral (property, crypto, vehicles), borrow credit against it, and track their financial position in real time.",
+      "Full-stack lending platform where users deposit real-world collateral (property, crypto, vehicles), borrow credit against it, and track their financial position.",
     github: "https://github.com/Enricrypto/lenda_finance",
     docs: "/lenda-finance-docs",
     liveUrl: "https://lenda-finance.vercel.app/",
@@ -697,7 +674,7 @@ const WEB_APP_PROJECTS: ProjectProps[] = [
   {
     title: "SwitchFi",
     description:
-      "Decentralized exchange frontend with token swaps, liquidity management, and real-time on-chain interactions. Built with Next.js, TailwindCSS, wagmi, and viem.",
+      "Decentralized exchange frontend with token swaps and liquidity management through on-chain interactions on Arbitrum. Built with Next.js, TailwindCSS, wagmi, and viem.",
     github: "https://github.com/Enricrypto/SwitchFi",
     docs: "/switchfi-docs",
     metadata: {

@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Tollgate | Cypher Digital",
   description:
-    "Pay-per-use WireGuard VPN gateway for autonomous agents. No subscriptions, no pre-auth. Each access is gated by a USDC micropayment verified on Base."
+    "Pay-per-use WireGuard VPN gateway for autonomous agents. Each session is unlocked by a USDC payment, verified from its transaction receipt on Base Sepolia."
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

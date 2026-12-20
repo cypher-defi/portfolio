@@ -55,7 +55,7 @@ const ITEMS: ExpertiseItem[] = [
     icon: <AIAgentIcon />,
     title: "AI Agent Infrastructure",
     description:
-      "On-chain payment gateways (x402), autonomous agent marketplaces, SDK tooling for predictions markets, and NLP-driven payment orchestration.",
+      "x402-style payment gateways, client SDK tooling for prediction markets, and fail-fast orchestration of paid agent services.",
     tags: ["x402", "TypeScript", "Solana"]
   },
   {

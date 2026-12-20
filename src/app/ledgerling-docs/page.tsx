@@ -51,19 +51,19 @@ export default function LedgerlingDocs() {
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
             Orchestration engine for x402 micropayments. Ledgerling classifies
             natural-language requests into paid service calls, estimates costs
-            before charging, and executes them atomically: users are never
-            silently charged for partial work.
+            before charging, then executes them in order and stops at the first
+            failure, reporting exactly what was already charged: users are never
+            silently charged.
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
             {[
               { label: "x402 Protocol", color: "purple" },
               { label: "Micropayments", color: "purple" },
-              { label: "NLP Classification", color: "blue" },
+              { label: "Intent Classification", color: "blue" },
               { label: "TypeScript", color: "purple" },
-              { label: "Atomic Execution", color: "green" },
-              { label: "Orchestration", color: "blue" },
-              { label: "License: MIT", color: "green" }
+              { label: "Fail-fast Execution", color: "green" },
+              { label: "Orchestration", color: "blue" }
             ].map(({ label, color }) => {
               const styles: Record<string, string> = {
                 blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
@@ -87,11 +87,9 @@ export default function LedgerlingDocs() {
           <div className='mb-8 p-6 bg-white/[0.03] border border-white/10 rounded-lg'>
             <p className='text-[#E5E5E5] leading-relaxed'>
               <strong className='text-[#E5E5E5]'>Core Guarantee:</strong> Ledgerling
-              ensures that a user is never charged for work that was not completed.
-              It classifies the intent of a natural-language request, determines
-              which paid services it maps to, presents a cost estimate, and only
-              charges after successful atomic execution: making x402 payments
-              safe and predictable for end users.
+              never charges silently. It classifies the request, maps it to paid
+              services, shows a cost estimate for approval, then pays step by
+              step; if a step fails it stops and reports what earlier steps cost.
             </p>
           </div>
 
@@ -104,10 +102,10 @@ export default function LedgerlingDocs() {
           >
             <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='primary' className='mb-3'>NLP Classification</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Intent Classification</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Natural-language requests are classified into structured service
-                  call graphs before any payment is issued.
+                  Natural-language requests are classified into an ordered list of
+                  paid service steps before any payment is issued.
                 </p>
               </Card>
             </motion.div>
@@ -124,11 +122,10 @@ export default function LedgerlingDocs() {
 
             <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='primary' className='mb-3'>Atomic Execution</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Fail-fast Execution</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  All service calls in a request execute atomically: either
-                  everything succeeds and payment is collected, or nothing is
-                  charged.
+                  Steps run in order and stop at the first failure; the user is
+                  told which step failed and what was already charged.
                 </p>
               </Card>
             </motion.div>
@@ -151,10 +148,9 @@ export default function LedgerlingDocs() {
               <Card glow='purple'>
                 <Heading level='h4' color='primary' className='mb-3'>Classification Layer</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Natural-language intent parsing</li>
-                  <li>Service call graph generation</li>
-                  <li>Dependency resolution</li>
-                  <li>Ambiguity handling</li>
+                  <li>Phrase/keyword intent matching</li>
+                  <li>Service step list generation</li>
+                  <li>Match threshold + out-of-scope fallback</li>
                 </ul>
               </Card>
             </motion.div>
@@ -166,7 +162,7 @@ export default function LedgerlingDocs() {
                   <li>Per-service cost lookup</li>
                   <li>Total cost aggregation</li>
                   <li>User confirmation gate</li>
-                  <li>Budget cap enforcement</li>
+                  <li>Cost warning above $0.10</li>
                 </ul>
               </Card>
             </motion.div>
@@ -175,9 +171,9 @@ export default function LedgerlingDocs() {
               <Card glow='green'>
                 <Heading level='h4' color='primary' className='mb-3'>Execution Layer</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Atomic service call dispatch</li>
+                  <li>Sequential dispatch with per-step timeout</li>
                   <li>x402 payment issuance</li>
-                  <li>Rollback on partial failure</li>
+                  <li>Halt on first failure</li>
                   <li>Result aggregation</li>
                 </ul>
               </Card>
@@ -188,9 +184,8 @@ export default function LedgerlingDocs() {
                 <Heading level='h4' color='primary' className='mb-3'>Payment Layer (x402)</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>HTTP 402 protocol compliance</li>
-                  <li>Charge only on success</li>
-                  <li>Receipt storage</li>
-                  <li>Refund on failure</li>
+                  <li>A failed step is not charged (timeouts excepted)</li>
+                  <li>Per-session receipt view</li>
                 </ul>
               </Card>
             </motion.div>
@@ -214,10 +209,10 @@ export default function LedgerlingDocs() {
             className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'
           >
             {[
-              { step: "01", title: "Classify", desc: "NLP engine maps the request to a set of paid service calls.", glow: "purple" as const, color: "primary" as const },
+              { step: "01", title: "Classify", desc: "The classifier maps the request to a set of paid service calls.", glow: "purple" as const, color: "primary" as const },
               { step: "02", title: "Estimate", desc: "Total cost calculated and presented to the user before any charge.", glow: "blue" as const, color: "primary" as const },
-              { step: "03", title: "Execute", desc: "Services dispatched atomically via x402 micropayments.", glow: "green" as const, color: "primary" as const },
-              { step: "04", title: "Settle", desc: "Payment collected only after successful completion. Failed work triggers a rollback.", glow: "red" as const, color: "primary" as const }
+              { step: "03", title: "Execute", desc: "Services dispatched in order, each paid via x402.", glow: "green" as const, color: "primary" as const },
+              { step: "04", title: "Settle", desc: "Each step settles as it completes; on failure execution stops and the user sees what was charged.", glow: "red" as const, color: "primary" as const }
             ].map(({ step, title, desc, glow, color }) => (
               <motion.div key={step} variants={fadeInUp}>
                 <Card glow={glow}>
@@ -248,8 +243,8 @@ export default function LedgerlingDocs() {
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>No silent charges</li>
                   <li>Pre-execution cost disclosure</li>
-                  <li>Atomic all-or-nothing billing</li>
-                  <li>Budget cap enforcement</li>
+                  <li>Fail-fast billing with charge disclosure</li>
+                  <li>Cost warning above $0.10</li>
                 </ul>
               </Card>
             </motion.div>
@@ -258,10 +253,9 @@ export default function LedgerlingDocs() {
               <Card glow='green'>
                 <Heading level='h4' color='primary' className='mb-3'>Payment Integrity</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>x402 receipt verification</li>
-                  <li>Tamper-evident charge log</li>
-                  <li>Idempotent execution</li>
-                  <li>Replay attack prevention</li>
+                  <li>Payment verification via CDP facilitator (paywall server)</li>
+                  <li>Idempotent wallet provisioning</li>
+                  <li>Endpoint-scoped facilitator JWTs</li>
                 </ul>
               </Card>
             </motion.div>

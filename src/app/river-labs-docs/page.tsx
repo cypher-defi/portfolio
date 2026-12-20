@@ -12,7 +12,7 @@ import {
   RocketIcon,
   AIIcon,
   UIIcon,
-  AgentIcon,
+  DocsIcon,
   SecurityIcon
 } from "@/components/icons"
 
@@ -44,23 +44,23 @@ export default function RiverLabsDocs() {
               River Labs
             </Heading>
             <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
-              AI Platform
+              AI Consultancy
             </span>
             <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Live
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
-            AI-powered platform for autonomous agent infrastructure and tooling.
-            A full-stack Next.js application with a production-grade interface,
-            designed to help teams build, deploy, and manage AI agents at scale.
+            Website for River Labs, an AI consultancy: diagnostics, custom
+            systems and AI training. A full-stack Next.js application with a
+            responsive, multilingual (PT/EN/ES) interface. It presents the
+            firm&apos;s services and runs the free diagnostic and contact intake.
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
             {[
               { label: "Next.js", color: "purple" },
               { label: "TailwindCSS", color: "purple" },
-              { label: "AI Agents", color: "blue" },
               { label: "TypeScript", color: "purple" },
               { label: "Live", color: "green" }
             ].map(({ label, color }) => {
@@ -80,15 +80,15 @@ export default function RiverLabsDocs() {
 
         <section id='overview' className='py-20 border-t border-white/5'>
           <Heading level='h2' color='primary' className='mb-8 flex items-center gap-3'>
-            <AgentIcon /> Overview
+            <DocsIcon /> Overview
           </Heading>
 
           <div className='mb-8 p-6 bg-white/[0.03] border border-white/10 rounded-lg'>
             <p className='text-[#E5E5E5] leading-relaxed'>
               <strong className='text-[#E5E5E5]'>Mission:</strong> River Labs
-              provides the infrastructure layer for teams building with autonomous
-              agents. The platform offers tooling, documentation, and deployment
-              utilities that make agent development faster and more reliable : 
+              is an AI consultancy: diagnostics, custom systems built inside the
+              client&apos;s infrastructure, and AI training. This site presents
+              those services in PT/EN/ES and runs the free diagnostic intake,
               available live at{" "}
               <a
                 href='https://www.riverlabs-ai.com/'
@@ -111,20 +111,19 @@ export default function RiverLabsDocs() {
           >
             <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='primary' className='mb-3'>Agent Infrastructure</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Diagnostic Intake</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Tools and primitives for building, deploying, and scaling
-                  autonomous agents in production environments.
+                  Multi-step diagnostic form (lib/diagnostic-steps.ts) posted to
+                  /api/diagnostic-free and emailed via Nodemailer.
                 </p>
               </Card>
             </motion.div>
 
             <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='primary' className='mb-3'>Production-Grade UI</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Responsive UI</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Clean, responsive Next.js interface built for developer
-                  productivity and clear information architecture.
+                  Multilingual Next.js interface (app/[lang], PT/EN/ES).
                 </p>
               </Card>
             </motion.div>
@@ -133,8 +132,7 @@ export default function RiverLabsDocs() {
               <Card glow='green'>
                 <Heading level='h4' color='primary' className='mb-3'>Live Platform</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Deployed and accessible at riverlabs-ai.com: a fully
-                  operational platform serving real users.
+                  Deployed at riverlabs-ai.com.
                 </p>
               </Card>
             </motion.div>
@@ -193,24 +191,24 @@ export default function RiverLabsDocs() {
           >
             <motion.div variants={fadeInUp}>
               <Card glow='purple'>
-                <Heading level='h4' color='primary' className='mb-3'>Agent Tooling</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Services and Intake</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Agent configuration management</li>
-                  <li>Deployment utilities</li>
-                  <li>Monitoring integrations</li>
-                  <li>SDK documentation</li>
+                  <li>Free diagnostic flow (/[lang]/diagnostic)</li>
+                  <li>Contact form to email (Nodemailer)</li>
+                  <li>Case studies and articles (/[lang]/cases, /conteudo/artigos)</li>
+                  <li>AI training page (/[lang]/capacitacao)</li>
                 </ul>
               </Card>
             </motion.div>
 
             <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='primary' className='mb-3'>Platform Interface</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Site Structure</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Clean dashboard design</li>
-                  <li>Documentation portal</li>
-                  <li>Developer resources</li>
-                  <li>API reference</li>
+                  <li>Localized routes PT/EN/ES</li>
+                  <li>Client study pages</li>
+                  <li>SEO: sitemap.ts, robots.ts, OG image</li>
+                  <li>Privacy page</li>
                 </ul>
               </Card>
             </motion.div>

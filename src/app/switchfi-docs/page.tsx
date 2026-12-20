@@ -46,12 +46,12 @@ export default function SwitchFiDocs() {
               DEX Frontend
             </span>
             <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
-              Full Stack
+              Frontend
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
             A decentralized exchange frontend with token swaps, liquidity
-            management, and real-time on-chain interactions. Built with Next.js,
+            management, and on-chain interactions on Arbitrum. Built with Next.js,
             TailwindCSS, wagmi, and viem for a seamless Web3 user experience.
           </p>
 
@@ -62,8 +62,7 @@ export default function SwitchFiDocs() {
               { label: "wagmi", color: "purple" },
               { label: "viem", color: "purple" },
               { label: "TypeScript", color: "blue" },
-              { label: "DEX", color: "green" },
-              { label: "License: MIT", color: "green" }
+              { label: "DEX", color: "green" }
             ].map(({ label, color }) => {
               const styles: Record<string, string> = {
                 blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
@@ -87,7 +86,7 @@ export default function SwitchFiDocs() {
           <div className='mb-8 p-6 bg-white/[0.03] border border-white/10 rounded-lg'>
             <p className='text-[#E5E5E5] leading-relaxed'>
               <strong className='text-[#E5E5E5]'>What it does:</strong> SwitchFi
-              provides a clean, production-grade frontend for interacting with
+              provides a frontend for interacting with
               on-chain DEX contracts. Users can swap tokens, add and remove
               liquidity, and track their positions: all with wallet-native
               signing via wagmi and low-level EVM interactions via viem.
@@ -105,8 +104,9 @@ export default function SwitchFiDocs() {
               <Card glow='blue'>
                 <Heading level='h4' color='primary' className='mb-3'>Token Swaps</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Real-time price quotes with slippage tolerance, swap preview,
-                  and one-click execution via connected wallet.
+                  Constant-product quotes from on-chain reserves (USD values
+                  from mock prices) with slippage tolerance, swap preview, and
+                  execution via connected wallet (with ERC-20 approval step).
                 </p>
               </Card>
             </motion.div>
@@ -116,7 +116,7 @@ export default function SwitchFiDocs() {
                 <Heading level='h4' color='primary' className='mb-3'>Liquidity Management</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Add and remove liquidity to pools with LP token tracking,
-                  share percentage display, and pool health indicators.
+                  share percentage display, and pool reserve display.
                 </p>
               </Card>
             </motion.div>
@@ -125,8 +125,8 @@ export default function SwitchFiDocs() {
               <Card glow='purple'>
                 <Heading level='h4' color='primary' className='mb-3'>On-Chain Interactions</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  All actions write directly to smart contracts via viem: no
-                  intermediary, no API, pure on-chain execution.
+                  All writes go straight from the user&apos;s wallet to the
+                  contracts via wagmi/viem; no backend server.
                 </p>
               </Card>
             </motion.div>
@@ -164,7 +164,7 @@ export default function SwitchFiDocs() {
                   <li>wagmi for wallet connection</li>
                   <li>viem for contract calls</li>
                   <li>Multi-wallet support</li>
-                  <li>Network switching</li>
+                  <li>Arbitrum network enforcement</li>
                 </ul>
               </Card>
             </motion.div>
@@ -173,10 +173,9 @@ export default function SwitchFiDocs() {
               <Card glow='green'>
                 <Heading level='h4' color='primary' className='mb-3'>State Management</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Real-time price feeds</li>
+                  <li>Mock USD price table + on-chain reserves</li>
                   <li>Position tracking</li>
                   <li>Transaction status updates</li>
-                  <li>Optimistic UI updates</li>
                 </ul>
               </Card>
             </motion.div>
@@ -188,7 +187,6 @@ export default function SwitchFiDocs() {
                   <li>ERC-20 token approval flow</li>
                   <li>Swap router integration</li>
                   <li>Liquidity pair management</li>
-                  <li>Event-based UI sync</li>
                 </ul>
               </Card>
             </motion.div>
@@ -211,10 +209,9 @@ export default function SwitchFiDocs() {
               <Card glow='blue'>
                 <Heading level='h4' color='primary' className='mb-3'>Swap Interface</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Token selector with search</li>
-                  <li>Live price impact display</li>
+                  <li>Token selector dropdown</li>
+                  <li>Multi-hop routing</li>
                   <li>Slippage tolerance setting</li>
-                  <li>Deadline configuration</li>
                 </ul>
               </Card>
             </motion.div>

@@ -62,8 +62,8 @@ export default function LendaFinanceDocs() {
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
             A full-stack lending platform where users deposit real-world
             collateral (property, crypto, vehicles), borrow credit against it,
-            and track their financial position in real time. Built with a
-            FastAPI backend on PostgreSQL/AWS RDS and a Next.js 16 dashboard
+            and track their financial position. Built with a
+            FastAPI backend on PostgreSQL and a Next.js 16 dashboard
             with TanStack Query and NextAuth.js.
           </p>
 
@@ -90,7 +90,7 @@ export default function LendaFinanceDocs() {
               href='#'
               className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
-              PostgreSQL / AWS RDS
+              PostgreSQL
             </a>
             <a
               href='#'
@@ -103,14 +103,6 @@ export default function LendaFinanceDocs() {
               className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               NextAuth.js
-            </a>
-            <a
-              href='https://opensource.org/licenses/MIT'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'
-            >
-              License: MIT
             </a>
           </div>
         </header>
@@ -139,8 +131,8 @@ export default function LendaFinanceDocs() {
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Users deposit property, crypto, or vehicles as collateral.
-                  Each asset type carries its own depreciation rate: property
-                  1%, crypto 5%, car 10%.
+                  Each asset type carries its own loan-to-value ratio: property
+                  70%, crypto 50%, car 60%.
                 </p>
               </Card>
             </motion.div>
@@ -151,8 +143,9 @@ export default function LendaFinanceDocs() {
                   Credit Against Collateral
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Available credit equals total deposited assets minus
-                  outstanding loans. Users can only borrow up to their
+                  Available credit equals LTV-weighted collateral minus
+                  outstanding debt (principal + accrued interest). Users can
+                  only borrow up to their
                   available credit. Default interest rate: 5%.
                 </p>
               </Card>
@@ -164,7 +157,7 @@ export default function LendaFinanceDocs() {
                   Financial Position Tracking
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Real-time dashboard tracks each user&apos;s position : 
+                  The dashboard shows each user&apos;s position:
                   collateral value, outstanding debt, available credit, and
                   repayment history across all loans.
                 </p>
@@ -177,9 +170,8 @@ export default function LendaFinanceDocs() {
                   Loan Lifecycle Management
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Full loan lifecycle: pending → approved → repaid. Supports
-                  partial and full repayments, plus batch repayment across
-                  multiple loans in a single request.
+                  Loan lifecycle: pending → active → repaid (or rejected /
+                  liquidated). Supports partial and full repayments.
                 </p>
               </Card>
             </motion.div>
@@ -260,7 +252,7 @@ export default function LendaFinanceDocs() {
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Auth-protected <code className='text-[#E5E5E5]'>(dashboard)</code> route group</li>
-                  <li>Pages: Overview, Users, Assets, Loans, Settings</li>
+                  <li>Pages: Overview, Assets, Loans, Settings</li>
                   <li>TanStack Query hooks for server state</li>
                   <li>Axios service layer for all API calls</li>
                   <li>Recharts for data visualizations</li>
@@ -298,7 +290,7 @@ export default function LendaFinanceDocs() {
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Database</Td>
-                  <Td>PostgreSQL on AWS RDS</Td>
+                  <Td>PostgreSQL</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Auth (backend)</Td>
@@ -368,23 +360,23 @@ export default function LendaFinanceDocs() {
               <TBody>
                 <Tr>
                   <Td className='text-[#E5E5E5]'>POST</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/auth/register</Td>
+                  <Td>Create account</Td>
+                </Tr>
+                <Tr>
+                  <Td className='text-[#E5E5E5]'>POST</Td>
                   <Td className='font-mono text-xs text-[#E5E5E5]'>/auth/login</Td>
                   <Td>Authenticate user (email + password)</Td>
                 </Tr>
                 <Tr>
+                  <Td className='text-[#E5E5E5]'>GET</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/auth/me</Td>
+                  <Td>Current user</Td>
+                </Tr>
+                <Tr>
                   <Td className='text-[#E5E5E5]'>POST</Td>
-                  <Td className='font-mono text-xs text-[#E5E5E5]'>/users</Td>
-                  <Td>Register a new user</Td>
-                </Tr>
-                <Tr>
-                  <Td className='text-[#E5E5E5]'>GET</Td>
-                  <Td className='font-mono text-xs text-[#E5E5E5]'>/users</Td>
-                  <Td>List all users</Td>
-                </Tr>
-                <Tr>
-                  <Td className='text-[#E5E5E5]'>GET</Td>
-                  <Td className='font-mono text-xs text-[#E5E5E5]'>/users/{`{user_id}`}</Td>
-                  <Td>Get user by ID</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/assets/preview</Td>
+                  <Td>Valuation dry-run (not saved)</Td>
                 </Tr>
                 <Tr>
                   <Td className='text-[#E5E5E5]'>POST</Td>
@@ -394,32 +386,32 @@ export default function LendaFinanceDocs() {
                 <Tr>
                   <Td className='text-[#E5E5E5]'>GET</Td>
                   <Td className='font-mono text-xs text-[#E5E5E5]'>/assets</Td>
-                  <Td>List all assets</Td>
+                  <Td>List the current user&apos;s assets</Td>
                 </Tr>
                 <Tr>
                   <Td className='text-[#E5E5E5]'>POST</Td>
-                  <Td className='font-mono text-xs text-[#E5E5E5]'>/borrow</Td>
-                  <Td>Request a loan against available credit</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/loans/evaluate</Td>
+                  <Td>Risk-engine dry-run (not saved)</Td>
+                </Tr>
+                <Tr>
+                  <Td className='text-[#E5E5E5]'>POST</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/loans</Td>
+                  <Td>Request a loan</Td>
                 </Tr>
                 <Tr>
                   <Td className='text-[#E5E5E5]'>GET</Td>
                   <Td className='font-mono text-xs text-[#E5E5E5]'>/loans</Td>
-                  <Td>List all loans</Td>
+                  <Td>List the current user&apos;s loans</Td>
                 </Tr>
                 <Tr>
                   <Td className='text-[#E5E5E5]'>POST</Td>
-                  <Td className='font-mono text-xs text-[#E5E5E5]'>/repay/{`{loan_id}`}</Td>
-                  <Td>Repay a loan (partial or full)</Td>
-                </Tr>
-                <Tr>
-                  <Td className='text-[#E5E5E5]'>POST</Td>
-                  <Td className='font-mono text-xs text-[#E5E5E5]'>/repay/batch</Td>
-                  <Td>Batch repay multiple loans</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/loans/{`{loan_id}`}/repay</Td>
+                  <Td>Repay (partial or full)</Td>
                 </Tr>
                 <Tr>
                   <Td className='text-[#E5E5E5]'>GET</Td>
-                  <Td className='font-mono text-xs text-[#E5E5E5]'>/positions/{`{user_id}`}</Td>
-                  <Td>Get user&apos;s full financial position</Td>
+                  <Td className='font-mono text-xs text-[#E5E5E5]'>/position</Td>
+                  <Td>Current user&apos;s financial position</Td>
                 </Tr>
               </TBody>
             </Table>
@@ -472,6 +464,9 @@ export default function LendaFinanceDocs() {
                   <li><code className='text-[#E5E5E5]'>user_id</code>: FK → users</li>
                   <li><code className='text-[#E5E5E5]'>type</code>: property | crypto | car</li>
                   <li><code className='text-[#E5E5E5]'>value</code>: Deposited value</li>
+                  <li><code className='text-[#E5E5E5]'>appraised_value</code>: value × LTV</li>
+                  <li><code className='text-[#E5E5E5]'>ltv_ratio</code>: Per asset type</li>
+                  <li><code className='text-[#E5E5E5]'>status</code>: active | locked | rejected</li>
                   <li><code className='text-[#E5E5E5]'>created_at</code>: Timestamp</li>
                 </ul>
               </Card>
@@ -487,9 +482,13 @@ export default function LendaFinanceDocs() {
                   <li><code className='text-[#E5E5E5]'>user_id</code>: FK → users</li>
                   <li><code className='text-[#E5E5E5]'>amount</code>: Loan principal</li>
                   <li><code className='text-[#E5E5E5]'>amount_repaid</code>: Running repayment</li>
+                  <li><code className='text-[#E5E5E5]'>accrued_interest</code>: Interest owed</li>
                   <li><code className='text-[#E5E5E5]'>interest_rate</code>: Default 5%</li>
-                  <li><code className='text-[#E5E5E5]'>status</code>: pending | approved | repaid</li>
+                  <li><code className='text-[#E5E5E5]'>status</code>: pending | active | repaid | rejected | liquidated</li>
+                  <li><code className='text-[#E5E5E5]'>health_factor_snapshot</code>: At origination</li>
                   <li><code className='text-[#E5E5E5]'>created_at</code>: Timestamp</li>
+                  <li><code className='text-[#E5E5E5]'>activated_at</code>: Timestamp</li>
+                  <li><code className='text-[#E5E5E5]'>repaid_at</code>: Timestamp</li>
                 </ul>
               </Card>
             </motion.div>
@@ -512,16 +511,16 @@ export default function LendaFinanceDocs() {
                   <Td>property, crypto, car</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Depreciation: property</Td>
-                  <Td>1% per period</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>LTV: property</Td>
+                  <Td>70% (liquidation threshold 85%)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Depreciation: crypto</Td>
-                  <Td>5% per period</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>LTV: crypto</Td>
+                  <Td>50% (liquidation threshold 65%)</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Depreciation: car</Td>
-                  <Td>10% per period</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>LTV: car</Td>
+                  <Td>60% (liquidation threshold 75%)</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Default interest rate</Td>
@@ -529,7 +528,11 @@ export default function LendaFinanceDocs() {
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Available credit formula</Td>
-                  <Td>Total deposited assets − total outstanding loans</Td>
+                  <Td>Σ(stated value × LTV) − outstanding debt</Td>
+                </Tr>
+                <Tr>
+                  <Td className='font-medium text-[#E5E5E5]'>Health factor</Td>
+                  <Td>Eligible collateral / debt ≥ 1.0 (checked at origination)</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Borrow limit</Td>
@@ -576,7 +579,7 @@ export default function LendaFinanceDocs() {
                     </a>
                   </li>
                   <li>Next.js 16 App Router + Turbopack</li>
-                  <li>Environment: NEXT_PUBLIC_API_URL, NEXTAUTH_URL, NEXTAUTH_SECRET</li>
+                  <li>Environment: API_URL, NEXT_PUBLIC_API_URL, NEXTAUTH_URL, NEXTAUTH_SECRET</li>
                 </ul>
               </Card>
             </motion.div>
@@ -588,7 +591,7 @@ export default function LendaFinanceDocs() {
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>FastAPI served via Uvicorn</li>
-                  <li>PostgreSQL on AWS RDS</li>
+                  <li>PostgreSQL</li>
                   <li>Alembic migrations for schema management</li>
                   <li>Environment: DATABASE_URL, SECRET_KEY, FRONTEND_URL</li>
                 </ul>

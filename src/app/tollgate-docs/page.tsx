@@ -46,25 +46,24 @@ export default function TollgateDocs() {
               AI Agent Infrastructure
             </span>
             <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
-              Base Network
+              Base Sepolia
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
             Pay-per-use WireGuard VPN gateway for autonomous agents. No
             subscriptions, no pre-auth: each access is gated by a USDC
-            micropayment verified on Base, enabling agents to purchase network
-            access atomically without human intervention.
+            micropayment verified on Base Sepolia, enabling agents to purchase
+            network access programmatically without human intervention.
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
             {[
               { label: "AI Agents", color: "blue" },
-              { label: "x402 Payments", color: "blue" },
+              { label: "x402-style 402 challenge (tx-hash proof)", color: "blue" },
               { label: "WireGuard", color: "blue" },
-              { label: "Base", color: "blue" },
+              { label: "Base Sepolia", color: "blue" },
               { label: "USDC", color: "green" },
-              { label: "TypeScript", color: "purple" },
-              { label: "License: MIT", color: "green" }
+              { label: "TypeScript", color: "purple" }
             ].map(({ label, color }) => {
               const styles: Record<string, string> = {
                 blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
@@ -90,7 +89,7 @@ export default function TollgateDocs() {
               <strong className='text-[#E5E5E5]'>Core Concept:</strong> Tollgate
               removes the need for pre-registered credentials or subscriptions when
               autonomous agents need network access. Each WireGuard session is
-              unlocked only after a USDC micropayment is verified on Base: making
+              unlocked only after a USDC micropayment is verified on Base Sepolia: making
               network access a composable, payable primitive for AI agents.
             </p>
           </div>
@@ -117,11 +116,11 @@ export default function TollgateDocs() {
             <motion.div variants={fadeInUp}>
               <Card glow='green'>
                 <Heading level='h4' color='primary' className='mb-3'>
-                  Atomic Verification
+                  Verify Before Provision
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Payment is verified on-chain before the WireGuard tunnel is
-                  provisioned. No partial access, no trust required.
+                  provisioned. Verification reads the tx receipt via Alchemy RPC.
                 </p>
               </Card>
             </motion.div>
@@ -146,9 +145,9 @@ export default function TollgateDocs() {
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            Tollgate combines a WireGuard VPN layer with an x402 payment
-            middleware and an on-chain verifier on Base, creating a fully
-            autonomous access control system.
+            Tollgate combines a WireGuard VPN layer with an x402-style payment
+            middleware and a server-side verifier that reads Base Sepolia
+            receipts, creating a fully autonomous access control system.
           </p>
 
           <motion.div
@@ -165,9 +164,9 @@ export default function TollgateDocs() {
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>WireGuard tunnel provisioning</li>
-                  <li>Session lifecycle management</li>
+                  <li>Redis session records with TTL</li>
                   <li>Per-agent key generation</li>
-                  <li>Automatic session expiry</li>
+                  <li>1-hour session TTL (peer removal is manual for now)</li>
                 </ul>
               </Card>
             </motion.div>
@@ -178,10 +177,9 @@ export default function TollgateDocs() {
                   Payment Middleware
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>x402 payment protocol</li>
-                  <li>USDC on Base</li>
-                  <li>Backend wallet via Openfort</li>
-                  <li>Atomic charge + provision</li>
+                  <li>x402-style 402 challenge</li>
+                  <li>USDC on Base Sepolia</li>
+                  <li>Verify-then-provision, peer removed if the session store fails</li>
                 </ul>
               </Card>
             </motion.div>
@@ -189,13 +187,11 @@ export default function TollgateDocs() {
             <motion.div variants={fadeInUp}>
               <Card glow='purple'>
                 <Heading level='h4' color='primary' className='mb-3'>
-                  On-Chain Verifier
+                  Payment Verifier
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Base network verification</li>
+                  <li>Base Sepolia receipt verification</li>
                   <li>Payment receipt validation</li>
-                  <li>Tamper-proof audit trail</li>
-                  <li>No trusted intermediary</li>
                 </ul>
               </Card>
             </motion.div>
@@ -207,8 +203,8 @@ export default function TollgateDocs() {
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Headless API endpoints</li>
-                  <li>Wallet abstraction layer</li>
-                  <li>TypeScript SDK</li>
+                  <li>Openfort backend wallet in demo agent</li>
+                  <li>TypeScript agent simulation script</li>
                   <li>Zero human touch-points</li>
                 </ul>
               </Card>
@@ -222,8 +218,8 @@ export default function TollgateDocs() {
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            The entire access flow: from payment request to tunnel provision : 
-            is atomic and requires no human interaction.
+            The entire access flow, from payment request to tunnel provision,
+            is fully programmatic and requires no human interaction.
           </p>
 
           <motion.div
@@ -235,7 +231,7 @@ export default function TollgateDocs() {
           >
             {[
               { step: "01", title: "Agent Requests Access", desc: "Autonomous agent sends an access request to the Tollgate endpoint.", glow: "blue" as const, color: "primary" as const },
-              { step: "02", title: "x402 Payment Issued", desc: "Tollgate responds with a 402 Payment Required. Agent pays USDC via backend wallet on Base.", glow: "green" as const, color: "primary" as const },
+              { step: "02", title: "x402 Payment Issued", desc: "Tollgate responds with a 402 Payment Required. Agent pays USDC via an Openfort backend wallet on Base Sepolia.", glow: "green" as const, color: "primary" as const },
               { step: "03", title: "Tunnel Provisioned", desc: "Payment verified on-chain. WireGuard tunnel is provisioned and keys returned to the agent.", glow: "purple" as const, color: "primary" as const }
             ].map(({ step, title, desc, glow, color }) => (
               <motion.div key={step} variants={fadeInUp}>
@@ -278,8 +274,8 @@ export default function TollgateDocs() {
                 <Heading level='h4' color='primary' className='mb-3'>Network Security</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>WireGuard encryption</li>
-                  <li>Session expiry enforcement</li>
-                  <li>Isolated agent tunnels</li>
+                  <li>Session TTL tracked in Redis</li>
+                  <li>Per-session peer and IP (/32)</li>
                   <li>No shared credentials</li>
                 </ul>
               </Card>

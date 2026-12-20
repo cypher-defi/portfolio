@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Ledgerling | Cypher Digital",
   description:
-    "Orchestration engine for x402 micropayments. Classifies natural-language requests into paid service calls, estimates costs before charging, and executes them atomically. Users are never silently charged for partial work."
+    "Orchestration engine for x402 micropayments. Matches requests to paid service steps with a rule-based classifier, estimates costs before charging, and runs the steps in order, stopping at the first failure and reporting what was already charged."
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

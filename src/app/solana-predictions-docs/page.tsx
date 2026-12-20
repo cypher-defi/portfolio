@@ -20,8 +20,7 @@ import {
   OrderBookIcon,
   MarketMakerIcon,
   PredictionIcon,
-  SecurityIcon,
-  AtomicIcon
+  SecurityIcon
 } from "@/components/icons"
 
 export default function SolanaPredictionsDocs() {
@@ -36,7 +35,7 @@ export default function SolanaPredictionsDocs() {
           { label: "Overview", href: "#overview" },
           { label: "Architecture", href: "#architecture" },
           { label: "Order Matching", href: "#order-matching" },
-          { label: "Settlement", href: "#settlement" }
+          { label: "Security", href: "#security" }
         ]}
       />
 
@@ -59,9 +58,9 @@ export default function SolanaPredictionsDocs() {
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
             TypeScript SDK enabling AI agents to act as market makers on a
-            hybrid predictions market built on Solana. Off-chain CLOB order
-            matching is combined with on-chain SPL token settlement for
-            performance without sacrificing trustlessness.
+            hybrid Solana predictions market: talks to an off-chain CLOB over
+            REST/WS and builds on-chain settlement transactions (instruction
+            builders stubbed pending the Anchor IDL).
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
@@ -69,10 +68,9 @@ export default function SolanaPredictionsDocs() {
               { label: "Solana", color: "purple" },
               { label: "AI Agents", color: "purple" },
               { label: "Market Making", color: "blue" },
-              { label: "CLOB", color: "blue" },
-              { label: "SPL Tokens", color: "green" },
-              { label: "TypeScript", color: "purple" },
-              { label: "License: MIT", color: "green" }
+              { label: "CLOB client", color: "blue" },
+              { label: "SPL settlement (stubbed)", color: "green" },
+              { label: "TypeScript", color: "purple" }
             ].map(({ label, color }) => {
               const styles: Record<string, string> = {
                 blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
@@ -96,10 +94,8 @@ export default function SolanaPredictionsDocs() {
           <div className='mb-8 p-6 bg-white/[0.03] border border-white/10 rounded-lg'>
             <p className='text-[#E5E5E5] leading-relaxed'>
               <strong className='text-[#E5E5E5]'>Hybrid Design:</strong> The SDK
-              separates matching from settlement. Order matching runs off-chain via
-              a Central Limit Order Book (CLOB) for high throughput and low latency,
-              while settlement is fully on-chain using SPL tokens on Solana: so
-              agents keep the speed of CEX mechanics with the trust of DEX settlement.
+              targets a hybrid design: an off-chain CLOB API for orders and
+              on-chain settlement for funds.
             </p>
           </div>
 
@@ -122,20 +118,21 @@ export default function SolanaPredictionsDocs() {
 
             <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='primary' className='mb-3'>Off-Chain CLOB</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Off-Chain CLOB Client</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Central Limit Order Book runs off-chain for CEX-grade matching
-                  speed, enabling tight spreads and high-frequency agent strategies.
+                  The SDK consumes an off-chain CLOB&apos;s REST/WS API: book
+                  snapshots + diffs, seq-gap resync, auto-reconnect.
                 </p>
               </Card>
             </motion.div>
 
             <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='primary' className='mb-3'>On-Chain Settlement</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Settlement Client</Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  All settlements are executed on-chain via SPL tokens, ensuring
-                  trustless finality and full auditability.
+                  Settlement client (deposit / withdraw / claimWinnings) on a
+                  @solana/kit v0 tx pipeline; instruction builders stubbed until
+                  the Anchor IDL exists.
                 </p>
               </Card>
             </motion.div>
@@ -168,10 +165,9 @@ export default function SolanaPredictionsDocs() {
 
             <motion.div variants={fadeInUp}>
               <Card glow='blue'>
-                <Heading level='h4' color='primary' className='mb-3'>Matching Engine</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>CLOB Client</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Off-chain CLOB engine</li>
-                  <li>Price-time priority matching</li>
+                  <li>Off-chain CLOB client (REST + WS)</li>
                   <li>Bid/ask spread management</li>
                   <li>Order book state sync</li>
                 </ul>
@@ -180,12 +176,9 @@ export default function SolanaPredictionsDocs() {
 
             <motion.div variants={fadeInUp}>
               <Card glow='green'>
-                <Heading level='h4' color='primary' className='mb-3'>Solana Programs</Heading>
+                <Heading level='h4' color='primary' className='mb-3'>Settlement Client</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>SPL token settlement</li>
-                  <li>On-chain escrow</li>
-                  <li>Market resolution logic</li>
-                  <li>Trustless payout distribution</li>
+                  <li>Deposit / withdraw / claim tx pipeline (stubbed instructions)</li>
                 </ul>
               </Card>
             </motion.div>
@@ -195,7 +188,7 @@ export default function SolanaPredictionsDocs() {
                 <Heading level='h4' color='primary' className='mb-3'>Agent Integration</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Headless operation mode</li>
-                  <li>Strategy plugin interface</li>
+                  <li>Configurable quote strategy</li>
                   <li>Risk parameter config</li>
                   <li>Real-time market feed hooks</li>
                 </ul>
@@ -210,8 +203,8 @@ export default function SolanaPredictionsDocs() {
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            The CLOB engine processes orders with price-time priority, enabling
-            agent market makers to compete on spread tightness and fill speed.
+            The SDK places and amends limit quotes against an external CLOB and
+            keeps a local book in sync.
           </p>
 
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0'>
@@ -219,34 +212,29 @@ export default function SolanaPredictionsDocs() {
               <THead>
                 <Tr isHeader={true}>
                   <Th>Order Type</Th>
-                  <Th>Matching</Th>
+                  <Th>Submission</Th>
                   <Th>Settlement</Th>
                 </Tr>
               </THead>
               <TBody>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Limit Order</Td>
-                  <Td>Price-time priority, off-chain</Td>
-                  <Td>On-chain SPL transfer</Td>
-                </Tr>
-                <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Market Order</Td>
-                  <Td>Immediate fill at best price</Td>
-                  <Td>On-chain SPL transfer</Td>
+                  <Td>Placed via signed REST</Td>
+                  <Td>Settlement out of scope (stubbed)</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Cancel Order</Td>
-                  <Td>Immediate removal from book</Td>
-                  <Td>Escrow release on-chain</Td>
+                  <Td>REST cancelOrder</Td>
+                  <Td>Off-chain only</Td>
                 </Tr>
               </TBody>
             </Table>
           </div>
         </section>
 
-        <section id='settlement' className='py-20 border-t border-white/5'>
+        <section id='security' className='py-20 border-t border-white/5'>
           <Heading level='h2' color='primary' className='mb-6 flex items-center gap-3'>
-            <AtomicIcon /> On-Chain Settlement
+            <SecurityIcon /> Security
           </Heading>
 
           <motion.div
@@ -254,28 +242,14 @@ export default function SolanaPredictionsDocs() {
             initial='initial'
             whileInView='animate'
             viewport={{ once: true }}
-            className='grid grid-cols-1 md:grid-cols-2 gap-6'
+            className='grid grid-cols-1 gap-6'
           >
-            <motion.div variants={fadeInUp}>
-              <Card glow='green'>
-                <Heading level='h4' color='primary' className='mb-3'>SPL Token Settlement</Heading>
-                <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Atomic fund transfer</li>
-                  <li>Escrow-based position locking</li>
-                  <li>Trustless market resolution</li>
-                  <li>Automatic payout on outcome</li>
-                </ul>
-              </Card>
-            </motion.div>
-
             <motion.div variants={fadeInUp}>
               <Card glow='blue'>
                 <Heading level='h4' color='primary' className='mb-3'>Security Properties</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Non-custodial design</li>
-                  <li>On-chain audit trail</li>
-                  <li>No off-chain fund custody</li>
-                  <li>Permissionless resolution</li>
+                  <li>Agent-held keys: SDK signs locally with a KeyPairSigner</li>
+                  <li>Structured onAction audit trail</li>
                 </ul>
               </Card>
             </motion.div>
