@@ -68,7 +68,6 @@ const LoomIcon = () => (
 
 // --- INTERFACES ---
 interface ProjectMetadata {
-  status: "PRODUCTION" | "DEVELOPMENT"
   label1: string
   value1: string
   label2: string
@@ -87,7 +86,7 @@ interface ProjectTag {
 interface ProjectProps {
   title: string
   description: string
-  github: string
+  github?: string // omitted for private client repos
   docs: string
   docsIcon?: "docs" | "dashboard"
   liveUrl?: string
@@ -130,16 +129,20 @@ const ProjectCard = ({
               {description}
             </Text>
           </div>
-          <div className='flex gap-3 shrink-0'>
-            <a
-              href={github}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='p-3 sm:p-2.5 rounded-full border border-white/5 bg-white/2 text-[#A8A8A8] hover:text-white transition-colors duration-150'
-              aria-label={`View ${title} on GitHub`}
-            >
-              <GitHubIcon />
-            </a>
+          <div className='flex items-center gap-3 shrink-0'>
+            {github ? (
+              <a
+                href={github}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='p-3 sm:p-2.5 rounded-full border border-white/5 bg-white/2 text-[#A8A8A8] hover:text-white transition-colors duration-150'
+                aria-label={`View ${title} on GitHub`}
+              >
+                <GitHubIcon />
+              </a>
+            ) : (
+              <span className='text-xs text-[#909090] whitespace-nowrap'>Private client code</span>
+            )}
             <a
               href={docs}
               target={docs.startsWith("http") ? "_blank" : undefined}
@@ -254,13 +257,12 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
   {
     title: "Meridian Finance",
     description:
-      "ERC-4626 compliant vaults with auto-compounding strategies and on-chain governance for DeFi treasury management.",
+      "ERC-4626 compliant vaults with auto-compounding strategies for DeFi treasury management, plus an ERC20Votes token for future governance.",
     github: "https://github.com/Enricrypto/meridian-finance-yield-farming",
     docs: "/meridian-finance-docs",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
-      value1: "PRODUCTION",
+      value1: "BUILT & TESTED",
       label2: "STANDARD",
       value2: "ERC-4626",
       label3: "CONTRACTS",
@@ -285,13 +287,12 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
     liveUrl: "https://frontend-ashen-omega-89.vercel.app/",
     loomUrl: "https://www.loom.com/share/d7820be097ba45fba3d6d0c7373197ad",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
-      value1: "SEPOLIA LIVE",
+      value1: "TESTNET",
       label2: "STANDARD",
       value2: "ERC-4626",
       label3: "CONTRACTS",
-      value3: "5",
+      value3: "13",
       label4: "TESTS",
       value4: "91+"
     },
@@ -312,9 +313,8 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
     github: "https://github.com/Enricrypto/Decentralised-Exchange",
     docs: "/swaphub-dex-docs",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
-      value1: "PRODUCTION",
+      value1: "BUILT & TESTED",
       label2: "MODEL",
       value2: "UNISWAP V2",
       label3: "CONTRACTS",
@@ -337,13 +337,12 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
     github: "https://github.com/Enricrypto/vault-forge-crypto-bank",
     docs: "/vault-forge-docs",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
-      value1: "PRODUCTION",
+      value1: "BUILT & TESTED",
       label2: "ARCHITECTURE",
       value2: "TIERED LOCK",
       label3: "CONTRACTS",
-      value3: "6",
+      value3: "3",
       label4: "FEATURES",
       value4: "Referral"
     },
@@ -351,7 +350,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       { label: "Staking", color: "green" },
       { label: "APY", color: "green" },
       { label: "Rewards", color: "green" },
-      { label: "EIP-4626", color: "green" }
+      { label: "ERC-4626-style", color: "green" }
     ],
     glow: "green"
   },
@@ -362,15 +361,14 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
     github: "https://github.com/Enricrypto/nft-marketplace",
     docs: "/nft-marketplace-docs",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
-      value1: "PRODUCTION",
+      value1: "TESTNET",
       label2: "TYPE",
       value2: "MARKETPLACE",
       label3: "CONTRACTS",
       value3: "3",
       label4: "TESTS",
-      value4: "140+"
+      value4: "139"
     },
     tags: [
       { label: "NFT Trading", color: "purple" },
@@ -381,81 +379,6 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
     glow: "purple"
   },
   {
-    title: "ArbWave",
-    description:
-      "Flash loan arbitrage system with atomic cross-DEX execution, a custom risk engine, and 168 Foundry tests.",
-    github: "https://github.com/Enricrypto/arb-wave-flashloans-arbitrage",
-    docs: "/arbwave-docs",
-    metadata: {
-      status: "DEVELOPMENT",
-      label1: "STATUS",
-      value1: "DEVELOPMENT",
-      label2: "ARCHITECTURE",
-      value2: "ATOMIC",
-      label3: "CONTRACTS",
-      value3: "8",
-      label4: "TESTS",
-      value4: "168"
-    },
-    tags: [
-      { label: "Flash Loans", color: "blue" },
-      { label: "Arbitrage", color: "blue" },
-      { label: "Aave V3", color: "blue" },
-      { label: "Risk Engine", color: "blue" }
-    ],
-    glow: "blue"
-  },
-  {
-    title: "Token Launchpad",
-    description:
-      "Dutch auction launchpad for token sales with linear price discovery, automatic refunds, and seller-friendly settlement mechanics.",
-    github: "https://github.com",
-    docs: "/token-launchpad-docs",
-    metadata: {
-      status: "DEVELOPMENT",
-      label1: "STATUS",
-      value1: "DEVELOPMENT",
-      label2: "TYPE",
-      value2: "DUTCH AUCTION",
-      label3: "CONTRACTS",
-      value3: "1",
-      label4: "MECHANISM",
-      value4: "Linear Price"
-    },
-    tags: [
-      { label: "Auction", color: "purple" },
-      { label: "Token Sale", color: "purple" },
-      { label: "Price Discovery", color: "purple" },
-      { label: "Fair Launch", color: "purple" }
-    ],
-    glow: "purple"
-  },
-  {
-    title: "RWA Stablecoin",
-    description:
-      "Real-estate-backed stablecoin with tokenized property collateral, automatic rental yield distribution, and 70% LTV.",
-    github: "https://github.com",
-    docs: "/rwa-stablecoin-docs",
-    metadata: {
-      status: "DEVELOPMENT",
-      label1: "STATUS",
-      value1: "DEVELOPMENT",
-      label2: "ASSET",
-      value2: "REAL ESTATE",
-      label3: "LTV",
-      value3: "70%",
-      label4: "FEATURES",
-      value4: "KYC/AML"
-    },
-    tags: [
-      { label: "Stablecoin", color: "green" },
-      { label: "RWA", color: "green" },
-      { label: "Real Estate", color: "green" },
-      { label: "Yield Distribution", color: "green" }
-    ],
-    glow: "green"
-  },
-  {
     title: "Yield Guard Bot",
     description:
       "Modular Python bot for DeFi treasury strategy simulation. Fetches protocol metrics from Aave and Morpho, calculates financial performance with automated daily simulations.",
@@ -464,9 +387,8 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
     docsIcon: "dashboard",
     loomUrl: "https://www.loom.com/share/53fde0958e5a4ac98eea6f675fef4d32",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
-      value1: "PRODUCTION",
+      value1: "LIVE",
       label2: "LANGUAGE",
       value2: "PYTHON",
       label3: "DASHBOARD",
@@ -487,11 +409,10 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
   {
     title: "MEV Liquidation Engine",
     description:
-      "Research system for validating liquidation MEV hypotheses on Aave v3 Arbitrum. Monte Carlo simulation with 10 bot archetypes, rolling-window backtesting, and hash-chained logging.",
+      "Research system for validating liquidation MEV hypotheses on Aave v3 Arbitrum. Monte Carlo simulation with 6 bot archetypes, rolling-window backtesting, and hash-chained logging.",
     github: "https://github.com/Enricrypto/mev-liquidation-phase-a",
     docs: "/mev-liquidation-docs",
     metadata: {
-      status: "DEVELOPMENT",
       label1: "STATUS",
       value1: "RESEARCH",
       label2: "NETWORK",
@@ -517,9 +438,9 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       "On-chain risk monitoring system for Aave. Collects blockchain metrics, visualizes them in Grafana, and generates alerts via email and Telegram with full auditability.",
     github: "https://github.com/Enricrypto/onchain-risk-monitor",
     docs: "/onchain-risk-monitor-docs",
+    liveUrl: "https://onchain-risk-monitor.vercel.app/",
     loomUrl: "https://www.loom.com/share/22a1cc8a4d884a81acdf03c330a33da7",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
       value1: "TESTNET",
       label2: "PROTOCOL",
@@ -548,9 +469,8 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
     github: "https://github.com/Enricrypto/tollgate",
     docs: "/tollgate-docs",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
-      value1: "PRODUCTION",
+      value1: "TESTNET",
       label2: "NETWORK",
       value2: "BASE",
       label3: "PAYMENT",
@@ -574,7 +494,6 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
     github: "https://github.com/Enricrypto/solana-predictions-sdk",
     docs: "/solana-predictions-docs",
     metadata: {
-      status: "DEVELOPMENT",
       label1: "STATUS",
       value1: "DEVELOPMENT",
       label2: "CHAIN",
@@ -600,11 +519,10 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
     github: "https://github.com/Enricrypto/claw-market",
     docs: "/claw-market-docs",
     metadata: {
-      status: "DEVELOPMENT",
       label1: "STATUS",
       value1: "DEVELOPMENT",
       label2: "STANDARD",
-      value2: "ERC-4337",
+      value2: "ERC-4337 · PLANNED",
       label3: "PAYMENT",
       value3: "x402",
       label4: "TYPE",
@@ -612,8 +530,6 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
     },
     tags: [
       { label: "AI Agents", color: "green" },
-      { label: "ERC-4337", color: "green" },
-      { label: "Smart Wallets", color: "green" },
       { label: "x402", color: "green" },
       { label: "TypeScript", color: "green" }
     ],
@@ -626,7 +542,6 @@ const AI_AGENT_PROJECTS: ProjectProps[] = [
     github: "https://github.com/Enricrypto/ledgerling",
     docs: "/ledgerling-docs",
     metadata: {
-      status: "DEVELOPMENT",
       label1: "STATUS",
       value1: "DEVELOPMENT",
       label2: "PROTOCOL",
@@ -652,12 +567,10 @@ const FULLSTACK_PROJECTS: ProjectProps[] = [
     title: "Rebroker",
     description:
       "B2B real estate collaboration platform for Spain & LATAM. React Native mobile app with multi-role portals (brokers, developers, service providers), AI-powered property search, NDA signing flow, commission-split engine, and real-time chat. Express + PostgreSQL + Redis backend deployed on Railway.",
-    github: "https://github.com/Enricrypto/rebroker-app",
     docs: "https://rebroker-web.vercel.app/es",
     docsIcon: "dashboard",
     loomUrl: "https://www.loom.com/share/6742c4b4a3f84add843dd54437df4df6",
     metadata: {
-      status: "DEVELOPMENT",
       label1: "STATUS",
       value1: "IN PROGRESS",
       label2: "STACK",
@@ -680,24 +593,21 @@ const FULLSTACK_PROJECTS: ProjectProps[] = [
   {
     title: "River Labs",
     description:
-      "AI-powered platform for autonomous agent infrastructure and tooling. Full-stack Next.js application with a production-grade interface.",
-    github: "https://github.com/Enricrypto/river-labs",
+      "Website for River Labs, an AI consultancy: diagnostics, custom systems and AI training. Full-stack Next.js application.",
     docs: "/river-labs-docs",
     liveUrl: "https://www.riverlabs-ai.com/",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
       value1: "LIVE",
       label2: "STACK",
       value2: "Next.js + Tailwind",
       label3: "TYPE",
-      value3: "AI PLATFORM",
+      value3: "AI CONSULTANCY",
       label4: "LANGUAGE",
       value4: "TypeScript"
     },
     tags: [
       { label: "Next.js", color: "purple" },
-      { label: "AI Agents", color: "purple" },
       { label: "TypeScript", color: "purple" },
       { label: "TailwindCSS", color: "purple" }
     ],
@@ -712,13 +622,12 @@ const FULLSTACK_PROJECTS: ProjectProps[] = [
     liveUrl: "https://lenda-finance.vercel.app/",
     loomUrl: "https://www.loom.com/share/920504542afb44d68be5a4caf65e7c44",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
       value1: "LIVE",
       label2: "STACK",
       value2: "FastAPI + Next.js 16",
       label3: "DATABASE",
-      value3: "PostgreSQL / AWS RDS",
+      value3: "PostgreSQL",
       label4: "AUTH",
       value4: "NextAuth.js"
     },
@@ -727,8 +636,7 @@ const FULLSTACK_PROJECTS: ProjectProps[] = [
       { label: "Next.js 16", color: "green" },
       { label: "TypeScript", color: "green" },
       { label: "TanStack Query", color: "green" },
-      { label: "PostgreSQL", color: "green" },
-      { label: "AWS RDS", color: "green" }
+      { label: "PostgreSQL", color: "green" }
     ],
     glow: "green"
   },
@@ -739,9 +647,8 @@ const FULLSTACK_PROJECTS: ProjectProps[] = [
     github: "https://github.com/Enricrypto/SwitchFi",
     docs: "/switchfi-docs",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
-      value1: "PRODUCTION",
+      value1: "DEMO",
       label2: "STACK",
       value2: "Next.js + Tailwind",
       label3: "LIBRARY",
@@ -762,12 +669,10 @@ const FULLSTACK_PROJECTS: ProjectProps[] = [
     title: "Weigsding Investments",
     description:
       "Luxury Mediterranean real estate advisory platform for high-net-worth clients. Sanity CMS-powered property listings with domain-driven architecture, 4-language i18n (ES/EN/PT/FR), and advanced property filtering across Barcelona, Ibiza, Brazil, and Miami.",
-    github: "https://github.com/Enricrypto/weigsding-web",
     docs: "https://weigsding-investments.com",
     docsIcon: "dashboard",
     liveUrl: "https://weigsding-investments.com",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
       value1: "LIVE",
       label2: "STACK",
@@ -790,12 +695,10 @@ const FULLSTACK_PROJECTS: ProjectProps[] = [
     title: "Washdog",
     description:
       "Pet grooming booking platform for a dog grooming business in Santiago, Chile. Multi-step booking wizard backed by Google Calendar availability, real-time Google Places ratings, an interactive grooming frequency calculator, and automated email confirmations.",
-    github: "https://github.com/Enricrypto/washdog-website",
     docs: "https://www.washdog.cl",
     docsIcon: "dashboard",
     liveUrl: "https://www.washdog.cl",
     metadata: {
-      status: "PRODUCTION",
       label1: "STATUS",
       value1: "LIVE",
       label2: "STACK",
@@ -803,13 +706,12 @@ const FULLSTACK_PROJECTS: ProjectProps[] = [
       label3: "INTEGRATIONS",
       value3: "Google Calendar + Places",
       label4: "INFRA",
-      value4: "Vercel KV · Nodemailer"
+      value4: "Nodemailer"
     },
     tags: [
       { label: "Next.js", color: "green" },
       { label: "Google Calendar API", color: "green" },
       { label: "Google Places", color: "green" },
-      { label: "Vercel KV", color: "green" },
       { label: "TypeScript", color: "green" }
     ],
     glow: "green"

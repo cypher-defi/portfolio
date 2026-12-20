@@ -16,11 +16,11 @@ const HERO_DATA = {
   secondaryCTA: "Get In Touch"
 }
 
+// Measured from GitHub and live URLs on 2026-12-20 (docs/factory-runs/credibility-fixes/BRIEF.md)
 const STATS = [
-  { value: "20+", label: "Production Projects" },
-  { value: "600+", label: "Tests Written" },
-  { value: "5+", label: "Years Building" },
-  { value: "3", label: "Cloud Platforms" }
+  { value: "3", label: "Client products live" },
+  { value: "17", label: "Apps deployed" },
+  { value: "2022", label: "Shipping since" }
 ]
 
 export default function Home() {

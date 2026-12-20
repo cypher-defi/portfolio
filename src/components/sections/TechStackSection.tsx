@@ -8,7 +8,6 @@ interface TechItem {
 
 const ROW_ONE: TechItem[] = [
   { name: "Solidity", iconifyIcon: "simple-icons:solidity" },
-  { name: "Rust", iconifyIcon: "simple-icons:rust" },
   { name: "TypeScript", iconifyIcon: "simple-icons:typescript" },
   { name: "React", iconifyIcon: "simple-icons:react" },
   { name: "React Native", iconifyIcon: "simple-icons:react" },
@@ -21,7 +20,6 @@ const ROW_ONE: TechItem[] = [
 
 const ROW_TWO: TechItem[] = [
   { name: "PostgreSQL", iconifyIcon: "simple-icons:postgresql" },
-  { name: "AWS", iconifyIcon: "simple-icons:amazonwebservices" },
   { name: "Docker", iconifyIcon: "simple-icons:docker" },
   { name: "Redis", iconifyIcon: "simple-icons:redis" },
   { name: "Prisma", iconifyIcon: "simple-icons:prisma" },
@@ -43,14 +41,6 @@ const ROW_TWO: TechItem[] = [
     customSvg: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
         <path d="M18 2H6C4.9 2 4 2.9 4 4V8H2V10H4V14H2V16H4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V16H22V14H20V10H22V8H20V4C20 2.9 19.1 2 18 2M18 20H6V4H18V20M16 6H8V8H10V18H14V8H16V6Z" />
-      </svg>
-    )
-  },
-  {
-    name: "Anchor",
-    customSvg: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
-        <path d="M12 2C10.07 2 8.5 3.57 8.5 5.5C8.5 6.5 8.93 7.4 9.64 8.03L7 15H9.5L10.25 13H13.75L14.5 15H17L14.36 8.03C15.07 7.4 15.5 6.5 15.5 5.5C15.5 3.57 13.93 2 12 2M12 4C12.83 4 13.5 4.67 13.5 5.5C13.5 6.33 12.83 7 12 7C11.17 7 10.5 6.33 10.5 5.5C10.5 4.67 11.17 4 12 4M11 9H13L12 11.5L11 9M5 17V22H19V17H5Z" />
       </svg>
     )
   },

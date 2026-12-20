@@ -106,14 +106,6 @@ export const RoyaltyIcon = () => (
 )
 
 // RWA Stablecoin Icons
-export const PropertyIcon = () => (
-  <Icon icon="mdi:home-city" className="w-6 h-6" />
-)
-
-export const CollateralIcon = () => (
-  <Icon icon="mdi:wallet" className="w-8 h-8" />
-)
-
 export const IncomeIcon = () => (
   <Icon icon="mdi:trending-up" className="w-8 h-8" />
 )
@@ -140,18 +132,6 @@ export const RouterIcon = () => (
 )
 
 // Token Launchpad Icons
-export const PriceIcon = () => (
-  <Icon icon="mdi:currency-usd" className="w-8 h-8" />
-)
-
-export const ClockIcon = () => (
-  <Icon icon="mdi:clock-outline" className="w-8 h-8" />
-)
-
-export const RefundIcon = () => (
-  <Icon icon="mdi:refresh" className="w-8 h-8" />
-)
-
 // VaultForge Icons
 export const TierIcon = () => (
   <Icon icon="mdi:layers" className="w-8 h-8" />
@@ -162,20 +142,8 @@ export const GasIcon = () => (
 )
 
 // ArbWave Icons
-export const WaveIcon = () => (
-  <Icon icon="mdi:wave" className="w-6 h-6" />
-)
-
-export const FlashIcon = () => (
-  <Icon icon="mdi:lightning-bolt" className="w-8 h-8" />
-)
-
 export const ArchitectureIcon = () => (
   <Icon icon="mdi:sitemap" className="w-8 h-8" />
-)
-
-export const StrategyIcon = () => (
-  <Icon icon="mdi:strategy" className="w-8 h-8" />
 )
 
 // MEV Liquidation Engine Icons
