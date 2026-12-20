@@ -32,7 +32,7 @@ export default function MEVLiquidationDocs() {
     <>
       <Navigation
         variant='docs'
-        protocolName='MEV Liquidation'
+        protocolName='MEV Liquidation Engine'
         protocolIcon={<MEVIcon />}
         githubLink='https://github.com/Enricrypto/mev-liquidation-phase-a'
         navItems={[
@@ -59,7 +59,7 @@ export default function MEVLiquidationDocs() {
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
-            Production-grade research system for validating liquidation MEV hypotheses
+            Research-grade simulation framework for validating liquidation MEV hypotheses
             on Aave v3 Arbitrum. Monte Carlo simulation with deterministic reproducibility
             and safety-first design.
           </p>
@@ -95,14 +95,6 @@ export default function MEVLiquidationDocs() {
             >
               157 Tests
             </a>
-            <a
-              href='https://opensource.org/licenses/MIT'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'
-            >
-              License: MIT
-            </a>
           </div>
         </header>
 
@@ -117,12 +109,12 @@ export default function MEVLiquidationDocs() {
 
           <div className='mb-8 p-6 bg-white/[0.03] border border-white/10 rounded-lg'>
             <p className='text-[#E5E5E5] leading-relaxed'>
-              <strong className='text-[#E5E5E5]'>Primary Discovery:</strong> Latency creates an insurmountable
-              barrier for non-privileged liquidators. A liquidator operating at ~75ms latency achieves
+              <strong className='text-[#E5E5E5]'>Primary Discovery:</strong> In simulation, latency is the
+              dominant barrier for non-privileged liquidators. A liquidator operating at ~75ms latency achieves
               approximately 0% capture probability against frontrunners executing at effective latencies
               around 25ms. This represents a <em>structural constraint</em> rather than an optimization
-              problem: no programming language choice or incremental improvements can overcome
-              network-level timing disadvantages.
+              problem: faster local execution alone does not close a ~50ms gap to frontrunners
+              in the model.
             </p>
           </div>
 
@@ -151,8 +143,8 @@ export default function MEVLiquidationDocs() {
                   Rolling-Window Backtesting
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Out-of-sample validation preventing overfitting with
-                  comprehensive historical data analysis.
+                  Rolling-window backtesting with bootstrap CIs and Bonferroni
+                  correction on synthetic and sample position data.
                 </p>
               </Card>
             </motion.div>
@@ -200,7 +192,7 @@ export default function MEVLiquidationDocs() {
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Environment verification</li>
                   <li>SAFE_MODE enforcement</li>
-                  <li>Testnet-only execution</li>
+                  <li>Chain-ID allowlist (testnets, local, mainnet fork only)</li>
                   <li>Hash-chained logging</li>
                 </ul>
               </Card>
@@ -215,7 +207,7 @@ export default function MEVLiquidationDocs() {
                   <li>Position loading (multi-format)</li>
                   <li>Health factor calculations</li>
                   <li>Aave V3 protocol data</li>
-                  <li>Arbitrum network state</li>
+                  <li>Arbitrum Aave v3 client interface</li>
                 </ul>
               </Card>
             </motion.div>
@@ -257,7 +249,7 @@ export default function MEVLiquidationDocs() {
                   <li>CLI interaction</li>
                   <li>Jupyter dashboard</li>
                   <li>Result visualization</li>
-                  <li>Report generation</li>
+                  <li>JSON result export</li>
                 </ul>
               </Card>
             </motion.div>
@@ -270,12 +262,12 @@ export default function MEVLiquidationDocs() {
             color='primary'
             className='mb-6 flex items-center gap-3'
           >
-            <BotIcon /> Ten Bot Archetypes
+            <BotIcon /> Six Bot Archetypes (10-bot default pool)
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
             Diverse competitor models simulating real-world MEV competition dynamics,
-            from aggressive frontrunners to conservative tail-event strategists.
+            from aggressive frontrunners to rare, high-impact tail-event bots.
           </p>
 
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0 mb-8'>
@@ -296,21 +288,26 @@ export default function MEVLiquidationDocs() {
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Backrunner</Td>
                   <Td>Post-transaction opportunity capture</Td>
-                  <Td>~40ms</Td>
+                  <Td>~150ms nominal (×1.5 effective)</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Gas-Sensitive</Td>
-                  <Td>Dynamic gas optimization</Td>
-                  <Td>~60ms</Td>
+                  <Td>Acts only below a gas threshold</Td>
+                  <Td>~100ms</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Tail-Event</Td>
-                  <Td>High-value opportunity focus</Td>
-                  <Td>~75ms</Td>
+                  <Td>Rare (2%), 5× size</Td>
+                  <Td>bimodal ~30ms / ~200ms</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Conservative</Td>
-                  <Td>Risk-adjusted execution</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Random</Td>
+                  <Td>Stochastic activation (30%)</Td>
+                  <Td>~100ms</Td>
+                </Tr>
+                <Tr>
+                  <Td className='font-medium text-[#E5E5E5]'>Slippage-Aware</Td>
+                  <Td>Acts when slippage ≤1.5%</Td>
                   <Td>~100ms</Td>
                 </Tr>
               </TBody>
@@ -331,9 +328,7 @@ export default function MEVLiquidationDocs() {
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Multi-bot simultaneous targeting</li>
-                  <li>Gas price auction modeling</li>
-                  <li>Priority fee competition</li>
-                  <li>MEV-Share integration analysis</li>
+                  <li>Gas cost modeling</li>
                 </ul>
               </Card>
             </motion.div>
@@ -344,10 +339,8 @@ export default function MEVLiquidationDocs() {
                   Latency Analysis
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Network propagation modeling</li>
-                  <li>Block builder relationships</li>
-                  <li>Geographic positioning effects</li>
-                  <li>Infrastructure advantages</li>
+                  <li>Per-bot latency distributions</li>
+                  <li>Privileged-latency multiplier (frontrunner ×0.5)</li>
                 </ul>
               </Card>
             </motion.div>
@@ -376,7 +369,7 @@ export default function MEVLiquidationDocs() {
                   SAFE_MODE Enforcement
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Testnet-only transaction execution</li>
+                  <li>Chain-ID allowlist; mainnet only as fork</li>
                   <li>Fork environment validation</li>
                   <li>Mainnet protection guards</li>
                   <li>Environment variable checks</li>
@@ -407,7 +400,7 @@ export default function MEVLiquidationDocs() {
                   <li>7 comprehensive research documents</li>
                   <li>Hypothesis documentation</li>
                   <li>Experimental design specs</li>
-                  <li>Failure analysis reports</li>
+                  <li>Failure taxonomy and replay spec</li>
                 </ul>
               </Card>
             </motion.div>
@@ -420,8 +413,6 @@ export default function MEVLiquidationDocs() {
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Pydantic data validation</li>
                   <li>Type-safe implementations</li>
-                  <li>Comprehensive error handling</li>
-                  <li>Graceful degradation</li>
                 </ul>
               </Card>
             </motion.div>
@@ -438,8 +429,7 @@ export default function MEVLiquidationDocs() {
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            157 passing tests across 10 test files with 100% coverage of critical paths,
-            ensuring research integrity and reproducibility.
+            157 passing tests across 10 test files, ensuring research integrity and reproducibility.
           </p>
 
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0'>
@@ -454,43 +444,53 @@ export default function MEVLiquidationDocs() {
               <TBody>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Safe Mode</Td>
-                  <Td>15+</Td>
+                  <Td>22</Td>
                   <Td>Environment, guards, enforcement</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Logging</Td>
-                  <Td>20+</Td>
+                  <Td>13</Td>
                   <Td>Hash chains, integrity, audit</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Data Models</Td>
-                  <Td>25+</Td>
+                  <Td>18</Td>
                   <Td>Positions, validation, parsing</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Health Factor</Td>
-                  <Td>20+</Td>
+                  <Td>11</Td>
                   <Td>Calculations, edge cases, precision</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Bot Behavior</Td>
-                  <Td>30+</Td>
+                  <Td>24</Td>
                   <Td>Archetypes, strategies, competition</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Simulation Engine</Td>
-                  <Td>25+</Td>
+                  <Td>16</Td>
                   <Td>Monte Carlo, seeding, reproducibility</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Opportunity Detection</Td>
-                  <Td>15+</Td>
+                  <Td>11</Td>
                   <Td>Identification, filtering, ranking</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Backtesting</Td>
-                  <Td>12+</Td>
+                  <Td>16</Td>
                   <Td>Rolling window, validation, metrics</Td>
+                </Tr>
+                <Tr>
+                  <Td className='font-medium text-[#E5E5E5]'>Position Loader</Td>
+                  <Td>6</Td>
+                  <Td>Multi-format position loading</Td>
+                </Tr>
+                <Tr>
+                  <Td className='font-medium text-[#E5E5E5]'>CLI</Td>
+                  <Td>20</Td>
+                  <Td>Command-line interface</Td>
                 </Tr>
               </TBody>
             </Table>

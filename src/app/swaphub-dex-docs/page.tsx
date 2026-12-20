@@ -56,9 +56,9 @@ export default function SwapHubDEXDocs() {
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
-            A comprehensive decentralized exchange infrastructure with AMM
-            pools, multi-hop routing, and institutional-grade liquidity
-            management.
+            A Uniswap V2-style DEX: CREATE2 pair factory, constant-product pairs
+            with a 0.3% fee, and a router for liquidity and single/multi-hop
+            exact-input swaps.
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
@@ -93,14 +93,6 @@ export default function SwapHubDEXDocs() {
               className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Tested With Foundry
-            </a>
-            <a
-              href='https://opensource.org/licenses/MIT'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'
-            >
-              License: MIT
             </a>
           </div>
         </header>
@@ -139,8 +131,8 @@ export default function SwapHubDEXDocs() {
                   Multi-Hop Routing
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Intelligent routing algorithm finding optimal swap paths
-                  across multiple liquidity pools for best execution.
+                  Multi-hop swaps along a caller-supplied token path, with a
+                  minimum-output check on the final amount.
                 </p>
               </Card>
             </motion.div>
@@ -151,8 +143,8 @@ export default function SwapHubDEXDocs() {
                   Liquidity Management
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Sophisticated liquidity provision with LP tokens, fee
-                  distribution, and impermanent loss mitigation.
+                  Sophisticated liquidity provision with LP tokens and fee
+                  distribution.
                 </p>
               </Card>
             </motion.div>
@@ -184,7 +176,7 @@ export default function SwapHubDEXDocs() {
                   <li>Permissionless pool deployment</li>
                   <li>ERC-20 pair support</li>
                   <li>Initial liquidity provision</li>
-                  <li>Fee tier configuration</li>
+                  <li>Fixed 0.3% swap fee to LPs</li>
                 </ul>
               </Card>
             </motion.div>
@@ -231,13 +223,10 @@ export default function SwapHubDEXDocs() {
                     <i>Slippage Protection</i> on swaps
                   </li>
                   <li>
-                    <i>Deadline Validation</i> for transactions
-                  </li>
-                  <li>
                     <i>Reentrancy Guards</i> on critical functions
                   </li>
                   <li>
-                    <i>Access Control</i> for admin functions
+                    No privileged admin functions (permissionless factory)
                   </li>
                 </ul>
               </Card>
@@ -249,10 +238,7 @@ export default function SwapHubDEXDocs() {
                   Risk Mitigation
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Sandwich attack resistance</li>
-                  <li>Front-running protection</li>
-                  <li>Flash loan exploit prevention</li>
-                  <li>Oracle manipulation safeguards</li>
+                  <li>Slippage bounds limit sandwich and front-running losses</li>
                 </ul>
               </Card>
             </motion.div>
@@ -269,8 +255,8 @@ export default function SwapHubDEXDocs() {
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            Extensive testing for swap mechanics, liquidity management, routing
-            algorithms, and edge case scenarios.
+            8 Foundry tests covering pair creation, mint/burn, swaps, router
+            liquidity and a multi-hop swap.
           </p>
 
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0'>
@@ -285,27 +271,22 @@ export default function SwapHubDEXDocs() {
               <TBody>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>
-                    Swap Operations
+                    Swaps
                   </Td>
-                  <Td>45+</Td>
-                  <Td>Exact input/output, multi-hop</Td>
+                  <Td>3</Td>
+                  <Td>Exact-input single and multi-hop</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>
-                    Liquidity Management
+                    Liquidity
                   </Td>
-                  <Td>35+</Td>
-                  <Td>Add/remove liquidity, fees</Td>
+                  <Td>4</Td>
+                  <Td>Mint, burn, router add/remove</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Routing Logic</Td>
-                  <Td>25+</Td>
-                  <Td>Path finding, price optimization</Td>
-                </Tr>
-                <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Edge Cases</Td>
-                  <Td>20+</Td>
-                  <Td>Slippage, deadlines, failures</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Pair factory</Td>
+                  <Td>1</Td>
+                  <Td>createPair</Td>
                 </Tr>
               </TBody>
             </Table>

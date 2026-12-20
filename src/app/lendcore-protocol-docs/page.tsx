@@ -22,7 +22,7 @@ export default function LendCoreDocs() {
     <>
       <Navigation
         variant='docs'
-        protocolName='LendCore'
+        protocolName='LendCore Protocol'
         protocolIcon={<BankIcon />}
         githubLink='https://github.com/Enricrypto/Isolated-Lending-Market'
         liveUrl='https://frontend-ashen-omega-89.vercel.app/'
@@ -45,7 +45,7 @@ export default function LendCoreDocs() {
               color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
-              LendCore
+              LendCore Protocol
             </Heading>
             <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               Lending Protocol
@@ -59,8 +59,10 @@ export default function LendCoreDocs() {
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
             A decentralized isolated lending protocol built with Solidity 0.8.30
-            and Foundry, featuring UUPS upgradeable contracts, multi-sig
-            governance with Timelock, health factor-based liquidations,
+            and Foundry, featuring a UUPS-upgradeable market contract
+            (MarketV1), Timelock governance (2-day delay) with a
+            proposer/executor role designed for a Gnosis Safe, health
+            factor-based liquidations,
             ERC-4626 vault integration, and a real-time event-driven indexer
             backed by Supabase with a Next.js monitoring dashboard.
           </p>
@@ -110,14 +112,6 @@ export default function LendCoreDocs() {
             >
               Tested With Foundry
             </a>
-            <a
-              href='https://opensource.org/licenses/MIT'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'
-            >
-              License: MIT
-            </a>
           </div>
         </header>
 
@@ -157,7 +151,7 @@ export default function LendCoreDocs() {
                   Jump Rate Model
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Dynamic interest rates (2%–60% APR) based on utilization.
+                  Dynamic borrow rates (2%–17.2% APR) based on utilization.
                   Base 2% → Optimal 80% kink → Steep 60% slope after kink,
                   with 10% protocol fee on interest revenue.
                 </p>
@@ -167,7 +161,7 @@ export default function LendCoreDocs() {
             <motion.div variants={fadeInUp} className='h-full'>
               <Card glow='purple' className='h-full'>
                 <Heading level='h4' color='primary' className='mb-3'>
-                  Automated Liquidations
+                  Permissionless Liquidations
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   5% liquidation bonus protects lenders. Bad debt is isolated
@@ -196,8 +190,9 @@ export default function LendCoreDocs() {
                   OracleRouter
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Chainlink + TWAP price aggregation with staleness checks,
-                  confidence scoring, and 18-decimal internal normalization
+                  Chainlink feeds with TWAP cross-validation support and
+                  last-known-good fallback, with staleness checks, confidence
+                  scoring, and 18-decimal internal normalization
                   supporting 6/8/18 decimal tokens safely.
                 </p>
               </Card>
@@ -246,10 +241,10 @@ export default function LendCoreDocs() {
                   Dashboard & Deposit UI
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Market overview: TVL, total borrows, per-market severity</li>
+                  <li>Market overview: TVL, utilization, borrow/supply APR, per-market severity</li>
                   <li>Deposit collateral and borrow against it per market</li>
                   <li>Per-user position tracking with live health factors</li>
-                  <li>Recent liquidation event feed</li>
+                  <li>Liquidation events indexed and served via the /liquidations API</li>
                 </ul>
               </Card>
             </motion.div>
@@ -327,10 +322,10 @@ export default function LendCoreDocs() {
             <SecurityIcon /> Event-Driven Indexer
           </Heading>
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            The indexer (<code className='text-[#E5E5E5]'>frontend/src/lib/indexer/</code>) bridges
-            on-chain state to the Supabase database via viem event polling at a
-            15-second interval. Market snapshots are written every 60 seconds;
-            user positions and liquidations update on each relevant event.
+            The indexer (<code className='text-[#E5E5E5]'>backend/src/indexer/</code>, Node.js on
+            Railway) processes getLogs per confirmed block (tip − 12) with a
+            SyncState cursor and 20-block reorg rollback; node-cron writes
+            market snapshots every 60 s.
           </p>
 
           <motion.div
@@ -346,7 +341,7 @@ export default function LendCoreDocs() {
                   Event Listener
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Polls MarketV1 via <code className='text-[#E5E5E5]'>viem.watchContractEvent</code></li>
+                  <li>Fetches MarketV1 logs per block via <code className='text-[#E5E5E5]'>getLogs</code> (<code className='text-[#E5E5E5]'>watchBlockNumber</code> for chain tip)</li>
                   <li>CollateralDeposited / CollateralWithdrawn</li>
                   <li>Borrowed / Repaid / Liquidated</li>
                   <li>GlobalBorrowIndexUpdated</li>
@@ -469,8 +464,8 @@ export default function LendCoreDocs() {
                   <Td>2 days</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Multisig</Td>
-                  <Td>Proposes and executes timelock operations</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Proposer/Executor</Td>
+                  <Td>Deployer key on Sepolia (designed for a Gnosis Safe)</Td>
                   <Td>: </Td>
                 </Tr>
               </TBody>
@@ -489,7 +484,7 @@ export default function LendCoreDocs() {
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            All contracts are deployed and verified on Sepolia testnet.
+            All contracts are deployed on Sepolia testnet.
             The monitoring frontend is live on Vercel.
           </p>
 
@@ -503,54 +498,54 @@ export default function LendCoreDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>MarketV1 (Proxy)</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>MarketV1 (USDC market proxy)</Td>
                   <Td>
                     <a
-                      href='https://sepolia.etherscan.io/address/0xC223C0634c6312Cb3Bf23e847f1C21Ae9ee9E907'
+                      href='https://sepolia.etherscan.io/address/0x12f8DA89619C40553d9eA50aAce593cEb2f3eFcE'
                       target='_blank'
                       rel='noopener noreferrer'
                       className='font-mono text-xs text-[#E5E5E5] hover:underline'
                     >
-                      0xC223...E907
+                      0x12f8...eFcE
                     </a>
                   </Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Vault (ERC-4626)</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Vault (ERC-4626, USDC market)</Td>
                   <Td>
                     <a
-                      href='https://sepolia.etherscan.io/address/0xE5543F72AF9411936497Dc7816eB4131bB705D3B'
+                      href='https://sepolia.etherscan.io/address/0xE8323c3d293f81C71232023367Bada21137C055E'
                       target='_blank'
                       rel='noopener noreferrer'
                       className='font-mono text-xs text-[#E5E5E5] hover:underline'
                     >
-                      0xE554...D3B
+                      0xE832...055E
                     </a>
                   </Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>OracleRouter</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>PriceOracle</Td>
                   <Td>
                     <a
-                      href='https://sepolia.etherscan.io/address/0xaA6B38118a2581fe6659aFEA79cBF3829b848bD7'
+                      href='https://sepolia.etherscan.io/address/0x02dC7cA9865cDbE9D2930A9D50A79fe31BB4377E'
                       target='_blank'
                       rel='noopener noreferrer'
                       className='font-mono text-xs text-[#E5E5E5] hover:underline'
                     >
-                      0xaA6B...8bD7
+                      0x02dC...377E
                     </a>
                   </Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>InterestRateModel</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>InterestRateModel (USDC market)</Td>
                   <Td>
                     <a
-                      href='https://sepolia.etherscan.io/address/0x9997ACfd06004a2073B46A974258a9EC1066D7E0'
+                      href='https://sepolia.etherscan.io/address/0x7Eca31bB8e6C9369b34cacf2dF32E815EbdcAdB2'
                       target='_blank'
                       rel='noopener noreferrer'
                       className='font-mono text-xs text-[#E5E5E5] hover:underline'
                     >
-                      0x9997...7E0
+                      0x7Eca...dAB2
                     </a>
                   </Td>
                 </Tr>
@@ -558,12 +553,12 @@ export default function LendCoreDocs() {
                   <Td className='font-medium text-[#E5E5E5]'>MarketTimelock</Td>
                   <Td>
                     <a
-                      href='https://sepolia.etherscan.io/address/0xF36B006869bF22c11B1746a7207A250f2ab0D838'
+                      href='https://sepolia.etherscan.io/address/0xE97D8FceEA76Bf5855F33e4aede175EEf79546DF'
                       target='_blank'
                       rel='noopener noreferrer'
                       className='font-mono text-xs text-[#E5E5E5] hover:underline'
                     >
-                      0xF36B...D838
+                      0xE97D...46DF
                     </a>
                   </Td>
                 </Tr>
@@ -585,15 +580,15 @@ export default function LendCoreDocs() {
               <TBody>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>USDC</Td>
-                  <Td className='font-mono text-xs'>0x4949E3c0fBA71d2A0031D9a648A17632E65ae495</Td>
+                  <Td className='font-mono text-xs'>0xa23575D09B55c709590F7f5507b246043A8cF49b</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>WETH</Td>
-                  <Td className='font-mono text-xs'>0x4F61DeD7391d6F7EbEb8002481aFEc2ebd1D535c</Td>
+                  <Td className='font-mono text-xs'>0x655Af45748C1116B95339d189B1556c92d73ff77</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>WBTC</Td>
-                  <Td className='font-mono text-xs'>0x773269dE75Ec35Bd786337407af9E725e0E32dD5</Td>
+                  <Td className='font-mono text-xs'>0x3bCFE4F6f3b11c8dB62f8302dc53f5CCdb51F9c3</Td>
                 </Tr>
               </TBody>
             </Table>
@@ -623,10 +618,10 @@ export default function LendCoreDocs() {
                   Safety Mechanisms
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>ReentrancyGuard on all state-changing functions</li>
+                  <li>ReentrancyGuard on all user-facing state-changing functions</li>
                   <li>Emergency Guardian for instant borrow-only pause</li>
                   <li>Oracle staleness checks prevent stale price exploitation</li>
-                  <li>18-decimal internal accounting prevents rounding errors</li>
+                  <li>18-decimal internal accounting normalises 6/8/18-decimal tokens</li>
                   <li>Storage Gaps (49 slots) for safe future upgrades</li>
                 </ul>
               </Card>
@@ -660,8 +655,8 @@ export default function LendCoreDocs() {
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            91+ passing Foundry tests across unit, integration, governance, and
-            upgrade scenarios. Complete NatSpec documentation throughout.
+            160 Foundry tests across unit, integration, governance, and upgrade
+            suites. NatSpec on core contracts.
           </p>
 
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0'>
@@ -675,11 +670,7 @@ export default function LendCoreDocs() {
               <TBody>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Market Unit Tests</Td>
-                  <Td>Collateral, borrowing, repayment, liquidations, health factors, emergency pause</Td>
-                </Tr>
-                <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Vault / ERC-4626</Td>
-                  <Td>Standard compliance, market-controlled borrows, share pricing</Td>
+                  <Td>Proxy init, deposit/borrow via proxy, ownership &amp; upgrade auth, borrow-pause behaviour</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Oracle</Td>
@@ -691,7 +682,7 @@ export default function LendCoreDocs() {
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Integration</Td>
-                  <Td>Full lending cycles, price crash liquidation, bad debt scenarios</Td>
+                  <Td>Price-drop, oracle failure/staleness, TWAP cross-validation, multi-user risk; liquidation and bad-debt flows run as Sepolia scenario scripts</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Upgrade Simulation</Td>

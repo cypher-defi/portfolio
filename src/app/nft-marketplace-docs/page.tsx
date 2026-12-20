@@ -56,8 +56,8 @@ export default function NFTMarketplaceDocs() {
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
             A comprehensive NFT marketplace system supporting fixed-price
-            listings, English auctions, and peer-to-peer offers with
-            institutional-grade security.
+            listings, English auctions, and peer-to-peer offers, with
+            reentrancy guards, CEI and pull-based refunds.
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
@@ -145,7 +145,7 @@ export default function NFTMarketplaceDocs() {
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
                   Time-based auction system with competitive bidding and
-                  automatic winner settlement.
+                  permissionless settlement once the auction ends.
                 </p>
               </Card>
             </motion.div>
@@ -189,7 +189,7 @@ export default function NFTMarketplaceDocs() {
                   <li>Ascending bid mechanism</li>
                   <li>Configurable duration</li>
                   <li>Minimum bid increments</li>
-                  <li>Automatic winner settlement</li>
+                  <li>Permissionless settlement after end time</li>
                 </ul>
               </Card>
             </motion.div>
@@ -197,13 +197,12 @@ export default function NFTMarketplaceDocs() {
             <motion.div variants={fadeInUp}>
               <Card glow='green'>
                 <Heading level='h4' color='primary' className='mb-3'>
-                  Buyout Options
+                  Reserve Price &amp; Anti-Sniping
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Immediate buyout price</li>
-                  <li>Auction termination on buyout</li>
-                  <li>Seller flexibility</li>
-                  <li>Buyer convenience</li>
+                  <li>Optional reserve price</li>
+                  <li>15-minute auto-extension on late bids</li>
+                  <li>Pull-based refunds for outbid bidders</li>
                 </ul>
               </Card>
             </motion.div>
@@ -257,7 +256,7 @@ export default function NFTMarketplaceDocs() {
                   <li>Double-spend prevention</li>
                   <li>Invalid auction state handling</li>
                   <li>Unauthorized access prevention</li>
-                  <li>Royalty manipulation resistance</li>
+                  <li>Royalty read via ERC-2981 at sale time; the sale reverts if royalty exceeds proceeds</li>
                 </ul>
               </Card>
             </motion.div>
@@ -274,8 +273,8 @@ export default function NFTMarketplaceDocs() {
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            Full test coverage for all marketplace operations including
-            listings, auctions, offers, and royalty distributions.
+            139 Foundry tests across unit, integration and e2e suites for
+            listings, auctions, offers and royalty payouts.
           </p>
 
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0'>
@@ -290,25 +289,25 @@ export default function NFTMarketplaceDocs() {
               <TBody>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Fixed Listings</Td>
-                  <Td>25+</Td>
+                  <Td>23 (+ integration/e2e flows)</Td>
                   <Td>Create, cancel, purchase listings</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>
                     English Auctions
                   </Td>
-                  <Td>35+</Td>
-                  <Td>Bidding, settlement, buyout logic</Td>
+                  <Td>42</Td>
+                  <Td>Bidding, settlement, extensions, refunds</Td>
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Royalties</Td>
-                  <Td>20+</Td>
-                  <Td>Distribution, calculations, edge cases</Td>
+                  <Td>Within other suites</Td>
+                  <Td>Royalty payouts asserted within listing, auction and offer tests</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Security</Td>
-                  <Td>15+</Td>
-                  <Td>Reentrancy, state validation</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Edge cases &amp; stress</Td>
+                  <Td>15</Td>
+                  <Td>Race conditions, expiry boundaries, auction extensions, stress</Td>
                 </Tr>
               </TBody>
             </Table>

@@ -28,7 +28,7 @@ export default function MeridianVaultDocs() {
     <>
       <Navigation
         variant='docs'
-        protocolName='Meridian Vault'
+        protocolName='Meridian Finance'
         protocolIcon={<VaultIcon />}
         githubLink='https://github.com/Enricrypto/meridian-finance-yield-farming'
         navItems={[
@@ -47,15 +47,16 @@ export default function MeridianVaultDocs() {
               color='primary'
               className='mb-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl'
             >
-              Meridian Vault
+              Meridian Finance
             </Heading>
             <span className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'>
               ERC-4626 Yield Farming
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
-            A comprehensive ERC-4626 compliant vault system with MRD governance
-            token rewards and auto-compounding features.
+            An ERC-4626 vault system (OpenZeppelin ERC4626) with an Aave V3
+            strategy, harvest-based compounding of strategy yield, and MRD
+            (ERC20Votes) rewards via a RewardsDistributor.
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
@@ -93,7 +94,7 @@ export default function MeridianVaultDocs() {
               href='#'
               className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
-              Governance
+              Votes-enabled token
             </a>
             <a
               href='https://getfoundry.sh/'
@@ -102,14 +103,6 @@ export default function MeridianVaultDocs() {
               className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5] hover:bg-white/10 transition'
             >
               Tested With Foundry
-            </a>
-            <a
-              href='https://opensource.org/licenses/MIT'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'
-            >
-              License: MIT
             </a>
           </div>
         </header>
@@ -133,11 +126,11 @@ export default function MeridianVaultDocs() {
             <motion.div variants={fadeInUp}>
               <Card glow='blue'>
                 <Heading level='h4' color='primary' className='mb-3'>
-                  ERC-4626 Compliance
+                  ERC-4626 Vault
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Fully compliant with the ERC-4626 standard for tokenized
-                  vaults, enabling seamless integration with the DeFi ecosystem.
+                  Built on OpenZeppelin&apos;s ERC-4626 implementation;
+                  preview/max functions covered by tests.
                 </p>
               </Card>
             </motion.div>
@@ -145,11 +138,12 @@ export default function MeridianVaultDocs() {
             <motion.div variants={fadeInUp}>
               <Card glow='green'>
                 <Heading level='h4' color='primary' className='mb-3'>
-                  Auto-Compounding Rewards
+                  Harvest Compounding
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Automatic reinvestment of MRD governance token rewards for
-                  exponential growth without manual intervention.
+                  Anyone can call harvest() to realise strategy yield into share
+                  price (10% performance fee). MRD rewards accrue separately and
+                  are claimed from the RewardsDistributor.
                 </p>
               </Card>
             </motion.div>
@@ -157,11 +151,11 @@ export default function MeridianVaultDocs() {
             <motion.div variants={fadeInUp}>
               <Card glow='purple'>
                 <Heading level='h4' color='primary' className='mb-3'>
-                  Governance Integration
+                  MRD Voting Token
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Holders earn MRD tokens that grant voting rights in protocol
-                  governance and strategic decisions.
+                  Depositors earn MRD, an ERC20Votes token with delegation and
+                  vote checkpoints, ready for future on-chain governance.
                 </p>
               </Card>
             </motion.div>
@@ -194,13 +188,12 @@ export default function MeridianVaultDocs() {
                     <i>ReentrancyGuard</i> (via OpenZeppelin)
                   </li>
                   <li>
-                    <i>CEI Pattern</i> (Checks-Effects-Interactions)
+                    Owner can pause deposits and pull all funds back from the
+                    strategy
                   </li>
                   <li>
-                    <i>Pausable</i> functionality for emergency stops
-                  </li>
-                  <li>
-                    <i>First Depositor</i> attack mitigation
+                    Relies on OpenZeppelin ERC4626 virtual-share accounting (no
+                    added decimals offset)
                   </li>
                 </ul>
               </Card>
@@ -212,7 +205,6 @@ export default function MeridianVaultDocs() {
                   Attack Vectors Considered
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Vault inflation attacks</li>
                   <li>Reentrancy exploits</li>
                   <li>Rounding errors & precision loss</li>
                   <li>Integer overflow/underflow</li>
@@ -232,8 +224,8 @@ export default function MeridianVaultDocs() {
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            Over 100+ comprehensive tests with 100% pass rate, ensuring
-            production-grade reliability and security.
+            119 Foundry tests covering unit, fuzz, fork and integration
+            scenarios.
           </p>
 
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0'>
@@ -253,13 +245,17 @@ export default function MeridianVaultDocs() {
                 </Tr>
                 <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Integration</Td>
-                  <Td>20+</Td>
+                  <Td>12</Td>
                   <Td>Multi-contract interactions, reward distribution</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Security</Td>
-                  <Td>10+</Td>
-                  <Td>Reentrancy protection, edge cases</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>
+                    Access control &amp; reverts
+                  </Td>
+                  <Td>28</Td>
+                  <Td>
+                    Unauthorized calls, zero addresses, paused deposits, fee caps
+                  </Td>
                 </Tr>
               </TBody>
             </Table>

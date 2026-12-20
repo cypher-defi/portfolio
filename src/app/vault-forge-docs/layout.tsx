@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "VaultForge | Cypher Digital",
   description:
-    "Time-locked yield optimization with tiered lock periods, dynamic APY rates up to 8%, and penalty redistribution mechanics."
+    "Multi-tier, multi-token savings vault with lock periods from none to 180 days, early-exit penalties sized by per-tier rates (0 to 8%), and penalty redistribution to remaining depositors."
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -56,8 +56,9 @@ export default function VaultForgeDocs() {
             </span>
           </div>
           <p className='text-lg leading-relaxed max-w-4xl text-[#E5E5E5]'>
-            A comprehensive multi-tier crypto savings system with lock periods,
-            tiered APY rates, and penalty redistribution mechanisms.
+            A multi-tier, multi-token savings system with lock periods, per-tier
+            rates that size early-exit penalties, and penalty redistribution to
+            remaining depositors.
           </p>
 
           <div className='flex flex-wrap gap-2 pt-4'>
@@ -93,14 +94,6 @@ export default function VaultForgeDocs() {
             >
               Tested With Foundry
             </a>
-            <a
-              href='https://opensource.org/licenses/MIT'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='px-3 py-1 bg-white/5 border border-white/15 rounded-full text-sm text-[#E5E5E5]'
-            >
-              License: MIT
-            </a>
           </div>
         </header>
 
@@ -126,8 +119,8 @@ export default function VaultForgeDocs() {
                   Four-Tier System
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Flexible four-tier vault structure with varying lock periods
-                  and corresponding APY incentives.
+                  Four tiers (no lock, 30, 90, 180 days) with configured rates of
+                  0/2/5/8%.
                 </p>
               </Card>
             </motion.div>
@@ -138,8 +131,8 @@ export default function VaultForgeDocs() {
                   Lock Period Protection
                 </Heading>
                 <p className='text-sm text-[#E5E5E5]'>
-                  Configurable lock durations enforce savings discipline while
-                  maximizing yield for committed capital.
+                  Owner-configurable lock durations; early exit forfeits 50% of
+                  the tier&apos;s accrued-interest amount to the pool.
                 </p>
               </Card>
             </motion.div>
@@ -180,10 +173,10 @@ export default function VaultForgeDocs() {
                   Tier Configuration
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Tier 1: 30-day lock</li>
-                  <li>Tier 2: 90-day lock</li>
-                  <li>Tier 3: 180-day lock</li>
-                  <li>Tier 4: 365-day lock</li>
+                  <li>Tier 0: no lock (0%)</li>
+                  <li>Tier 1: 30 days (2%)</li>
+                  <li>Tier 2: 90 days (5%)</li>
+                  <li>Tier 3: 180 days (8%)</li>
                 </ul>
               </Card>
             </motion.div>
@@ -191,13 +184,16 @@ export default function VaultForgeDocs() {
             <motion.div variants={fadeInUp}>
               <Card glow='green'>
                 <Heading level='h4' color='primary' className='mb-3'>
-                  APY Structure
+                  Rate &amp; Penalty Structure
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Higher APY for longer locks</li>
-                  <li>Penalty scaling with tiers</li>
-                  <li>Operator commission tracking</li>
-                  <li>Dynamic reward distribution</li>
+                  <li>
+                    Higher configured rate for longer locks (sets the penalty
+                    basis)
+                  </li>
+                  <li>Flat 50%-of-accrued-interest penalty</li>
+                  <li>Referral codes (referrer recorded per position)</li>
+                  <li>Penalties raise share value for all depositors of that token</li>
                 </ul>
               </Card>
             </motion.div>
@@ -227,13 +223,10 @@ export default function VaultForgeDocs() {
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>
-                    <i>Lock Time Enforcement</i> on withdrawals
+                    <i>Lock-end check</i> on withdrawal; early exit penalised
                   </li>
                   <li>
                     <i>Penalty Validation</i> calculations
-                  </li>
-                  <li>
-                    <i>State Consistency</i> checks
                   </li>
                   <li>
                     <i>Access Control</i> enforcement
@@ -248,10 +241,9 @@ export default function VaultForgeDocs() {
                   Risk Mitigation
                 </Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Premature withdrawal prevention</li>
+                  <li>Early-withdrawal penalty (50% of accrued interest)</li>
                   <li>Penalty calculation integrity</li>
-                  <li>Reward distribution safety</li>
-                  <li>Commission tracking accuracy</li>
+                  <li>distributeYield restricted to Bank and reentrancy-guarded</li>
                 </ul>
               </Card>
             </motion.div>
@@ -276,39 +268,30 @@ export default function VaultForgeDocs() {
             <Table>
               <THead>
                 <Tr isHeader={true}>
-                  <Th>Test Category</Th>
-                  <Th>Count</Th>
-                  <Th>Coverage</Th>
+                  <Th>Test Suite</Th>
+                  <Th>Tests</Th>
                 </Tr>
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>
-                    Tier Operations
-                  </Td>
-                  <Td>40+</Td>
-                  <Td>Deposits, withdrawals per tier</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Bank</Td>
+                  <Td>25</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>
-                    Lock Period Logic
-                  </Td>
-                  <Td>30+</Td>
-                  <Td>Time validation, enforcement</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>VaultManager</Td>
+                  <Td>29</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>
-                    Withdrawal Management
-                  </Td>
-                  <Td>25+</Td>
-                  <Td>Early exit, penalty processing</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>TierManager</Td>
+                  <Td>48</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>
-                    Penalty Calculations
-                  </Td>
-                  <Td>15+</Td>
-                  <Td>Scaling, distribution, edge cases</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Integration</Td>
+                  <Td>13</Td>
+                </Tr>
+                <Tr>
+                  <Td className='font-medium text-[#E5E5E5]'>Total</Td>
+                  <Td>115</Td>
                 </Tr>
               </TBody>
             </Table>

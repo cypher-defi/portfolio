@@ -257,7 +257,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
   {
     title: "Meridian Finance",
     description:
-      "ERC-4626 compliant vaults with auto-compounding strategies for DeFi treasury management, plus an ERC20Votes token for future governance.",
+      "ERC-4626 vaults built on OpenZeppelin with an Aave V3 strategy and harvest-based compounding, plus an ERC20Votes token for future governance.",
     github: "https://github.com/Enricrypto/meridian-finance-yield-farming",
     docs: "/meridian-finance-docs",
     metadata: {
@@ -268,12 +268,12 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       label3: "CONTRACTS",
       value3: "5",
       label4: "TESTS",
-      value4: "117"
+      value4: "119"
     },
     tags: [
       { label: "ERC-4626", color: "blue" },
       { label: "Yield Farming", color: "blue" },
-      { label: "Governance", color: "blue" },
+      { label: "ERC20Votes", color: "blue" },
       { label: "Foundry", color: "blue" }
     ],
     glow: "blue"
@@ -281,7 +281,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
   {
     title: "LendCore Protocol",
     description:
-      "Isolated lending protocol with UUPS upgradeable contracts, multi-sig Timelock governance, ERC-4626 vaults, and a Next.js monitoring dashboard backed by an event-driven indexer (viem + Supabase).",
+      "Isolated lending protocol with a UUPS-upgradeable market contract, Timelock governance (2-day delay), ERC-4626 vaults, and a Next.js monitoring dashboard backed by an event-driven indexer (viem + Supabase).",
     github: "https://github.com/Enricrypto/Isolated-Lending-Market",
     docs: "/lendcore-protocol-docs",
     liveUrl: "https://frontend-ashen-omega-89.vercel.app/",
@@ -294,7 +294,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       label3: "CONTRACTS",
       value3: "13",
       label4: "TESTS",
-      value4: "91+"
+      value4: "160"
     },
     tags: [
       { label: "Lending", color: "blue" },
@@ -309,7 +309,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
   {
     title: "SwapHub DEX",
     description:
-      "Multi-hop DEX with constant-product AMM, liquidity provision, and optimized trade routing across pools.",
+      "Uniswap V2-style DEX: constant-product pairs with a 0.3% fee, liquidity provision, and multi-hop swaps along a caller-supplied path.",
     github: "https://github.com/Enricrypto/Decentralised-Exchange",
     docs: "/swaphub-dex-docs",
     metadata: {
@@ -333,7 +333,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
   {
     title: "VaultForge",
     description:
-      "Time-locked yield optimization with tiered lock periods, dynamic APY rates up to 8%, and penalty redistribution mechanics.",
+      "Multi-tier, multi-token savings vault with lock periods from none to 180 days, early-exit penalties sized by per-tier rates (0 to 8%), and penalty redistribution to remaining depositors.",
     github: "https://github.com/Enricrypto/vault-forge-crypto-bank",
     docs: "/vault-forge-docs",
     metadata: {
@@ -348,7 +348,6 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
     },
     tags: [
       { label: "Staking", color: "green" },
-      { label: "APY", color: "green" },
       { label: "Rewards", color: "green" },
       { label: "ERC-4626-style", color: "green" }
     ],
@@ -420,7 +419,7 @@ const BLOCKCHAIN_PROJECTS: ProjectProps[] = [
       label3: "TESTS",
       value3: "157",
       label4: "BOT TYPES",
-      value4: "10"
+      value4: "6"
     },
     tags: [
       { label: "MEV", color: "purple" },

@@ -71,8 +71,7 @@ export default function OnchainRiskMonitorDocs() {
               { label: "TypeScript", color: "blue" },
               { label: "Monitoring", color: "green" },
               { label: "Email Alerts", color: "blue" },
-              { label: "Telegram Alerts", color: "blue" },
-              { label: "License: MIT", color: "green" }
+              { label: "Telegram Alerts", color: "blue" }
             ].map(({ label, color }) => {
               const styles: Record<string, string> = {
                 blue: "bg-white/5 border-white/15 text-[#E5E5E5]",
@@ -97,8 +96,9 @@ export default function OnchainRiskMonitorDocs() {
             <p className='text-[#E5E5E5] leading-relaxed'>
               <strong className='text-[#E5E5E5]'>Purpose:</strong> The Onchain Risk
               Monitor provides DeFi teams and treasury managers with real-time
-              visibility into Aave V3 protocol health. It tracks position health
-              factors, liquidity metrics, and risk indicators: surfacing anomalies
+              visibility into Aave V3 protocol health. It tracks reserve liquidity,
+              debt, utilization and rates, plus liquidation and flash-loan events:
+              surfacing anomalies
               before they become incidents via automated email and Telegram alerts.
             </p>
           </div>
@@ -158,10 +158,9 @@ export default function OnchainRiskMonitorDocs() {
               <Card glow='green'>
                 <Heading level='h4' color='primary' className='mb-3'>Data Collection</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Aave V3 subgraph queries</li>
                   <li>On-chain RPC calls</li>
-                  <li>Health factor polling</li>
-                  <li>Liquidity depth snapshots</li>
+                  <li>Reserve data polling (30s default)</li>
+                  <li>Per-reserve liquidity and debt gauges</li>
                 </ul>
               </Card>
             </motion.div>
@@ -185,7 +184,7 @@ export default function OnchainRiskMonitorDocs() {
                   <li>Configurable thresholds</li>
                   <li>Alert deduplication</li>
                   <li>Severity classification</li>
-                  <li>Cooldown management</li>
+                  <li>Circuit breaker with cooldown on delivery failures</li>
                 </ul>
               </Card>
             </motion.div>
@@ -194,10 +193,10 @@ export default function OnchainRiskMonitorDocs() {
               <Card glow='red'>
                 <Heading level='h4' color='primary' className='mb-3'>Logging & Audit</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Structured JSON logs</li>
+                  <li>Structured winston logs + JSONL audit trail</li>
                   <li>Event timestamping</li>
                   <li>Operational runbooks</li>
-                  <li>Incident replay support</li>
+                  <li>Hash-chained audit log for incident review</li>
                 </ul>
               </Card>
             </motion.div>
@@ -210,8 +209,8 @@ export default function OnchainRiskMonitorDocs() {
           </Heading>
 
           <p className='max-w-4xl mb-8 text-[#E5E5E5]'>
-            The system tracks a comprehensive set of Aave V3 risk indicators
-            across positions, liquidity, and protocol health.
+            The system tracks Aave V3 risk indicators across reserves,
+            liquidity and protocol events.
           </p>
 
           <div className='overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0'>
@@ -225,29 +224,24 @@ export default function OnchainRiskMonitorDocs() {
               </THead>
               <TBody>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Health Factor</Td>
-                  <Td>Aave V3 on-chain</Td>
-                  <Td>Below 1.2 triggers warning</Td>
-                </Tr>
-                <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Liquidity Depth</Td>
-                  <Td>Reserve data RPC</Td>
-                  <Td>Drop &gt; 20% triggers alert</Td>
-                </Tr>
-                <Tr>
                   <Td className='font-medium text-[#E5E5E5]'>Utilization Rate</Td>
-                  <Td>Aave V3 subgraph</Td>
-                  <Td>Above 90% triggers warning</Td>
-                </Tr>
-                <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>Borrow APY</Td>
                   <Td>Reserve data RPC</Td>
-                  <Td>Spike &gt; 50% triggers alert</Td>
+                  <Td>&gt;90% warning, &gt;95% critical</Td>
                 </Tr>
                 <Tr>
-                  <Td className='font-medium text-[#E5E5E5]'>At-Risk Positions</Td>
-                  <Td>Position query</Td>
-                  <Td>HF &lt; 1.05 triggers critical</Td>
+                  <Td className='font-medium text-[#E5E5E5]'>Liquidation Spike</Td>
+                  <Td>Pool events</Td>
+                  <Td>&gt;5 per 5 min</Td>
+                </Tr>
+                <Tr>
+                  <Td className='font-medium text-[#E5E5E5]'>Flash-loan Spike</Td>
+                  <Td>Pool events</Td>
+                  <Td>&gt;10 per 5 min</Td>
+                </Tr>
+                <Tr>
+                  <Td className='font-medium text-[#E5E5E5]'>Collector Stale</Td>
+                  <Td>Health metrics</Td>
+                  <Td>No new block &gt;300s</Td>
                 </Tr>
               </TBody>
             </Table>
@@ -270,10 +264,9 @@ export default function OnchainRiskMonitorDocs() {
               <Card glow='blue'>
                 <Heading level='h4' color='primary' className='mb-3'>Email Alerts</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
-                  <li>Configurable recipient list</li>
-                  <li>HTML formatted reports</li>
-                  <li>Severity-based routing</li>
-                  <li>Digest mode support</li>
+                  <li>Configurable recipient (ALERT_EMAIL_TO)</li>
+                  <li>HTML-formatted alert emails</li>
+                  <li>Severity labels with Alertmanager routing templates</li>
                 </ul>
               </Card>
             </motion.div>
@@ -283,8 +276,8 @@ export default function OnchainRiskMonitorDocs() {
                 <Heading level='h4' color='primary' className='mb-3'>Telegram Alerts</Heading>
                 <ul className='list-disc list-inside space-y-2 text-sm text-[#E5E5E5]'>
                   <li>Bot-based message delivery</li>
-                  <li>Channel and DM support</li>
-                  <li>Rich markdown formatting</li>
+                  <li>Delivers to one configured chat (DM, group or channel)</li>
+                  <li>HTML-formatted messages</li>
                   <li>Instant push notifications</li>
                 </ul>
               </Card>
